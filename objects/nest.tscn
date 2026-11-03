@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bno34vileaxqf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyae8"]
+albedo_color = Color(0.42, 0.23099999, 0.042000007, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_hqkmm"]
+material = SubResource("StandardMaterial3D_tyae8")
+inner_radius = 0.225
+outer_radius = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ivag"]
+albedo_color = Color(1, 1, 0.9647059, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_hqkmm"]
+material = SubResource("StandardMaterial3D_3ivag")
+radius = 0.1
+height = 0.3
+
+[node name="nest" type="Node3D" unique_id=1698258200]
+
+[node name="nest" type="MeshInstance3D" parent="." unique_id=1477017462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02635625, 0)
+mesh = SubResource("TorusMesh_hqkmm")
+
+[node name="egg" type="MeshInstance3D" parent="." unique_id=2065852164]
+transform = Transform3D(1, 0, 0, 0, 0.9938551, -0.11068854, 0, 0.11068854, 0.9938551, 0.07191107, 0.040215194, 0.0957219)
+mesh = SubResource("SphereMesh_hqkmm")
+
+[node name="egg2" type="MeshInstance3D" parent="." unique_id=1482979288]
+transform = Transform3D(-0.2201401, 0.10797316, 0.96947414, 0, 0.9938551, -0.11068854, -0.9754683, -0.024366986, -0.21878737, 0.087408066, 0.040215194, -0.08661805)
+mesh = SubResource("SphereMesh_hqkmm")
+
+[node name="egg3" type="MeshInstance3D" parent="." unique_id=2001305578]
+transform = Transform3D(-0.2201401, 0.10797316, 0.96947414, 0, 0.9938551, -0.11068854, -0.9754683, -0.024366986, -0.21878737, -0.0994111, 0.040215254, -0.0030461103)
+mesh = SubResource("SphereMesh_hqkmm")

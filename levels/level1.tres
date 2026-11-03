@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bng6aql3nntcp"]
+
+[ext_resource type="Script" uid="uid://bytc8gnpli3ox" path="res://sim/plate_data.gd" id="1_657pd"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://sim/level_data.gd" id="1_xxlom"]
+
+[sub_resource type="Resource" id="Resource_657pd"]
+script = ExtResource("1_657pd")
+type = 1
+rot = 1
+path_mask = 1
+
+[sub_resource type="Resource" id="Resource_tg6hp"]
+script = ExtResource("1_657pd")
+rot = 1
+path_mask = 5
+
+[sub_resource type="Resource" id="Resource_18trp"]
+script = ExtResource("1_657pd")
+rot = -2
+path_mask = 5
+
+[sub_resource type="Resource" id="Resource_jns00"]
+script = ExtResource("1_657pd")
+rot = -1
+path_mask = 5
+
+[sub_resource type="Resource" id="Resource_mqek0"]
+script = ExtResource("1_657pd")
+rot = -1
+path_mask = 3
+
+[sub_resource type="Resource" id="Resource_2p2cn"]
+script = ExtResource("1_657pd")
+rot = 1
+path_mask = 3
+
+[sub_resource type="Resource" id="Resource_pqq28"]
+script = ExtResource("1_657pd")
+rot = 1
+path_mask = 5
+
+[sub_resource type="Resource" id="Resource_s1s0i"]
+script = ExtResource("1_657pd")
+path_mask = 7
+
+[sub_resource type="Resource" id="Resource_xhhct"]
+script = ExtResource("1_657pd")
+rot = -2
+path_mask = 3
+
+[sub_resource type="Resource" id="Resource_q438e"]
+script = ExtResource("1_657pd")
+rot = -2
+path_mask = 3
+
+[sub_resource type="Resource" id="Resource_rcs8e"]
+script = ExtResource("1_657pd")
+type = 1
+rot = -1
+path_mask = 1
+
+[sub_resource type="Resource" id="Resource_u0srd"]
+script = ExtResource("1_657pd")
+type = 3
+
+[sub_resource type="Resource" id="Resource_5c544"]
+script = ExtResource("1_657pd")
+type = 2
+
+[resource]
+script = ExtResource("1_xxlom")
+cells = Dictionary[Vector2i, ExtResource("1_657pd")]({
+Vector2i(0, 0): SubResource("Resource_657pd"),
+Vector2i(1, -1): SubResource("Resource_mqek0"),
+Vector2i(1, 0): SubResource("Resource_tg6hp"),
+Vector2i(1, 1): SubResource("Resource_2p2cn"),
+Vector2i(2, -1): SubResource("Resource_s1s0i"),
+Vector2i(2, 0): SubResource("Resource_18trp"),
+Vector2i(2, 1): SubResource("Resource_pqq28"),
+Vector2i(3, -1): SubResource("Resource_xhhct"),
+Vector2i(3, 0): SubResource("Resource_jns00"),
+Vector2i(3, 1): SubResource("Resource_q438e"),
+Vector2i(4, 0): SubResource("Resource_rcs8e")
+})
+features = Dictionary[Vector2i, ExtResource("1_657pd")]({
+Vector2i(0, 0): SubResource("Resource_5c544"),
+Vector2i(4, 0): SubResource("Resource_u0srd")
+})
+metadata/_custom_type_script = "uid://o673de4y7t5l"

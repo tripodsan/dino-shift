@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bhh0t6yoaeo4t"]
+
+[ext_resource type="Script" uid="uid://d1j7ouxlmj77r" path="res://objects/plate.gd" id="1_t7dlw"]
+[ext_resource type="BoxMesh" uid="uid://b411ywfaifw4t" path="res://objects/plate_mesh.tres" id="2_t7dlw"]
+
+[node name="plate" type="Node3D" unique_id=1698258200]
+script = ExtResource("1_t7dlw")
+
+[node name="body" type="MeshInstance3D" parent="." unique_id=1135496372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+instance_shader_parameters/inst_mask = 0
+instance_shader_parameters/inst_stone = 0.0
+mesh = ExtResource("2_t7dlw")
