@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://5ptvqjqbamu1"]
+
+[sub_resource type="SystemFont" id="SystemFont_dmjyp"]
+
+[resource]
+default_font = SubResource("SystemFont_dmjyp")
+default_font_size = 40

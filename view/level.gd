@@ -15,6 +15,10 @@ var _sim:LevelSim
 var _bb_min:Vector2i
 var _bb_max:Vector2i
 
+var _plates_cache:Dictionary[Vector2i, Plate] = {}
+
+var _spare_plate:Plate
+
 func init(sim:LevelSim) -> void:
   _sim = sim
   load_level()
@@ -22,10 +26,66 @@ func init(sim:LevelSim) -> void:
   build_terrain()
 
 func _make_move(pos:Vector2i)->void:
-  _sim.make_move(pos)
+  if _tween and _tween.is_running():
+    # wait until tween finished
+    return
+  apply_changes(_sim.make_move(pos))
+
+const MOVE_SPEED := 0.25
+
+var _tween:Tween = null
+
+func apply_changes(changes:Array[BoardState.Change])->void:
+  var new_spare:Plate = null
+  var new_spare_sink:Vector3
+  assert(not _tween or not _tween.is_running())
+  _tween = create_tween()\
+    .set_parallel(true)\
+    .set_ease(Tween.EASE_IN_OUT)
+  for c:BoardState.Change in changes:
+    if c.type == BoardState.ChangeType.MOVE:
+      var p:Plate = _plates_cache.get(c.pos)
+      assert(p)
+      var npos:Vector2i = c.pos + Global.DIRS[c.dir]
+      _tween.tween_property(p, 'position', Vector3(npos.x, 0, npos.y), MOVE_SPEED)
+      _plates_cache.erase(c.pos)
+      _plates_cache[npos] = p
+    elif c.type == BoardState.ChangeType.DELETE:
+      var p:Plate = _plates_cache.get(c.pos)
+      assert(p)
+      var npos:Vector2i = c.pos + Global.DIRS[c.dir]
+      assert(not new_spare)
+      new_spare = p
+      new_spare_sink = Vector3(npos.x, 0, npos.y)
+      _tween.tween_property(p, 'position', new_spare_sink, MOVE_SPEED)
+      new_spare_sink += Vector3.DOWN
+      _plates_cache.erase(c.pos)
+    elif c.type == BoardState.ChangeType.ADD:
+      assert(_spare_plate)
+      var p:Plate = _spare_plate
+      # ensure spare plate is visible and at the correct location
+      var sp:Vector2i = c.pos - Global.DIRS[c.dir]
+      p.position = Vector3i(sp.x, 0, sp.y)
+      p.visible = true
+      _tween.tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+      _plates_cache[c.pos] = p
+      _spare_plate = null
+  _tween.chain() \
+    .tween_property(new_spare, 'position', new_spare_sink, MOVE_SPEED)
+
+  _spare_plate = new_spare
+
 
 # -----------------------------------------
 # init
+
+func _create_plate(pos:Vector2i, mask:int, fixed:bool, rot:int)->Plate:
+    var p:Plate = scn_plate.instantiate()
+    p.position = Vector3(pos.x, 0, pos.y)
+    p.rotation_degrees.y = rot * 90
+    p.path_mask = mask
+    p.stone = 1 if fixed else 0
+    return p
 
 func load_level()->void:
   _bb_min = Vector2i(INT32_MAX, INT32_MAX)
@@ -34,12 +94,9 @@ func load_level()->void:
     var pd:PlateData = _sim.data.cells[pos]
     _bb_min = _bb_min.min(pos)
     _bb_max = _bb_max.max(pos)
-    var p:Plate = scn_plate.instantiate()
-    p.position = Vector3(pos.x, 0, pos.y)
-    p.rotation_degrees.y = pd.rot * 90
-    p.path_mask = pd.path_mask
-    p.stone = 0 if pd.type == PlateData.TYPE.PATH else 1
+    var p := _create_plate(pos, pd.path_mask, pd.type != PlateData.TYPE.PATH, pd.rot)
     plates.add_child(p)
+    _plates_cache[pos] = p
   for pos:Vector2i in _sim.data.features:
     var pd:PlateData = _sim.data.features[pos]
     if pd.type == PlateData.TYPE.GOAL:
@@ -51,6 +108,10 @@ func load_level()->void:
       d.position = Vector3(pos.x, 0, pos.y)
       d.rotation_degrees.y = pd.rot * 90
       plates.add_child(d)
+  var spd:PlateData = _sim.data.spare
+  _spare_plate = _create_plate(Vector2i.ZERO, spd.path_mask, false, spd.rot)
+  plates.add_child(_spare_plate)
+  _spare_plate.visible = false
 
 # --------------------------------
 # arrows
@@ -60,10 +121,10 @@ var scn_arrow := preload('res://objects/arrow.tscn')
 var selected_arrow:Arrow
 
 func add_arrows()->void:
-  for pos:Vector2i in _sim.arrows:
+  for pos:Vector2i in _sim.board_state.inputs:
     var arrow:Arrow = scn_arrow.instantiate()
     arrow.position = Vector3(pos.x, 0, pos.y)
-    arrow.rotation_degrees.y = -90 * _sim.arrows[pos]
+    arrow.rotation_degrees.y = -90 * _sim.board_state.inputs[pos]
     arrow.hover_enter.connect(_on_arrow_hover_enter.bind(arrow))
     arrow.hover_exit.connect(_on_arrow_hover_exit.bind(arrow))
     arrow.clicked.connect(_on_arrow_clicked.bind(arrow))
@@ -72,9 +133,12 @@ func add_arrows()->void:
 func _on_arrow_hover_enter(arrow:Arrow)->void:
   selected_arrow = arrow
   prints('selected', arrow.position)
+  _spare_plate.position = Vector3i(arrow.position.x, 0, arrow.position.z)
+  _spare_plate.visible = true
 
 func _on_arrow_hover_exit(arrow:Arrow)->void:
   selected_arrow = null
+  _spare_plate.visible = false
 
 func _on_arrow_clicked(arrow:Arrow)->void:
   _make_move(Vector2i(arrow.position.x, arrow.position.z))

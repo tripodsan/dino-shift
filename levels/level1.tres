@@ -65,6 +65,12 @@ type = 2
 script = ExtResource("1_657pd")
 type = 3
 
+[sub_resource type="Resource" id="Resource_ledw7"]
+script = ExtResource("1_657pd")
+rot = 1
+path_mask = 5
+metadata/_custom_type_script = "uid://bytc8gnpli3ox"
+
 [resource]
 script = ExtResource("1_xxlom")
 cells = Dictionary[Vector2i, ExtResource("1_657pd")]({
@@ -84,4 +90,5 @@ features = Dictionary[Vector2i, ExtResource("1_657pd")]({
 Vector2i(0, 0): SubResource("Resource_5c544"),
 Vector2i(4, 0): SubResource("Resource_u0srd")
 })
+spare = SubResource("Resource_ledw7")
 metadata/_custom_type_script = "uid://o673de4y7t5l"
