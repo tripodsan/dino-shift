@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bgxr83fdp2umn"]
+
+[ext_resource type="Script" uid="uid://c54jfmrrv8f72" path="res://objects/arrow.gd" id="1_ledw7"]
+[ext_resource type="Material" uid="uid://bidt52jvwvl8i" path="res://objects/arrow.material" id="1_y283q"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_hqkmm"]
+size = Vector3(1, 1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hqkmm"]
+size = Vector3(0.5, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyae8"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hqkmm"]
+top_radius = 1.1
+bottom_radius = 1.1
+height = 0.1
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hqkmm"]
+size = Vector3(1, 0.2, 1)
+
+[node name="arrow" type="Area3D" unique_id=1477270572]
+monitoring = false
+monitorable = false
+script = ExtResource("1_ledw7")
+
+[node name="shape" type="Node3D" parent="." unique_id=1795370520]
+transform = Transform3D(-1.3113417e-08, 0, -0.3, 0, 0.3, 0, 0.3, 0, -1.3113417e-08, 0, -0.19538149, 0)
+
+[node name="tip" type="MeshInstance3D" parent="shape" unique_id=102155017]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.50186104)
+material_override = ExtResource("1_y283q")
+cast_shadow = 0
+mesh = SubResource("PrismMesh_hqkmm")
+
+[node name="base" type="MeshInstance3D" parent="shape" unique_id=1494808190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+material_override = ExtResource("1_y283q")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_hqkmm")
+
+[node name="ring" type="MeshInstance3D" parent="shape" unique_id=1608908801]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, -0.06615132, 0)
+material_override = SubResource("StandardMaterial3D_tyae8")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_hqkmm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=549742342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1470511, 0)
+shape = SubResource("BoxShape3D_hqkmm")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

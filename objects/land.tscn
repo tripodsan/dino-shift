@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://d0ye8gkduwan"]
+
+[ext_resource type="Script" uid="uid://djmb0av4r8yoy" path="res://objects/land.gd" id="1_bs5tw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bs5tw"]
+albedo_color = Color(0.2809333, 0.49, 0.1764, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pttnk"]
+size = Vector3(1, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w477m"]
+albedo_color = Color(0.36119995, 0.63, 0.22680001, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmkag"]
+albedo_color = Color(0.38738912, 0.38738894, 0.38738897, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pw77f"]
+albedo_color = Color(0.36, 0.36, 0.36, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7oee"]
+albedo_color = Color(0.30391437, 0.112508185, 1.92523e-07, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q5gy6"]
+material = SubResource("StandardMaterial3D_l7oee")
+size = Vector3(1, 0.5, 1)
+
+[node name="land" type="Node3D" unique_id=1323683720]
+script = ExtResource("1_bs5tw")
+
+[node name="top_grass_0" type="MeshInstance3D" parent="." unique_id=712115255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+material_override = SubResource("StandardMaterial3D_bs5tw")
+mesh = SubResource("BoxMesh_pttnk")
+
+[node name="top_grass_1" type="MeshInstance3D" parent="." unique_id=1873753348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+material_override = SubResource("StandardMaterial3D_w477m")
+mesh = SubResource("BoxMesh_pttnk")
+
+[node name="top_stone_0" type="MeshInstance3D" parent="." unique_id=816157439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_hmkag")
+mesh = SubResource("BoxMesh_pttnk")
+
+[node name="top_stone_1" type="MeshInstance3D" parent="." unique_id=901176968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_pw77f")
+mesh = SubResource("BoxMesh_pttnk")
+
+[node name="bottom" type="MeshInstance3D" parent="." unique_id=661483231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("BoxMesh_q5gy6")

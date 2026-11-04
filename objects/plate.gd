@@ -19,7 +19,6 @@ enum TYPE { }
 func _ready() -> void:
   _update_visual()
 
-
 func _update_visual()->void:
   if not body: return
   body.set_instance_shader_parameter(&'inst_mask', path_mask)

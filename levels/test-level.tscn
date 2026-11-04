@@ -1,0 +1,2426 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://view/level.gd" id="1_1atlx"]
+[ext_resource type="Resource" path="res://levels/level1.tres" id="2_83x5u"]
+[ext_resource type="PackedScene" path="res://objects/plate.tscn" id="3_ef05x"]
+[ext_resource type="PackedScene" path="res://objects/nest.tscn" id="4_dwtaq"]
+[ext_resource type="PackedScene" path="res://objects/land.tscn" id="5_o73k4"]
+[ext_resource type="PackedScene" path="res://objects/rock.tscn" id="6_3c5mn"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0uvjf"]
+noise_type = 3
+frequency = 0.0351
+fractal_octaves = 2
+
+[node name="level1" type="Node3D" unique_id=2059588071]
+script = ExtResource("1_1atlx")
+data = ExtResource("2_83x5u")
+noise = SubResource("FastNoiseLite_0uvjf")
+
+[node name="plates" type="Node3D" parent="." unique_id=172479734]
+
+[node name="plate" parent="plates" unique_id=1698258200 instance=ExtResource("3_ef05x")]
+path_mask = 1
+stone = 1.0
+
+[node name="_Node3D_2" parent="plates" unique_id=255361076 instance=ExtResource("3_ef05x")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, -1)
+path_mask = 3
+
+[node name="_Node3D_3" parent="plates" unique_id=1984168390 instance=ExtResource("3_ef05x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+path_mask = 5
+
+[node name="_Node3D_4" parent="plates" unique_id=1037088573 instance=ExtResource("3_ef05x")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, 0, 1)
+path_mask = 3
+
+[node name="_Node3D_5" parent="plates" unique_id=290825644 instance=ExtResource("3_ef05x")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -1)
+path_mask = 7
+
+[node name="_Node3D_6" parent="plates" unique_id=919396645 instance=ExtResource("3_ef05x")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2, 0, 0)
+path_mask = 5
+
+[node name="_Node3D_7" parent="plates" unique_id=572381658 instance=ExtResource("3_ef05x")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 1)
+path_mask = 5
+
+[node name="_Node3D_8" parent="plates" unique_id=1302633446 instance=ExtResource("3_ef05x")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3, 0, -1)
+path_mask = 3
+
+[node name="_Node3D_9" parent="plates" unique_id=342375188 instance=ExtResource("3_ef05x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+path_mask = 5
+
+[node name="_Node3D_10" parent="plates" unique_id=650812216 instance=ExtResource("3_ef05x")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3, 0, 1)
+path_mask = 3
+
+[node name="_Node3D_11" parent="plates" unique_id=1192082596 instance=ExtResource("3_ef05x")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4, 0, 0)
+path_mask = 1
+stone = 1.0
+
+[node name="nest" parent="plates" unique_id=952663510 instance=ExtResource("4_dwtaq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="terrain" type="Node3D" parent="." unique_id=659269247]
+
+[node name="land" parent="terrain" unique_id=1323683720 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.78666127, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_12" parent="terrain" unique_id=2078146644 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.8317648, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_13" parent="terrain" unique_id=1752738570 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8873785, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_14" parent="terrain" unique_id=513440352 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.753754, -11)
+type = 0
+
+[node name="_Node3D_15" parent="terrain" unique_id=729982065 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.7427423, -11)
+type = 0
+
+[node name="_Node3D_16" parent="terrain" unique_id=933500534 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.6963608, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_17" parent="terrain" unique_id=750571606 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.7120749, -11)
+type = 0
+
+[node name="_Node3D_18" parent="terrain" unique_id=2025640055 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.6021401, -11)
+type = 0
+
+[node name="_Node3D_19" parent="terrain" unique_id=492279796 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.56303287, -11)
+type = 0
+
+[node name="_Node3D_20" parent="terrain" unique_id=387073237 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.62358534, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_21" parent="terrain" unique_id=608959466 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5496727, -11)
+type = 0
+
+[node name="_Node3D_22" parent="terrain" unique_id=945401312 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.3811325, -11)
+type = 0
+
+[node name="_Node3D_23" parent="terrain" unique_id=1276164523 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.42442375, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_24" parent="terrain" unique_id=803838488 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.4610065, -11)
+type = 0
+
+[node name="_Node3D_25" parent="terrain" unique_id=977147278 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.44123712, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_26" parent="terrain" unique_id=714480812 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5922167, -11)
+type = 0
+
+[node name="_Node3D_27" parent="terrain" unique_id=1710656511 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5718334, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_28" parent="terrain" unique_id=1487942982 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.47732455, -11)
+type = 0
+
+[node name="_Node3D_29" parent="terrain" unique_id=1895401971 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.51273745, -11)
+type = 0
+
+[node name="_Node3D_30" parent="terrain" unique_id=1907639628 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.7314968, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_31" parent="terrain" unique_id=1996863551 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.815114, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_32" parent="terrain" unique_id=1110705799 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.7318776, -11)
+type = 0
+
+[node name="_Node3D_33" parent="terrain" unique_id=1900965356 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.66008353, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_34" parent="terrain" unique_id=2082094012 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.8046602, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_35" parent="terrain" unique_id=1879190127 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.8722864, -11)
+type = 0
+variant = 1
+
+[node name="_Node3D_36" parent="terrain" unique_id=634095103 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.7684886, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_37" parent="terrain" unique_id=1067838730 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.7240124, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_38" parent="terrain" unique_id=121293336 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.7322728, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_39" parent="terrain" unique_id=376064270 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.7600899, -10)
+type = 0
+
+[node name="_Node3D_40" parent="terrain" unique_id=1377593038 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.558138, -10)
+type = 0
+
+[node name="_Node3D_41" parent="terrain" unique_id=1755712282 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.557372, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_42" parent="terrain" unique_id=660602248 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.574561, -10)
+type = 0
+
+[node name="_Node3D_43" parent="terrain" unique_id=108271451 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5578783, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_44" parent="terrain" unique_id=2038979677 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.41039783, -10)
+type = 0
+
+[node name="_Node3D_45" parent="terrain" unique_id=1369724850 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.49798954, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_46" parent="terrain" unique_id=1238963935 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45225254, -10)
+type = 0
+
+[node name="_Node3D_47" parent="terrain" unique_id=1395970009 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.3824938, -10)
+type = 0
+
+[node name="_Node3D_48" parent="terrain" unique_id=1810900625 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.45259297, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_49" parent="terrain" unique_id=2039261019 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.48086238, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_50" parent="terrain" unique_id=1784477992 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.50074357, -10)
+type = 0
+
+[node name="_Node3D_51" parent="terrain" unique_id=1587228091 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.4814439, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_52" parent="terrain" unique_id=860618465 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.49091578, -10)
+type = 0
+
+[node name="_Node3D_53" parent="terrain" unique_id=1222582475 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.5874132, -10)
+type = 0
+
+[node name="_Node3D_54" parent="terrain" unique_id=1419377743 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.60405004, -10)
+type = 0
+
+[node name="_Node3D_55" parent="terrain" unique_id=946158665 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5680205, -10)
+type = 0
+
+[node name="_Node3D_56" parent="terrain" unique_id=590224509 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.6259213, -10)
+type = 0
+
+[node name="_Node3D_57" parent="terrain" unique_id=1896384549 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.7658682, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_58" parent="terrain" unique_id=2096735214 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.6768302, -10)
+type = 0
+
+[node name="_Node3D_59" parent="terrain" unique_id=1478510672 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.6564632, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_60" parent="terrain" unique_id=1276098291 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.8562508, -10)
+type = 0
+variant = 1
+
+[node name="_Node3D_61" parent="terrain" unique_id=1537496937 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.6046239, -9)
+type = 0
+
+[node name="_Node3D_62" parent="terrain" unique_id=1708422637 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.71123594, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_63" parent="terrain" unique_id=91596798 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5929612, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_64" parent="terrain" unique_id=1546763565 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.6011976, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_65" parent="terrain" unique_id=993776510 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5323101, -9)
+type = 0
+
+[node name="_Node3D_66" parent="terrain" unique_id=964971067 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.41214764, -9)
+type = 0
+
+[node name="_Node3D_67" parent="terrain" unique_id=337810028 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.41178373, -9)
+type = 0
+
+[node name="_Node3D_68" parent="terrain" unique_id=1984536014 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.38698223, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_69" parent="terrain" unique_id=799136395 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.40907103, -9)
+type = 0
+
+[node name="_Node3D_70" parent="terrain" unique_id=268842976 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.3036791, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_71" parent="terrain" unique_id=1185369377 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28150612, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_72" parent="terrain" unique_id=1212274101 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.23436885, -9)
+type = 0
+
+[node name="_Node3D_73" parent="terrain" unique_id=636942053 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.2689408, -9)
+type = 0
+
+[node name="_Node3D_74" parent="terrain" unique_id=47770314 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.27746844, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_75" parent="terrain" unique_id=785983062 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.32119134, -9)
+type = 0
+
+[node name="_Node3D_76" parent="terrain" unique_id=1150258793 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.27545822, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_77" parent="terrain" unique_id=2015148350 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.43817863, -9)
+type = 0
+
+[node name="_Node3D_78" parent="terrain" unique_id=691424709 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.47888666, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_79" parent="terrain" unique_id=2128442236 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.49215838, -9)
+type = 0
+
+[node name="_Node3D_80" parent="terrain" unique_id=1289685681 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.37612632, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_81" parent="terrain" unique_id=785954604 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.53930235, -9)
+type = 0
+
+[node name="_Node3D_82" parent="terrain" unique_id=1267675803 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.5700596, -9)
+type = 0
+
+[node name="_Node3D_83" parent="terrain" unique_id=1541247264 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.54428583, -9)
+type = 0
+
+[node name="_Node3D_84" parent="terrain" unique_id=1610063442 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.6143107, -9)
+type = 0
+variant = 1
+
+[node name="_Node3D_85" parent="terrain" unique_id=1770195703 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.6696885, -9)
+type = 0
+
+[node name="_Node3D_86" parent="terrain" unique_id=668386401 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.6599148, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_87" parent="terrain" unique_id=29153602 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.7122644, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_88" parent="terrain" unique_id=1777865289 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.57824695, -8)
+type = 0
+
+[node name="_Node3D_89" parent="terrain" unique_id=1003334361 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.4433203, -8)
+type = 0
+
+[node name="_Node3D_90" parent="terrain" unique_id=1988515641 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.457102, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_91" parent="terrain" unique_id=931360195 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.47220215, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_92" parent="terrain" unique_id=1183979476 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.34179154, -8)
+type = 0
+
+[node name="_Node3D_93" parent="terrain" unique_id=263043545 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.34388903, -8)
+type = 0
+
+[node name="_Node3D_94" parent="terrain" unique_id=1528643347 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.2965794, -8)
+type = 0
+
+[node name="_Node3D_95" parent="terrain" unique_id=549674804 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.27913773, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_96" parent="terrain" unique_id=422797816 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12354347, -8)
+type = 0
+
+[node name="_Node3D_97" parent="terrain" unique_id=677720422 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.05347885, -8)
+type = 0
+
+[node name="_Node3D_98" parent="terrain" unique_id=1672355066 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.11155334, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_99" parent="terrain" unique_id=1584443201 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1671056, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_100" parent="terrain" unique_id=1503324808 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.19272359, -8)
+type = 0
+
+[node name="_Node3D_101" parent="terrain" unique_id=217630587 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.27619672, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_102" parent="terrain" unique_id=1246315482 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.262582, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_103" parent="terrain" unique_id=210586995 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.29375005, -8)
+type = 0
+
+[node name="_Node3D_104" parent="terrain" unique_id=347043348 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.3513836, -8)
+type = 0
+
+[node name="_Node3D_105" parent="terrain" unique_id=637080867 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.40582627, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_106" parent="terrain" unique_id=2013442076 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.4354784, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_107" parent="terrain" unique_id=215682298 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.45414662, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_108" parent="terrain" unique_id=890603889 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5585578, -8)
+type = 0
+
+[node name="_Node3D_109" parent="terrain" unique_id=470497568 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.6365527, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_110" parent="terrain" unique_id=1665820747 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.7029681, -8)
+type = 0
+variant = 1
+
+[node name="_Node3D_111" parent="terrain" unique_id=72509611 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.6944944, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_112" parent="terrain" unique_id=453583570 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5770655, -7)
+type = 0
+
+[node name="_Node3D_113" parent="terrain" unique_id=587686251 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5780182, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_114" parent="terrain" unique_id=619677339 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.44858235, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_115" parent="terrain" unique_id=505177871 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.30908048, -7)
+type = 0
+
+[node name="_Node3D_116" parent="terrain" unique_id=1167074680 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.3022531, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_117" parent="terrain" unique_id=176780245 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.3326306, -7)
+type = 0
+
+[node name="_Node3D_118" parent="terrain" unique_id=1299451038 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.19170348, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_119" parent="terrain" unique_id=6806295 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.15646768, -7)
+type = 0
+
+[node name="_Node3D_120" parent="terrain" unique_id=1060050277 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.18716606, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_121" parent="terrain" unique_id=1664238183 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15844543, -7)
+type = 0
+
+[node name="_Node3D_122" parent="terrain" unique_id=662986871 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.10140669, -7)
+type = 0
+
+[node name="_Node3D_123" parent="terrain" unique_id=1671394746 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.12486625, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_124" parent="terrain" unique_id=1292413349 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1405039, -7)
+type = 0
+
+[node name="_Node3D_125" parent="terrain" unique_id=1241699976 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.153483, -7)
+type = 0
+
+[node name="_Node3D_126" parent="terrain" unique_id=1998731865 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.12681115, -7)
+type = 0
+
+[node name="_Node3D_127" parent="terrain" unique_id=1468704981 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.03978015, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_128" parent="terrain" unique_id=1898254987 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.23930214, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_129" parent="terrain" unique_id=1217744844 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.31205744, -7)
+type = 0
+
+[node name="_Node3D_130" parent="terrain" unique_id=1885511972 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.30881366, -7)
+type = 0
+
+[node name="_Node3D_131" parent="terrain" unique_id=430550908 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.29520738, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_132" parent="terrain" unique_id=984437552 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.45603827, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_133" parent="terrain" unique_id=320010006 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5648989, -7)
+type = 0
+
+[node name="_Node3D_134" parent="terrain" unique_id=43407194 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.53964925, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_135" parent="terrain" unique_id=1628948200 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.66288066, -7)
+type = 0
+variant = 1
+
+[node name="_Node3D_136" parent="terrain" unique_id=1446525410 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.65844643, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_137" parent="terrain" unique_id=666329080 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5551959, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_138" parent="terrain" unique_id=737729283 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.4103777, -6)
+type = 0
+
+[node name="_Node3D_139" parent="terrain" unique_id=486095983 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.3811974, -6)
+type = 0
+
+[node name="_Node3D_140" parent="terrain" unique_id=287321669 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.27974382, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_141" parent="terrain" unique_id=1180900879 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.14458185, -6)
+type = 0
+
+[node name="_Node3D_142" parent="terrain" unique_id=2105300618 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.10421968, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_143" parent="terrain" unique_id=524620162 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.13220361, -6)
+type = 0
+
+[node name="_Node3D_144" parent="terrain" unique_id=1489223125 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.02313678, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_145" parent="terrain" unique_id=133348329 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.027418539, -6)
+type = 0
+
+[node name="_Node3D_146" parent="terrain" unique_id=1892301782 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03251592, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_147" parent="terrain" unique_id=1398634242 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.015856424, -6)
+type = 0
+
+[node name="_Node3D_148" parent="terrain" unique_id=1828046551 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.007610457, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_149" parent="terrain" unique_id=1238282129 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.021856103, -6)
+type = 0
+
+[node name="_Node3D_150" parent="terrain" unique_id=1668333969 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.03600928, -6)
+type = 0
+
+[node name="_Node3D_151" parent="terrain" unique_id=1652953206 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.020944405, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_152" parent="terrain" unique_id=591607756 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.12899132, -6)
+type = 0
+
+[node name="_Node3D_153" parent="terrain" unique_id=1993412792 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.08381252, -6)
+type = 0
+
+[node name="_Node3D_154" parent="terrain" unique_id=393586525 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.13238887, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_155" parent="terrain" unique_id=1191120049 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.17956765, -6)
+type = 0
+
+[node name="_Node3D_156" parent="terrain" unique_id=1744638568 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.25915903, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_157" parent="terrain" unique_id=1232504766 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.4360136, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_158" parent="terrain" unique_id=1785253132 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.4484327, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_159" parent="terrain" unique_id=1090281406 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.62899727, -6)
+type = 0
+
+[node name="_Node3D_160" parent="terrain" unique_id=486860295 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.6978662, -6)
+type = 0
+variant = 1
+
+[node name="_Node3D_161" parent="terrain" unique_id=1526382974 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.49430946, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_162" parent="terrain" unique_id=20552673 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.54794383, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_163" parent="terrain" unique_id=1325898633 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.39000028, -5)
+type = 0
+
+[node name="_Node3D_164" parent="terrain" unique_id=1457329472 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.26609606, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_165" parent="terrain" unique_id=1939324259 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.29649293, -5)
+type = 0
+
+[node name="_Node3D_166" parent="terrain" unique_id=441215477 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.18112421, -5)
+type = 0
+
+[node name="_Node3D_167" parent="terrain" unique_id=441027545 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.0036032966, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_168" parent="terrain" unique_id=1349476031 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.03760674, -5)
+type = 0
+
+[node name="_Node3D_169" parent="terrain" unique_id=1986119850 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.010026454, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_170" parent="terrain" unique_id=427029579 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.025794871, -5)
+type = 0
+
+[node name="_Node3D_171" parent="terrain" unique_id=1655870254 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2076696, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_172" parent="terrain" unique_id=1388598443 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.210822, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_173" parent="terrain" unique_id=331999882 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.1898403, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_174" parent="terrain" unique_id=1859855789 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.17958435, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_175" parent="terrain" unique_id=682171809 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.076052934, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_176" parent="terrain" unique_id=706233161 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.048978865, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_177" parent="terrain" unique_id=1465842041 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.00044524402, -5)
+type = 0
+
+[node name="_Node3D_178" parent="terrain" unique_id=37153213 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.051391304, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_179" parent="terrain" unique_id=1743899714 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.051587157, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_180" parent="terrain" unique_id=1965571591 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.09357666, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_181" parent="terrain" unique_id=691477735 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.23636146, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_182" parent="terrain" unique_id=803868557 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.21662144, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_183" parent="terrain" unique_id=1909195970 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.4031632, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_184" parent="terrain" unique_id=1976182616 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.6180579, -5)
+type = 0
+variant = 1
+
+[node name="_Node3D_185" parent="terrain" unique_id=602550097 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.7662136, -5)
+type = 0
+
+[node name="_Node3D_186" parent="terrain" unique_id=900243982 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.53709465, -4)
+type = 0
+
+[node name="_Node3D_187" parent="terrain" unique_id=464379338 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.4432675, -4)
+type = 0
+variant = 1
+
+[node name="_Node3D_188" parent="terrain" unique_id=1332542599 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.4150235, -4)
+type = 0
+variant = 1
+
+[node name="_Node3D_189" parent="terrain" unique_id=760293081 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.29387173, -4)
+type = 0
+variant = 1
+
+[node name="_Node3D_190" parent="terrain" unique_id=1556794953 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.17335728, -4)
+type = 0
+variant = 1
+
+[node name="_Node3D_191" parent="terrain" unique_id=1832529460 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.20763567, -4)
+type = 0
+
+[node name="_Node3D_192" parent="terrain" unique_id=463187369 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.04816372, -4)
+type = 0
+variant = 1
+
+[node name="_Node3D_193" parent="terrain" unique_id=396240890 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.09225416, -4)
+type = 0
+variant = 1
+
+[node name="_Node3D_194" parent="terrain" unique_id=697971360 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.13652712, -4)
+variant = 1
+
+[node name="rock" parent="terrain/_Node3D_194" unique_id=174985067 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.03819259, -0.94554913, 0.10768567, -0.8384911, 0.07245675, 0.112037845, -0.16057906, -0.15345319, -0.6106371, 0.34804526, 0, 0.36036503)
+
+[node name="_Node3D_195" parent="terrain" unique_id=258426781 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.16968206, -4)
+variant = 1
+
+[node name="_Node3D_197" parent="terrain" unique_id=1617898355 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17792521, -4)
+
+[node name="rock" parent="terrain/_Node3D_197" unique_id=1542619264 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.30709228, 0.93752885, 0.0017271342, 0.12574796, -0.047747936, -0.5705528, -0.83401656, 0.3380073, -0.085388556, 0.1391195, 0, -0.11550845)
+
+[node name="_Node3D_196" parent="terrain/_Node3D_197" unique_id=596965001 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.046617504, 0.86600363, 0.25616187, 0.45123687, 0.20487712, -0.65581286, -0.65664953, 0.20226781, -0.43247628, -0.2857305, 0, -0.16740073)
+
+[node name="_Node3D_198" parent="terrain" unique_id=122851974 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.13252407, -4)
+
+[node name="rock" parent="terrain/_Node3D_198" unique_id=1043016192 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.42141998, 0.5585682, 0.19153506, 0.09960881, -0.4584991, 0.537543, 0.42734656, -0.44395173, -0.31417292, -0.09522835, 0, 0.2675666)
+
+[node name="_Node3D_200" parent="terrain" unique_id=620889998 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.07072727, -4)
+variant = 1
+
+[node name="rock" parent="terrain/_Node3D_200" unique_id=87381277 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.49640858, 0.12855588, -0.41141167, -0.49467567, -0.60555774, 0.22133984, -0.34565496, 0.6820051, 0.27407923, 0.17066719, 0, -0.07070804)
+
+[node name="_Node3D_199" parent="terrain/_Node3D_200" unique_id=1496587304 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.22876938, 0.20955257, 0.89160126, -0.61363345, -0.4720527, -0.17112336, 0.29898253, -0.80850255, 0.33100274, 0.3041104, 0, 0.3498591)
+
+[node name="_Node3D_201" parent="terrain" unique_id=1275110777 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.10147734, -4)
+
+[node name="rock" parent="terrain/_Node3D_201" unique_id=857354748 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.5357993, 0.3360374, 0.28555217, -0.10173537, 0.50107175, -0.46670216, -0.42045525, -0.54946464, -0.2509626, -0.3481548, 0, -0.3104099)
+
+[node name="_Node3D_202" parent="terrain" unique_id=1825988968 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.12719475, -4)
+variant = 1
+
+[node name="_Node3D_203" parent="terrain" unique_id=1726726484 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.14794746, -4)
+variant = 1
+
+[node name="_Node3D_204" parent="terrain" unique_id=1287448927 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.1478573, -4)
+type = 0
+
+[node name="_Node3D_205" parent="terrain" unique_id=46785843 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.164512, -4)
+type = 0
+variant = 1
+
+[node name="_Node3D_206" parent="terrain" unique_id=1365903020 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.032193765, -4)
+type = 0
+variant = 1
+
+[node name="_Node3D_207" parent="terrain" unique_id=1977018539 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.07464055, -4)
+type = 0
+
+[node name="_Node3D_208" parent="terrain" unique_id=1620796817 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.24219081, -4)
+type = 0
+
+[node name="_Node3D_209" parent="terrain" unique_id=440169558 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.2646311, -4)
+type = 0
+
+[node name="_Node3D_210" parent="terrain" unique_id=2020750355 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.481121, -4)
+type = 0
+
+[node name="_Node3D_211" parent="terrain" unique_id=402287641 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.6466168, -4)
+type = 0
+
+[node name="_Node3D_212" parent="terrain" unique_id=1477531050 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.6258069, -4)
+type = 0
+variant = 1
+
+[node name="_Node3D_213" parent="terrain" unique_id=829836816 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.56799585, -3)
+type = 0
+
+[node name="_Node3D_214" parent="terrain" unique_id=625361078 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.38336182, -3)
+type = 0
+variant = 1
+
+[node name="_Node3D_215" parent="terrain" unique_id=540344087 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.3374625, -3)
+type = 0
+
+[node name="_Node3D_216" parent="terrain" unique_id=678000576 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.25863215, -3)
+type = 0
+
+[node name="_Node3D_217" parent="terrain" unique_id=1184682083 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.105370276, -3)
+type = 0
+variant = 1
+
+[node name="_Node3D_218" parent="terrain" unique_id=990869990 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.07890782, -3)
+type = 0
+
+[node name="_Node3D_219" parent="terrain" unique_id=211923015 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.041527238, -3)
+type = 0
+
+[node name="_Node3D_221" parent="terrain" unique_id=1723081571 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.12962686, -3)
+
+[node name="rock" parent="terrain/_Node3D_221" unique_id=1242420655 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.507361, -0.5571541, 0.28186426, 0.6094853, 0.55611384, 0.119134955, -0.3655479, 0.15391953, 0.58984864, -0.3494224, 0, 0.14279898)
+
+[node name="_Node3D_220" parent="terrain/_Node3D_221" unique_id=1603116535 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.5100446, -0.45094416, 0.10255023, -0.08271513, 0.2731977, 0.64018196, -0.41193432, 0.50348806, -0.25552112, -0.38403255, 0, -0.31666908)
+
+[node name="_Node3D_222" parent="terrain" unique_id=850158020 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.14354141, -3)
+type = 0
+
+[node name="_Node3D_223" parent="terrain" unique_id=1093458515 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.0046077427, -3)
+type = 0
+
+[node name="_Node3D_224" parent="terrain" unique_id=188090168 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.15445997, -3)
+type = 0
+
+[node name="_Node3D_225" parent="terrain" unique_id=1513439402 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.12046045, -3)
+type = 0
+
+[node name="_Node3D_226" parent="terrain" unique_id=1225789632 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.25452808, -3)
+type = 0
+
+[node name="_Node3D_227" parent="terrain" unique_id=1796738223 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.47879508, -3)
+type = 0
+variant = 1
+
+[node name="_Node3D_228" parent="terrain" unique_id=36116504 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.5113807, -3)
+type = 0
+
+[node name="_Node3D_229" parent="terrain" unique_id=297688624 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.56851834, -3)
+type = 0
+
+[node name="_Node3D_230" parent="terrain" unique_id=572991840 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5563896, -2)
+type = 0
+variant = 1
+
+[node name="_Node3D_231" parent="terrain" unique_id=1106576638 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.38216022, -2)
+type = 0
+variant = 1
+
+[node name="_Node3D_232" parent="terrain" unique_id=1106913807 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.299625, -2)
+type = 0
+
+[node name="_Node3D_233" parent="terrain" unique_id=714764385 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.09851955, -2)
+type = 0
+variant = 1
+
+[node name="_Node3D_234" parent="terrain" unique_id=918930725 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.116713986, -2)
+type = 0
+
+[node name="_Node3D_235" parent="terrain" unique_id=1739487154 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.04778961, -2)
+type = 0
+
+[node name="_Node3D_236" parent="terrain" unique_id=1260777210 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.12087058, -2)
+type = 0
+
+[node name="_Node3D_237" parent="terrain" unique_id=152393902 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.165444, -2)
+variant = 1
+
+[node name="_Node3D_239" parent="terrain" unique_id=1018403254 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.10779149, -2)
+variant = 1
+
+[node name="rock" parent="terrain/_Node3D_239" unique_id=265382985 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.83045554, 0.19865626, -0.030085256, 0.05465289, -0.07984844, 0.6842983, 0.18136549, -0.8855669, -0.06844968, -0.07831708, 0, -0.20984052)
+
+[node name="_Node3D_238" parent="terrain/_Node3D_239" unique_id=1391707051 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.6667803, 0.28422877, -0.33721226, 0.37593, 0.24823454, -0.79362905, -0.15538645, -0.6190973, -0.47302997, -0.037759326, 0, 0.07315288)
+
+[node name="_Node3D_240" parent="terrain" unique_id=1100201308 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.045133546, -2)
+type = 0
+variant = 1
+
+[node name="_Node3D_241" parent="terrain" unique_id=248187628 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.06628529, -2)
+type = 0
+variant = 1
+
+[node name="_Node3D_242" parent="terrain" unique_id=1411636122 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.1436933, -2)
+type = 0
+variant = 1
+
+[node name="_Node3D_243" parent="terrain" unique_id=703015515 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.21594657, -2)
+type = 0
+
+[node name="_Node3D_244" parent="terrain" unique_id=1963055268 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.2706777, -2)
+type = 0
+variant = 1
+
+[node name="_Node3D_245" parent="terrain" unique_id=425089669 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.48135382, -2)
+type = 0
+variant = 1
+
+[node name="_Node3D_246" parent="terrain" unique_id=1722572916 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.6073531, -2)
+type = 0
+
+[node name="_Node3D_247" parent="terrain" unique_id=492626724 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.4293609, -1)
+type = 0
+
+[node name="_Node3D_248" parent="terrain" unique_id=1364337748 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.4134649, -1)
+type = 0
+variant = 1
+
+[node name="_Node3D_249" parent="terrain" unique_id=153628445 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.3130585, -1)
+type = 0
+
+[node name="_Node3D_250" parent="terrain" unique_id=1190941709 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.17797032, -1)
+type = 0
+variant = 1
+
+[node name="_Node3D_251" parent="terrain" unique_id=1624985421 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.20092447, -1)
+type = 0
+
+[node name="_Node3D_252" parent="terrain" unique_id=1173882488 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.05063262, -1)
+type = 0
+
+[node name="_Node3D_254" parent="terrain" unique_id=896011046 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.163812, -1)
+variant = 1
+
+[node name="rock" parent="terrain/_Node3D_254" unique_id=455296408 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.6767002, 0.22821918, 0.065218136, 0.15648885, -0.60751766, -0.6161073, -0.089302875, 0.66477364, -0.58543247, 0.33072737, 0, 0.196687)
+
+[node name="_Node3D_253" parent="terrain/_Node3D_254" unique_id=1849057579 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.8979339, 0.023859572, 0.18661843, 0.3161481, 0.2399468, -0.48086742, -0.11676147, 0.83317757, 0.13314083, -0.39122504, 0, -0.014383459)
+
+[node name="_Node3D_256" parent="terrain" unique_id=310763606 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.04177435, -1)
+variant = 1
+
+[node name="rock" parent="terrain/_Node3D_256" unique_id=1663726289 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.3476954, -0.40524352, 0.54301524, -0.1348392, 0.75383335, 0.34183836, -0.4949782, 0.079306565, -0.47456056, 0.12214145, 0, 0.029302245)
+
+[node name="_Node3D_255" parent="terrain/_Node3D_256" unique_id=1433598820 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.15140244, -0.7508665, 0.15084115, -0.39290863, 0.038749788, 0.6281779, -0.56982887, -0.22622259, -0.3930633, 0.11685305, 0, -0.39430234)
+
+[node name="_Node3D_257" parent="terrain" unique_id=758180895 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.076595426, -1)
+type = 0
+
+[node name="_Node3D_258" parent="terrain" unique_id=1911972986 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.04721933, -1)
+type = 0
+
+[node name="_Node3D_259" parent="terrain" unique_id=1401038577 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.17351483, -1)
+type = 0
+
+[node name="_Node3D_260" parent="terrain" unique_id=1212841423 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.12414652, -1)
+type = 0
+
+[node name="_Node3D_261" parent="terrain" unique_id=1363941120 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.23879465, -1)
+type = 0
+variant = 1
+
+[node name="_Node3D_262" parent="terrain" unique_id=535560665 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.42882136, -1)
+type = 0
+
+[node name="_Node3D_263" parent="terrain" unique_id=735718850 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.42746577, -1)
+type = 0
+variant = 1
+
+[node name="_Node3D_264" parent="terrain" unique_id=1395495012 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.40727293, 0)
+type = 0
+
+[node name="_Node3D_265" parent="terrain" unique_id=2043953118 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.4114283, 0)
+type = 0
+variant = 1
+
+[node name="_Node3D_266" parent="terrain" unique_id=808476328 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.31167826, 0)
+type = 0
+variant = 1
+
+[node name="_Node3D_267" parent="terrain" unique_id=1317144008 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.12148261, 0)
+type = 0
+
+[node name="_Node3D_268" parent="terrain" unique_id=1523911402 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.017342016, 0)
+type = 0
+
+[node name="_Node3D_269" parent="terrain" unique_id=1547980357 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.023205267, 0)
+type = 0
+
+[node name="_Node3D_271" parent="terrain" unique_id=889730604 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.17712586, 0)
+variant = 1
+
+[node name="rock" parent="terrain/_Node3D_271" unique_id=1439216164 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.73836213, 0.008531512, 0.25530544, -0.24827096, 0.011809832, -0.75892574, -0.010983487, -0.8404785, -0.00807236, 0.10441155, 0, -0.042994585)
+
+[node name="_Node3D_270" parent="terrain/_Node3D_271" unique_id=1201385668 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.012080524, 0.43994159, -0.7122088, 0.1340386, -0.5688545, -0.535701, -0.77446675, -0.105315275, -0.08160551, 0.27743876, 0, 0.09829271)
+
+[node name="_Node3D_273" parent="terrain" unique_id=1945173578 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.11040773, 0)
+variant = 1
+
+[node name="rock" parent="terrain/_Node3D_273" unique_id=278041152 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.7087867, -0.3713529, 0.14785144, -0.07352477, -0.26446533, -0.6262785, 0.38726175, -0.7298805, 0.15170142, -0.022987276, 0, 0.33673358)
+
+[node name="_Node3D_272" parent="terrain/_Node3D_273" unique_id=1324029084 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.2731096, 0.5220723, 0.47711554, 0.6820269, 0.47549182, -0.06690609, -0.38359094, 0.47372139, -0.45865676, 0.19485424, 0, -0.3015241)
+
+[node name="_Node3D_274" parent="terrain" unique_id=1382286793 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.12420671, 0)
+type = 0
+
+[node name="_Node3D_275" parent="terrain" unique_id=691757013 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.033447377, 0)
+type = 0
+
+[node name="_Node3D_276" parent="terrain" unique_id=1742370213 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.1626761, 0)
+type = 0
+
+[node name="_Node3D_277" parent="terrain" unique_id=99465913 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.16988006, 0)
+type = 0
+variant = 1
+
+[node name="_Node3D_278" parent="terrain" unique_id=1042649506 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.26854536, 0)
+type = 0
+variant = 1
+
+[node name="_Node3D_279" parent="terrain" unique_id=1282992735 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.42879936, 0)
+type = 0
+variant = 1
+
+[node name="_Node3D_280" parent="terrain" unique_id=383112418 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.44246387, 0)
+type = 0
+variant = 1
+
+[node name="_Node3D_281" parent="terrain" unique_id=137091430 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.38006213, 1)
+type = 0
+variant = 1
+
+[node name="_Node3D_282" parent="terrain" unique_id=757649877 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.33299693, 1)
+type = 0
+variant = 1
+
+[node name="_Node3D_283" parent="terrain" unique_id=1546947925 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.23728243, 1)
+type = 0
+variant = 1
+
+[node name="_Node3D_284" parent="terrain" unique_id=1146541415 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.06516271, 1)
+type = 0
+
+[node name="_Node3D_285" parent="terrain" unique_id=860036491 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.07433822, 1)
+type = 0
+
+[node name="_Node3D_286" parent="terrain" unique_id=267805177 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -0.0059473896, 1)
+type = 0
+
+[node name="_Node3D_287" parent="terrain" unique_id=1524405006 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.1557459, 1)
+
+[node name="rock" parent="terrain/_Node3D_287" unique_id=276377550 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.09261492, -0.1919601, -0.93946385, 0.23489355, -0.68076235, 0.27260473, -0.88269764, -0.20129776, -0.02602848, 0.20977685, 0, -0.25877938)
+
+[node name="_Node3D_289" parent="terrain" unique_id=302939244 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.18360648, 1)
+variant = 1
+
+[node name="rock" parent="terrain/_Node3D_289" unique_id=776441517 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.27524608, -0.4214716, -0.5958215, 0.30317417, 0.56943303, -0.3229645, 0.46974644, -0.120552294, 0.55756044, -0.16695023, 0, -0.23491164)
+
+[node name="_Node3D_288" parent="terrain/_Node3D_289" unique_id=942390158 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.09518278, 0.7709561, -0.04992427, -0.25940102, 0.03359738, 0.51369333, 0.704911, 0.11646424, 0.18229343, 0.20675313, 0, -0.18122274)
+
+[node name="_Node3D_290" parent="terrain" unique_id=804814223 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.18249404, 1)
+type = 0
+variant = 1
+
+[node name="_Node3D_291" parent="terrain" unique_id=557216841 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.00090684416, 1)
+type = 0
+variant = 1
+
+[node name="_Node3D_292" parent="terrain" unique_id=1197263852 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.1480397, 1)
+type = 0
+variant = 1
+
+[node name="_Node3D_293" parent="terrain" unique_id=1558856295 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.19586426, 1)
+type = 0
+
+[node name="_Node3D_294" parent="terrain" unique_id=85925596 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.30443358, 1)
+type = 0
+
+[node name="_Node3D_295" parent="terrain" unique_id=645650823 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.44040507, 1)
+type = 0
+variant = 1
+
+[node name="_Node3D_296" parent="terrain" unique_id=1712283136 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.3893679, 1)
+type = 0
+variant = 1
+
+[node name="_Node3D_297" parent="terrain" unique_id=1558851693 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5467255, 2)
+type = 0
+
+[node name="_Node3D_298" parent="terrain" unique_id=1676572401 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.34872738, 2)
+type = 0
+
+[node name="_Node3D_299" parent="terrain" unique_id=1232384800 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.26714286, 2)
+type = 0
+
+[node name="_Node3D_300" parent="terrain" unique_id=2115612572 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.1402614, 2)
+type = 0
+
+[node name="_Node3D_301" parent="terrain" unique_id=904287683 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.14874189, 2)
+type = 0
+variant = 1
+
+[node name="_Node3D_302" parent="terrain" unique_id=1876921831 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.06983152, 2)
+type = 0
+variant = 1
+
+[node name="_Node3D_303" parent="terrain" unique_id=1566620635 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.10937786, 2)
+type = 0
+
+[node name="_Node3D_305" parent="terrain" unique_id=743927531 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.08770783, 2)
+
+[node name="rock" parent="terrain/_Node3D_305" unique_id=1237544483 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.52018845, 0.2653922, 0.72370094, -0.68111783, 0.39395308, 0.39865544, -0.19787624, -0.6583638, 0.5302784, -0.34511623, 0, -0.053283505)
+
+[node name="_Node3D_304" parent="terrain/_Node3D_305" unique_id=635031531 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.40741387, 0.7639847, -0.16480073, 0.675517, 0.31948808, -0.3765012, -0.26938033, -0.35428816, -0.69489443, -0.19408666, 0, 0.036641404)
+
+[node name="_Node3D_307" parent="terrain" unique_id=51679388 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.1199217, 2)
+
+[node name="rock" parent="terrain/_Node3D_307" unique_id=865083004 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.477407, -0.6957705, 0.18641266, 0.23670393, -0.057909384, -0.65447724, 0.4983726, 0.694005, 0.13227578, 0.020039031, 0, 0.370695)
+
+[node name="_Node3D_306" parent="terrain/_Node3D_307" unique_id=2061781384 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.047889423, -0.7160867, 0.51785517, 0.80668193, -0.2649747, -0.2801334, 0.41017434, 0.6047264, 0.49047127, -0.09867171, 0, -0.34728575)
+
+[node name="_Node3D_308" parent="terrain" unique_id=1726053382 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.14618592, 2)
+type = 0
+
+[node name="_Node3D_309" parent="terrain" unique_id=78951588 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.058269244, 2)
+type = 0
+
+[node name="_Node3D_310" parent="terrain" unique_id=137963527 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.16150102, 2)
+type = 0
+
+[node name="_Node3D_311" parent="terrain" unique_id=1468600157 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.29233384, 2)
+type = 0
+
+[node name="_Node3D_312" parent="terrain" unique_id=632140089 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.3161281, 2)
+type = 0
+variant = 1
+
+[node name="_Node3D_313" parent="terrain" unique_id=1177381668 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.419996, 2)
+type = 0
+
+[node name="_Node3D_314" parent="terrain" unique_id=292924131 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.5691114, 2)
+type = 0
+variant = 1
+
+[node name="_Node3D_315" parent="terrain" unique_id=1969096835 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5688709, 3)
+type = 0
+variant = 1
+
+[node name="_Node3D_316" parent="terrain" unique_id=653398532 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.39938304, 3)
+type = 0
+
+[node name="_Node3D_317" parent="terrain" unique_id=129284424 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.272761, 3)
+type = 0
+variant = 1
+
+[node name="_Node3D_318" parent="terrain" unique_id=823865586 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.27166608, 3)
+type = 0
+
+[node name="_Node3D_319" parent="terrain" unique_id=1340877739 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.106274545, 3)
+type = 0
+
+[node name="_Node3D_320" parent="terrain" unique_id=2054563783 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.07300848, 3)
+type = 0
+
+[node name="_Node3D_321" parent="terrain" unique_id=823674386 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.035117637, 3)
+type = 0
+
+[node name="_Node3D_323" parent="terrain" unique_id=1678458123 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.15311748, 3)
+
+[node name="rock" parent="terrain/_Node3D_323" unique_id=1380715881 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.8487031, 0.38802397, 0.0148789, 0.022441266, -0.007440329, -0.81696945, -0.39808092, 0.82684237, -0.01433392, 0.055606022, 0, 0.39888301)
+
+[node name="_Node3D_322" parent="terrain/_Node3D_323" unique_id=1272663845 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.89063054, -0.049758233, -0.17467828, 0.2789661, -0.27593118, -0.5188134, -0.0482905, -0.6763079, 0.22452563, -0.37658253, 0, -0.11693826)
+
+[node name="_Node3D_325" parent="terrain" unique_id=14491728 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.12958682, 3)
+
+[node name="rock" parent="terrain/_Node3D_325" unique_id=1710720934 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.5683271, 0.6879563, -0.01636137, -0.0983211, -0.08532476, -0.76570207, -0.7735775, -0.49457866, 0.10934039, 0.14244406, 0, -0.29688513)
+
+[node name="_Node3D_324" parent="terrain/_Node3D_325" unique_id=1530972364 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.050125293, -0.555863, -0.6052932, -0.063848555, -0.7223768, 0.46585432, -0.8417634, 0.087893486, 0.0007084792, -0.097657405, 0, 0.33476412)
+
+[node name="_Node3D_326" parent="terrain" unique_id=1443252484 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.027620139, 3)
+type = 0
+variant = 1
+
+[node name="_Node3D_327" parent="terrain" unique_id=1924808576 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.0348634, 3)
+type = 0
+
+[node name="_Node3D_328" parent="terrain" unique_id=1285108597 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.114892974, 3)
+type = 0
+
+[node name="_Node3D_329" parent="terrain" unique_id=18730935 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.22966933, 3)
+type = 0
+
+[node name="_Node3D_330" parent="terrain" unique_id=927120596 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.31743914, 3)
+type = 0
+
+[node name="_Node3D_331" parent="terrain" unique_id=1959025211 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.40623474, 3)
+type = 0
+variant = 1
+
+[node name="_Node3D_332" parent="terrain" unique_id=1445011747 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.5286176, 3)
+type = 0
+variant = 1
+
+[node name="_Node3D_333" parent="terrain" unique_id=904378404 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.56620115, 4)
+type = 0
+variant = 1
+
+[node name="_Node3D_334" parent="terrain" unique_id=1215808099 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.4335308, 4)
+type = 0
+
+[node name="_Node3D_335" parent="terrain" unique_id=2021108277 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.38679618, 4)
+type = 0
+
+[node name="_Node3D_336" parent="terrain" unique_id=67832774 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.24485368, 4)
+type = 0
+
+[node name="_Node3D_337" parent="terrain" unique_id=127659659 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.06914238, 4)
+type = 0
+variant = 1
+
+[node name="_Node3D_338" parent="terrain" unique_id=528054573 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.013181793, 4)
+type = 0
+
+[node name="_Node3D_339" parent="terrain" unique_id=1120243340 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.03457138, 4)
+type = 0
+
+[node name="_Node3D_341" parent="terrain" unique_id=328739752 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.21947567, 4)
+
+[node name="rock" parent="terrain/_Node3D_341" unique_id=969978158 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.5688072, -0.08321387, 0.18535878, 0.11764045, -0.4944227, -0.3543887, 0.20514277, 0.51426023, -0.3107248, 0.13446681, 0, -0.39120078)
+
+[node name="_Node3D_340" parent="terrain/_Node3D_341" unique_id=1905088399 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.0052132034, 0.08222348, 0.9625358, 0.504646, 0.6451276, -0.0835627, -0.6927784, 0.47055405, -0.053627085, 0.092835635, 0, -0.33108094)
+
+[node name="_Node3D_342" parent="terrain" unique_id=1502238792 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.25035205, 4)
+
+[node name="rock" parent="terrain/_Node3D_342" unique_id=272292843 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.6360573, 0.56708235, 0.07271944, 0.62103206, 0.33540612, 0.42830262, 0.42557973, 0.35809723, -0.5163213, -0.35980505, 0, -0.16903034)
+
+[node name="_Node3D_344" parent="terrain" unique_id=1487632887 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.16824101, 4)
+variant = 1
+
+[node name="rock" parent="terrain/_Node3D_344" unique_id=1716998665 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.4907589, -0.70513564, -0.033417173, -0.4782814, -0.23772308, -0.6665081, 0.62130445, 0.3739761, -0.4866835, -0.39559177, 0, -0.37949356)
+
+[node name="_Node3D_343" parent="terrain/_Node3D_344" unique_id=1530911762 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.30173844, 0.9189676, -0.120784186, 0.121833265, 0.0961745, 0.8617847, 0.83942777, -0.34428823, -0.08166134, 0.050084002, 0, 0.3112079)
+
+[node name="_Node3D_345" parent="terrain" unique_id=986687304 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.18348847, 4)
+variant = 1
+
+[node name="rock" parent="terrain/_Node3D_345" unique_id=1221407922 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.39709723, -0.20183653, 0.63311124, 0.7281373, 0.03732424, -0.36655793, 0.07617802, 0.69536525, 0.20344199, 0.013977901, 0, 0.13076866)
+
+[node name="_Node3D_346" parent="terrain" unique_id=689687326 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.14125687, 4)
+
+[node name="rock" parent="terrain/_Node3D_346" unique_id=1591911078 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.680546, 0.0010467365, 0.5769824, -0.58988047, 0.27261984, -0.6123196, -0.17481232, -0.9239938, -0.18000828, -0.3777665, 0, -0.18998575)
+
+[node name="_Node3D_347" parent="terrain" unique_id=667493730 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.1498774, 4)
+type = 0
+
+[node name="_Node3D_348" parent="terrain" unique_id=659835435 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.047149103, 4)
+type = 0
+variant = 1
+
+[node name="_Node3D_349" parent="terrain" unique_id=1656620347 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.047142696, 4)
+type = 0
+
+[node name="_Node3D_350" parent="terrain" unique_id=1851695205 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.08037438, 4)
+type = 0
+variant = 1
+
+[node name="_Node3D_351" parent="terrain" unique_id=1575110228 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.27600953, 4)
+type = 0
+variant = 1
+
+[node name="_Node3D_352" parent="terrain" unique_id=1796793615 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.46353596, 4)
+type = 0
+variant = 1
+
+[node name="_Node3D_353" parent="terrain" unique_id=164835760 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.42216626, 4)
+type = 0
+
+[node name="_Node3D_354" parent="terrain" unique_id=599212576 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.545065, 4)
+type = 0
+variant = 1
+
+[node name="_Node3D_355" parent="terrain" unique_id=570925332 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5458113, 5)
+type = 0
+
+[node name="_Node3D_356" parent="terrain" unique_id=306116425 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.56409836, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_357" parent="terrain" unique_id=1944066286 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.37669176, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_358" parent="terrain" unique_id=2108124655 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.27875477, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_359" parent="terrain" unique_id=1640651207 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.11939584, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_360" parent="terrain" unique_id=1027965315 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1299963, 5)
+type = 0
+
+[node name="_Node3D_361" parent="terrain" unique_id=241952077 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.0150920525, 5)
+type = 0
+
+[node name="_Node3D_362" parent="terrain" unique_id=112479760 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.037687503, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_363" parent="terrain" unique_id=598173088 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.059506793, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_364" parent="terrain" unique_id=1884935999 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.16714609, 5)
+type = 0
+
+[node name="_Node3D_365" parent="terrain" unique_id=763050973 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10109646, 5)
+
+[node name="rock" parent="terrain/_Node3D_365" unique_id=817978544 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.0979884, 0.58319074, 0.5361038, 0.2992433, -0.515758, 0.52104735, 0.6792081, 0.1430949, -0.30690432, -0.38435358, 0, 0.013105683)
+
+[node name="_Node3D_366" parent="terrain" unique_id=64933277 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.06828475, 5)
+variant = 1
+
+[node name="_Node3D_367" parent="terrain" unique_id=1299216463 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.079856515, 5)
+
+[node name="rock" parent="terrain/_Node3D_367" unique_id=1513599442 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.6732615, 0.011245678, 0.13878727, 0.11990918, 0.4109711, 0.5857671, -0.063196644, 0.65997094, -0.36712843, -0.09624667, 0, 0.13673952)
+
+[node name="_Node3D_368" parent="terrain" unique_id=1018254745 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.19425999, 5)
+
+[node name="rock" parent="terrain/_Node3D_368" unique_id=950896929 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(-0.20053692, -0.5782311, 0.5085376, 0.7390449, 0.18356007, 0.51310086, -0.59076315, 0.4259166, 0.4692642, 0.16211778, 0, 0.32155737)
+
+[node name="_Node3D_369" parent="terrain" unique_id=118659527 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.23346885, 5)
+
+[node name="rock" parent="terrain/_Node3D_369" unique_id=1581221990 instance=ExtResource("6_3c5mn")]
+transform = Transform3D(0.9208267, 0.2403781, -0.098325066, -0.1681548, 0.63238704, 0.27883837, 0.3217244, -0.35747254, 0.4271617, -0.014823362, 0, 0.16026308)
+
+[node name="_Node3D_370" parent="terrain" unique_id=1826952617 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.19223306, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_371" parent="terrain" unique_id=1166285701 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.001259511, 5)
+type = 0
+
+[node name="_Node3D_372" parent="terrain" unique_id=2030243622 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.05903886, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_373" parent="terrain" unique_id=1068097272 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.026766751, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_374" parent="terrain" unique_id=179125769 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.10279057, 5)
+type = 0
+
+[node name="_Node3D_375" parent="terrain" unique_id=1717247235 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.122658074, 5)
+type = 0
+
+[node name="_Node3D_376" parent="terrain" unique_id=1215294648 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.30110997, 5)
+type = 0
+
+[node name="_Node3D_377" parent="terrain" unique_id=41307833 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.47673708, 5)
+type = 0
+
+[node name="_Node3D_378" parent="terrain" unique_id=1140044102 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.6403894, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_379" parent="terrain" unique_id=813762440 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.583244, 5)
+type = 0
+variant = 1
+
+[node name="_Node3D_380" parent="terrain" unique_id=430748939 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5573648, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_381" parent="terrain" unique_id=478137455 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5904123, 6)
+type = 0
+
+[node name="_Node3D_382" parent="terrain" unique_id=1313428019 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.4106211, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_383" parent="terrain" unique_id=1753090101 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.29327384, 6)
+type = 0
+
+[node name="_Node3D_384" parent="terrain" unique_id=831401094 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.27406684, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_385" parent="terrain" unique_id=457820746 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.12860735, 6)
+type = 0
+
+[node name="_Node3D_386" parent="terrain" unique_id=1382056926 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.17446578, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_387" parent="terrain" unique_id=1644186739 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.03447027, 6)
+type = 0
+
+[node name="_Node3D_388" parent="terrain" unique_id=1493182355 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.0027795464, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_389" parent="terrain" unique_id=947008757 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.058204994, 6)
+type = 0
+
+[node name="_Node3D_390" parent="terrain" unique_id=931193705 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.020960214, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_391" parent="terrain" unique_id=1381719015 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.014699259, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_392" parent="terrain" unique_id=1767547182 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.07188311, 6)
+type = 0
+
+[node name="_Node3D_393" parent="terrain" unique_id=1858570820 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.006870618, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_394" parent="terrain" unique_id=1171100450 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.025230931, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_395" parent="terrain" unique_id=268143220 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.01783561, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_396" parent="terrain" unique_id=1437680746 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.008453702, 6)
+type = 0
+
+[node name="_Node3D_397" parent="terrain" unique_id=1375137235 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.18898895, 6)
+type = 0
+
+[node name="_Node3D_398" parent="terrain" unique_id=1197171146 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.17334485, 6)
+type = 0
+
+[node name="_Node3D_399" parent="terrain" unique_id=1412489903 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.12184446, 6)
+type = 0
+
+[node name="_Node3D_400" parent="terrain" unique_id=614159778 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.22786795, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_401" parent="terrain" unique_id=1665802261 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.26602548, 6)
+type = 0
+variant = 1
+
+[node name="_Node3D_402" parent="terrain" unique_id=383912574 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.43043518, 6)
+type = 0
+
+[node name="_Node3D_403" parent="terrain" unique_id=555729447 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.61152333, 6)
+type = 0
+
+[node name="_Node3D_404" parent="terrain" unique_id=1516149703 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.559395, 6)
+type = 0
+
+[node name="_Node3D_405" parent="terrain" unique_id=1278853452 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.6856332, 7)
+type = 0
+
+[node name="_Node3D_406" parent="terrain" unique_id=463782234 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.63080555, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_407" parent="terrain" unique_id=1540857751 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.41746017, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_408" parent="terrain" unique_id=653714303 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.43246263, 7)
+type = 0
+
+[node name="_Node3D_409" parent="terrain" unique_id=655451163 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.26813135, 7)
+type = 0
+
+[node name="_Node3D_410" parent="terrain" unique_id=1200561108 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.27925617, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_411" parent="terrain" unique_id=1075632574 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.17791213, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_412" parent="terrain" unique_id=388664398 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.18811668, 7)
+type = 0
+
+[node name="_Node3D_413" parent="terrain" unique_id=2101586023 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.15760241, 7)
+type = 0
+
+[node name="_Node3D_414" parent="terrain" unique_id=1852737828 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.16491434, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_415" parent="terrain" unique_id=1303154431 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.011289597, 7)
+type = 0
+
+[node name="_Node3D_416" parent="terrain" unique_id=801306156 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.0040710624, 7)
+type = 0
+
+[node name="_Node3D_417" parent="terrain" unique_id=38895202 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05332356, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_418" parent="terrain" unique_id=1929517928 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.009039811, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_419" parent="terrain" unique_id=1868456307 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.10924752, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_420" parent="terrain" unique_id=1374623070 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1581032, 7)
+type = 0
+
+[node name="_Node3D_421" parent="terrain" unique_id=236910129 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.21974364, 7)
+type = 0
+
+[node name="_Node3D_422" parent="terrain" unique_id=1256527903 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.20847507, 7)
+type = 0
+
+[node name="_Node3D_423" parent="terrain" unique_id=1660029313 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.20822614, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_424" parent="terrain" unique_id=1651380083 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.31881016, 7)
+type = 0
+
+[node name="_Node3D_425" parent="terrain" unique_id=1252715799 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.30532616, 7)
+type = 0
+
+[node name="_Node3D_426" parent="terrain" unique_id=1353410701 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.39391214, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_427" parent="terrain" unique_id=1280262246 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.4442819, 7)
+type = 0
+
+[node name="_Node3D_428" parent="terrain" unique_id=1979047480 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.55969286, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_429" parent="terrain" unique_id=2120162840 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.6932917, 7)
+type = 0
+variant = 1
+
+[node name="_Node3D_430" parent="terrain" unique_id=316988294 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.6857544, 8)
+type = 0
+
+[node name="_Node3D_431" parent="terrain" unique_id=1585534129 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.61789376, 8)
+type = 0
+
+[node name="_Node3D_432" parent="terrain" unique_id=713009463 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.385593, 8)
+type = 0
+variant = 1
+
+[node name="_Node3D_433" parent="terrain" unique_id=450772837 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.39587772, 8)
+type = 0
+
+[node name="_Node3D_434" parent="terrain" unique_id=1110328405 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.40635142, 8)
+type = 0
+
+[node name="_Node3D_435" parent="terrain" unique_id=932731651 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.28815752, 8)
+type = 0
+variant = 1
+
+[node name="_Node3D_436" parent="terrain" unique_id=667342116 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.23860595, 8)
+type = 0
+
+[node name="_Node3D_437" parent="terrain" unique_id=2071178503 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.2900719, 8)
+type = 0
+
+[node name="_Node3D_438" parent="terrain" unique_id=2091722736 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.30214682, 8)
+type = 0
+
+[node name="_Node3D_439" parent="terrain" unique_id=1473132896 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.20692997, 8)
+type = 0
+variant = 1
+
+[node name="_Node3D_440" parent="terrain" unique_id=84378008 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18391028, 8)
+type = 0
+variant = 1
+
+[node name="_Node3D_441" parent="terrain" unique_id=1945016112 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.13336447, 8)
+type = 0
+
+[node name="_Node3D_442" parent="terrain" unique_id=1767170696 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.16344677, 8)
+type = 0
+variant = 1
+
+[node name="_Node3D_443" parent="terrain" unique_id=928925378 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.10617413, 8)
+type = 0
+variant = 1
+
+[node name="_Node3D_444" parent="terrain" unique_id=52226450 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.072113656, 8)
+type = 0
+variant = 1
+
+[node name="_Node3D_445" parent="terrain" unique_id=1116308739 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.13243675, 8)
+type = 0
+
+[node name="_Node3D_446" parent="terrain" unique_id=235557407 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.33419013, 8)
+type = 0
+
+[node name="_Node3D_447" parent="terrain" unique_id=1792481535 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.268248, 8)
+type = 0
+variant = 1
+
+[node name="_Node3D_448" parent="terrain" unique_id=518792229 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.31220105, 8)
+type = 0
+variant = 1
+
+[node name="_Node3D_449" parent="terrain" unique_id=1735752294 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.32218772, 8)
+type = 0
+
+[node name="_Node3D_450" parent="terrain" unique_id=278905362 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5283065, 8)
+type = 0
+
+[node name="_Node3D_451" parent="terrain" unique_id=1504457648 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.46644413, 8)
+type = 0
+
+[node name="_Node3D_452" parent="terrain" unique_id=413315716 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.40315157, 8)
+type = 0
+
+[node name="_Node3D_453" parent="terrain" unique_id=1440098550 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.5011277, 8)
+type = 0
+
+[node name="_Node3D_454" parent="terrain" unique_id=1788667208 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.6637976, 8)
+type = 0
+variant = 1
+
+[node name="_Node3D_455" parent="terrain" unique_id=1286325595 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.7463577, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_456" parent="terrain" unique_id=726775847 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.6077327, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_457" parent="terrain" unique_id=171084394 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5062667, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_458" parent="terrain" unique_id=1882956129 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.36247388, 9)
+type = 0
+
+[node name="_Node3D_459" parent="terrain" unique_id=555761262 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.41837794, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_460" parent="terrain" unique_id=1273727051 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.46455252, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_461" parent="terrain" unique_id=1416247385 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.38186997, 9)
+type = 0
+
+[node name="_Node3D_462" parent="terrain" unique_id=1903218625 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.43604857, 9)
+type = 0
+
+[node name="_Node3D_463" parent="terrain" unique_id=1637065706 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.31231323, 9)
+type = 0
+
+[node name="_Node3D_464" parent="terrain" unique_id=63283360 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.34538725, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_465" parent="terrain" unique_id=721073649 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25979245, 9)
+type = 0
+
+[node name="_Node3D_466" parent="terrain" unique_id=384358689 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.22926652, 9)
+type = 0
+
+[node name="_Node3D_467" parent="terrain" unique_id=1419806588 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.3179374, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_468" parent="terrain" unique_id=294829234 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.30554166, 9)
+type = 0
+
+[node name="_Node3D_469" parent="terrain" unique_id=1564302556 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.2895902, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_470" parent="terrain" unique_id=1388959972 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.24536201, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_471" parent="terrain" unique_id=1717376343 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.23981853, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_472" parent="terrain" unique_id=320274791 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.36540017, 9)
+type = 0
+
+[node name="_Node3D_473" parent="terrain" unique_id=1111571957 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.419523, 9)
+type = 0
+
+[node name="_Node3D_474" parent="terrain" unique_id=157671537 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.42927736, 9)
+type = 0
+
+[node name="_Node3D_475" parent="terrain" unique_id=1871653029 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.47580504, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_476" parent="terrain" unique_id=1512201561 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.42017198, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_477" parent="terrain" unique_id=306341419 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.50627786, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_478" parent="terrain" unique_id=654070080 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.5655587, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_479" parent="terrain" unique_id=1222926115 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.7618265, 9)
+type = 0
+variant = 1
+
+[node name="_Node3D_480" parent="terrain" unique_id=1312882327 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.6645452, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_481" parent="terrain" unique_id=338476201 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.64460355, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_482" parent="terrain" unique_id=498408916 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5335092, 10)
+type = 0
+
+[node name="_Node3D_483" parent="terrain" unique_id=1678770913 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.57789576, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_484" parent="terrain" unique_id=998161607 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.62148625, 10)
+type = 0
+
+[node name="_Node3D_485" parent="terrain" unique_id=1258997144 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.6674303, 10)
+type = 0
+
+[node name="_Node3D_486" parent="terrain" unique_id=452926188 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.45390117, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_487" parent="terrain" unique_id=1402737389 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.4204357, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_488" parent="terrain" unique_id=1828308387 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.40738153, 10)
+type = 0
+
+[node name="_Node3D_489" parent="terrain" unique_id=697481688 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.46041298, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_490" parent="terrain" unique_id=1870372062 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39876443, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_491" parent="terrain" unique_id=1509208713 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.38051334, 10)
+type = 0
+
+[node name="_Node3D_492" parent="terrain" unique_id=802892406 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.49196565, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_493" parent="terrain" unique_id=2071306106 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.46791303, 10)
+type = 0
+
+[node name="_Node3D_494" parent="terrain" unique_id=1361878319 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.41573343, 10)
+type = 0
+
+[node name="_Node3D_495" parent="terrain" unique_id=1199355981 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.42938304, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_496" parent="terrain" unique_id=320815478 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.40248138, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_497" parent="terrain" unique_id=1196767312 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.37240022, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_498" parent="terrain" unique_id=831117397 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.3548867, 10)
+type = 0
+
+[node name="_Node3D_499" parent="terrain" unique_id=347041295 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5317081, 10)
+type = 0
+
+[node name="_Node3D_500" parent="terrain" unique_id=1833747434 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5970643, 10)
+type = 0
+
+[node name="_Node3D_501" parent="terrain" unique_id=20935455 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.57902807, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_502" parent="terrain" unique_id=1282705128 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5178545, 10)
+type = 0
+
+[node name="_Node3D_503" parent="terrain" unique_id=349440241 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.7089769, 10)
+type = 0
+variant = 1
+
+[node name="_Node3D_504" parent="terrain" unique_id=235459737 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.75521266, 10)
+type = 0
+
+[node name="_Node3D_505" parent="terrain" unique_id=1258341823 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.75187963, 11)
+type = 0
+
+[node name="_Node3D_506" parent="terrain" unique_id=1167691000 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.6911959, 11)
+type = 0
+
+[node name="_Node3D_507" parent="terrain" unique_id=2054113673 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.71476173, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_508" parent="terrain" unique_id=2012308486 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.7153997, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_509" parent="terrain" unique_id=973710031 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.71205795, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_510" parent="terrain" unique_id=1283296369 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.6024682, 11)
+type = 0
+
+[node name="_Node3D_511" parent="terrain" unique_id=1748841533 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.60527146, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_512" parent="terrain" unique_id=263215275 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.587834, 11)
+type = 0
+
+[node name="_Node3D_513" parent="terrain" unique_id=720630490 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5608617, 11)
+type = 0
+
+[node name="_Node3D_514" parent="terrain" unique_id=1181838298 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.42426583, 11)
+type = 0
+
+[node name="_Node3D_515" parent="terrain" unique_id=1507849073 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39549387, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_516" parent="terrain" unique_id=1139314272 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.41081798, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_517" parent="terrain" unique_id=49323755 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.41990635, 11)
+type = 0
+
+[node name="_Node3D_518" parent="terrain" unique_id=1328512493 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.41460514, 11)
+type = 0
+
+[node name="_Node3D_519" parent="terrain" unique_id=267947911 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.36038795, 11)
+type = 0
+
+[node name="_Node3D_520" parent="terrain" unique_id=1629363644 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.41643643, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_521" parent="terrain" unique_id=1117225214 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5695444, 11)
+type = 0
+
+[node name="_Node3D_522" parent="terrain" unique_id=496230363 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.5686385, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_523" parent="terrain" unique_id=89348511 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5149082, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_524" parent="terrain" unique_id=2129632117 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.51840353, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_525" parent="terrain" unique_id=2132754588 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.7382318, 11)
+type = 0
+
+[node name="_Node3D_526" parent="terrain" unique_id=1227569084 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.7511731, 11)
+type = 0
+
+[node name="_Node3D_527" parent="terrain" unique_id=1606244569 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.6960192, 11)
+type = 0
+variant = 1
+
+[node name="_Node3D_528" parent="terrain" unique_id=489108126 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.694008, 11)
+type = 0
+
+[node name="_Node3D_529" parent="terrain" unique_id=511662169 instance=ExtResource("5_o73k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.84648275, 11)
+type = 0
+variant = 1

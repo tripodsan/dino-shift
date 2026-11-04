@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b6vxcj3j3e85f"]
+
+[ext_resource type="ArrayMesh" uid="uid://dxd1ks7by8fhq" path="res://assets/dodecahendron.tres" id="1_d1bt4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1mssg"]
+albedo_color = Color(0.38359725, 0.38359725, 0.38359722, 1)
+
+[node name="rock" type="Node3D" unique_id=174985067]
+
+[node name="Dodecahendron" type="MeshInstance3D" parent="." unique_id=85536416]
+transform = Transform3D(0.07773759, 0.10316927, -0.0072557284, -0.12987028, 0.06120309, 0.019484235, 0.022351181, -0.003206465, 0.13844752, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_1mssg")
+mesh = ExtResource("1_d1bt4")

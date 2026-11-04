@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cgxv04jo64j0y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyae8"]
+albedo_color = Color(0.43, 0.25943336, 0.06449999, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hqkmm"]
+top_radius = 0.1
+bottom_radius = 0.2
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ivag"]
+albedo_color = Color(0.37141266, 0.70112854, 0.054154, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tyae8"]
+material = SubResource("StandardMaterial3D_3ivag")
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.5
+
+[node name="tree" type="Node3D" unique_id=697650778]
+
+[node name="stem" type="MeshInstance3D" parent="." unique_id=1348105188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_tyae8")
+mesh = SubResource("CylinderMesh_hqkmm")
+
+[node name="leaves" type="MeshInstance3D" parent="." unique_id=797851853]
+transform = Transform3D(0.55162466, -0.8340925, 0, 0.8340925, 0.55162466, 0, 0, 0, 1, -0.21433431, 1.1135677, 0)
+mesh = SubResource("CylinderMesh_tyae8")
+
+[node name="leaves2" type="MeshInstance3D" parent="." unique_id=820238147]
+transform = Transform3D(0.2823097, -0.42687064, -0.8591174, 0.8340925, 0.55162466, 2.3444352e-08, 0.47391033, -0.7165833, 0.5117786, -0.14498958, 1.1135677, -0.21794079)
+mesh = SubResource("CylinderMesh_tyae8")
+
+[node name="leaves3" type="MeshInstance3D" parent="." unique_id=1077471315]
+transform = Transform3D(-0.5152108, 0.77903223, -0.3573047, 0.8340926, 0.5516247, 6.112853e-08, 0.19709817, -0.2980252, -0.9339879, 0.244663, 1.1135677, -0.10236621)
+mesh = SubResource("CylinderMesh_tyae8")
+
+[node name="leaves4" type="MeshInstance3D" parent="." unique_id=1202688791]
+transform = Transform3D(-0.07841826, 0.11857347, 0.9898439, 0.83409274, 0.5516248, 9.043651e-08, -0.54602236, 0.82562137, -0.14215872, 0.033326626, 1.1135677, 0.2509625)
+mesh = SubResource("CylinderMesh_tyae8")

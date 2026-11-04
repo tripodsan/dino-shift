@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cpcsor27pfg3m"]
 
-[ext_resource type="PackedScene" path="res://levels/level1.tscn" id="1_0uvjf"]
 [ext_resource type="Script" uid="uid://c7ro1gek6wdeb" path="res://view/level.gd" id="1_kr3q7"]
+[ext_resource type="Script" uid="uid://b4m504e6xpbcm" path="res://scripts/world.gd" id="1_mof3u"]
+[ext_resource type="Script" uid="uid://dbbt6oav0q7c2" path="res://sim/level.gd" id="1_wp0oj"]
 [ext_resource type="Resource" uid="uid://bng6aql3nntcp" path="res://levels/level1.tres" id="2_s35nk"]
 [ext_resource type="Material" uid="uid://dvioht817ima" path="res://objects/lava.material" id="4_wp0oj"]
 
@@ -15,9 +16,13 @@ sky_material = SubResource("ProceduralSkyMaterial_0uvjf")
 [sub_resource type="Environment" id="Environment_mof3u"]
 background_mode = 1
 background_color = Color(0.43, 0.27426836, 0.20210001, 1)
-background_energy_multiplier = 0.79
+background_energy_multiplier = 0.9
 sky = SubResource("Sky_wp0oj")
-glow_enabled = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0uvjf"]
+noise_type = 3
+frequency = 0.0351
+fractal_octaves = 2
 
 [sub_resource type="QuadMesh" id="QuadMesh_hqkmm"]
 material = ExtResource("4_wp0oj")
@@ -43,20 +48,23 @@ light_energy = 10.54
 shadow_enabled = true
 sky_mode = 1
 
-[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1074538529]
-transform = Transform3D(-0.28787386, -0.9316454, -0.22173317, 0.3554455, -0.318939, 0.8785992, -0.88926214, 0.17411171, 0.42296332, -0.011072874, 0.30263376, 0.021082759)
-radius = 0.2
-smooth_faces = false
+[node name="world" type="Node3D" parent="." unique_id=261471552 node_paths=PackedStringArray("current_level")]
+script = ExtResource("1_mof3u")
+current_level = NodePath("level1")
 
-[node name="world" type="Node3D" parent="." unique_id=261471552]
-
-[node name="level2" parent="world" unique_id=1997389570 instance=ExtResource("1_0uvjf")]
+[node name="sim" type="Node" parent="world" unique_id=396447557]
+script = ExtResource("1_wp0oj")
 
 [node name="level1" type="Node3D" parent="world" unique_id=1648158994]
 script = ExtResource("1_kr3q7")
-data = ExtResource("2_s35nk")
+default_data = ExtResource("2_s35nk")
+noise = SubResource("FastNoiseLite_0uvjf")
 
 [node name="plates" type="Node3D" parent="world/level1" unique_id=1212055135]
+
+[node name="terrain" type="Node3D" parent="world/level1" unique_id=1793064018]
+
+[node name="arrows" type="Node3D" parent="world/level1" unique_id=1718557199]
 
 [node name="pivot" type="Node3D" parent="world" unique_id=715605999]
 
@@ -64,7 +72,7 @@ data = ExtResource("2_s35nk")
 transform = Transform3D(0.70710677, -0.3535534, 0.6123724, 0, 0.8660254, 0.50000006, -0.70710677, -0.3535534, 0.6123724, 15.379028, 10.622681, 13.195923)
 projection = 1
 fov = 6.3
-size = 4.075
+size = 7.0
 
 [node name="ground" type="MeshInstance3D" parent="world" unique_id=1976459715]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.611, 0)
