@@ -1,6 +1,6 @@
 @tool
 extends GridMap
-class_name EditorMap
+class_name GodotEditorMap
 
 @export var plate_mesh: Mesh
 @export var plate_material: ShaderMaterial

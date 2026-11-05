@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7ro1gek6wdeb" path="res://view/level.gd" id="1_kr3q7"]
 [ext_resource type="Script" uid="uid://b4m504e6xpbcm" path="res://scripts/world.gd" id="1_mof3u"]
-[ext_resource type="Script" uid="uid://dbbt6oav0q7c2" path="res://sim/level.gd" id="1_wp0oj"]
+[ext_resource type="Script" uid="uid://dbbt6oav0q7c2" path="res://sim/level_sim.gd" id="1_wp0oj"]
 [ext_resource type="Resource" uid="uid://bng6aql3nntcp" path="res://levels/level1.tres" id="2_s35nk"]
 [ext_resource type="Material" uid="uid://dvioht817ima" path="res://objects/lava.material" id="4_wp0oj"]
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="MeshLibrary" uid="uid://bsoipkqdcbu5v" path="res://editor/tiles_library.res" id="1_4trpc"]
 [ext_resource type="Script" uid="uid://djwctmgca4grq" path="res://editor/godot_level_editor.gd" id="1_280tk"]
-[ext_resource type="Script" uid="uid://cwb002egyholk" path="res://editor/editor_map.gd" id="1_cagfi"]
+[ext_resource type="Script" uid="uid://cwb002egyholk" path="res://editor/godot_editor_map.gd" id="1_cagfi"]
 [ext_resource type="Resource" uid="uid://bng6aql3nntcp" path="res://levels/level1.tres" id="2_5o4mt"]
 [ext_resource type="BoxMesh" uid="uid://b411ywfaifw4t" path="res://objects/plate_mesh.tres" id="2_aqvwb"]
 [ext_resource type="Material" uid="uid://es2swwgej26c" path="res://objects/plate_material.tres" id="3_4trpc"]
@@ -34,10 +34,24 @@ plate_mesh = ExtResource("2_aqvwb")
 plate_material = ExtResource("3_4trpc")
 out_path = "res://editor/tiles_library.res"
 
+[node name="spares" type="GridMap" parent="." unique_id=868409299]
+mesh_library = ExtResource("1_4trpc")
+cell_size = Vector3(1, 1, 1)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+data = {
+"cells": PackedInt32Array(1, 3, 1)
+}
+script = ExtResource("1_cagfi")
+plate_mesh = ExtResource("2_aqvwb")
+plate_material = ExtResource("3_4trpc")
+out_path = "res://editor/tiles_library.res"
+
 [node name="objects" type="Node3D" parent="." unique_id=1241699543]
 
 [node name="goal" parent="objects" unique_id=1698258200 instance=ExtResource("6_5o4mt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.2700007, 0)
 
 [node name="spawn" type="MeshInstance3D" parent="objects" unique_id=1744753927]
 mesh = SubResource("CapsuleMesh_hqkmm")

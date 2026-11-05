@@ -11,3 +11,11 @@ func _ready() -> void:
 func load_level()->void:
   sim.init(current_level.default_data)
   current_level.init(sim)
+
+func _unhandled_key_input(event):
+  if event.is_action_pressed("rotate_left"):
+    current_level.rotate_spare(-1)
+  elif event.is_action_pressed("rotate_right"):
+    current_level.rotate_spare(1)
+  elif event.is_action_pressed("skip"):
+    current_level.skip_move()

@@ -36,7 +36,7 @@ var inputs:Dictionary[Vector2i, int]
 # counter part output of an input. might be empty or a fixed block
 var outputs:Dictionary[Vector2i, Vector2i]
 
-var spare:PathCell
+var spares:Array[PathCell] = []
 
 var goal:Vector2i
 
@@ -53,17 +53,19 @@ func _get_mask(pd:PlateData)->int:
   return m
 
 func _init_board(data:LevelData)->void:
-  spare = PathCell.new(_get_mask(data.spare), false)
-  for pos:Vector2i in data.cells:
-    var pd:PlateData = data.cells[pos]
-    if pd.type == PlateData.TYPE.PATH:
-      cells[pos] = PathCell.new(_get_mask(pd), false)
-    elif pd.type == PlateData.TYPE.ROCK:
-      cells[pos] = PathCell.new(_get_mask(pd), true)
-    elif pd.type == PlateData.TYPE.SPAWN:
+  for pos:Vector2i in data.plates:
+    var pd:PlateData = data.plates[pos]
+    cells[pos] = PathCell.new(_get_mask(pd), pd.fixed)
+
+  for pos:Vector2i in data.features:
+    var pd:FeatureData = data.features[pos]
+    if pd.type == FeatureData.TYPE.SPAWN:
       pawns[pos] = pd.rot
-    elif pd.type == PlateData.TYPE.GOAL:
+    elif pd.type == FeatureData.TYPE.GOAL:
       goal = pos
+
+  for pd:PlateData in data.spares:
+    spares.append(PathCell.new(_get_mask(pd), false))
 
 func _init_inputs()->void:
   for pos:Vector2i in cells:
@@ -99,9 +101,9 @@ func make_move(pos:Vector2i)->Array[Change]:
     var prev = p + dir
     if prev == pos:
       # add new tile
+      var spare:PathCell = spares.pop_front()
       changes.append(Change.new(ChangeType.ADD, p, d, spare))
       cells[p] = spare
-      spare = null
       break;
 
     var cell = cells.get(prev)
@@ -114,5 +116,5 @@ func make_move(pos:Vector2i)->Array[Change]:
       cells[p] = cell
       changes.append(Change.new(ChangeType.MOVE, prev, d, cell))
     p = prev
-    spare = removed
+    spares.append(removed)
   return changes

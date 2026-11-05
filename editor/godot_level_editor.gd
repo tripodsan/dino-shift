@@ -1,8 +1,9 @@
 @tool
 extends Node3D
 
-@onready var map: EditorMap = $map
+@onready var map: GodotEditorMap = $map
 @onready var objects: Node3D = $objects
+@onready var spares_map:GodotEditorMap = $spares
 
 @export var data: LevelData
 @export_tool_button("Bake Level Data") var bake_action = bake
@@ -24,17 +25,30 @@ func bake() -> void:
     var kind := name.trim_suffix("_rock")
     var pd:PlateData = PlateData.new()
     pd.rot = rot
-    pd.type = PlateData.TYPE.ROCK if name.ends_with('_rock') else PlateData.TYPE.PATH
+    pd.fixed = name.ends_with('_rock')
     pd.path_mask = BASE.get(kind, 0)
     cells[Vector2i(c.x, c.z)] = pd
 
-  var features:Dictionary[Vector2i, PlateData]= {}
-  for n in objects.get_children():
+  var spares:Array[PlateData]
+  for c in spares_map.get_used_cells():
+    var name := spares_map.mesh_library.get_item_name(spares_map.get_cell_item(c))   # e.g. "corner", "corner_rock", "nest"
+    var b := spares_map.get_basis_with_orthogonal_index(spares_map.get_cell_item_orientation(c))
+    var rot := int(round(-b.get_euler().y / (PI / 2.0)))
+    var kind := name.trim_suffix("_rock")
     var pd:PlateData = PlateData.new()
-    pd.type = PlateData.TYPE[n.name.to_upper()]
+    pd.rot = rot
+    pd.fixed = name.ends_with('_rock')
+    pd.path_mask = BASE.get(kind, 0)
+    spares.append(pd)
+
+  var features:Dictionary[Vector2i, FeatureData]= {}
+  for n in objects.get_children():
+    var pd:FeatureData = FeatureData.new()
+    pd.type = FeatureData.TYPE[n.name.to_upper()]
     features[Vector2i(n.position.x, n.position.z)] = pd
 
-  data.cells = cells
+  data.plates = cells
   data.features = features
+  data.spares = spares
   ResourceSaver.save(data)
   print("Baked %d cells, %d features" % [cells.size(), features.size()])

@@ -1,8 +1,8 @@
 extends Resource
 class_name LevelData
 
-@export var cells:Dictionary[Vector2i, PlateData] = {}
+@export var plates:Dictionary[Vector2i, PlateData] = {}
 
-@export var features:Dictionary[Vector2i, PlateData] = {}
+@export var features:Dictionary[Vector2i, FeatureData] = {}
 
-@export var spare:PlateData
+@export var spares:Array[PlateData]
