@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://5ptvqjqbamu1"]
 
-[sub_resource type="SystemFont" id="SystemFont_dmjyp"]
+[ext_resource type="FontFile" uid="uid://do8d31vkgil67" path="res://fonts/Fredoka-Regular.ttf" id="1_touxu"]
 
 [resource]
-default_font = SubResource("SystemFont_dmjyp")
-default_font_size = 40
+default_font = ExtResource("1_touxu")
+default_font_size = 30

@@ -1,6 +1,8 @@
 extends Resource
 class_name PlateData
 
+@export var id:int = 0
+
 @export var rot:int = 0
 
 @export var fixed:bool = false

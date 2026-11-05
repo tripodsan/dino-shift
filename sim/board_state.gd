@@ -4,17 +4,23 @@ class_name BoardState
 enum ChangeType { MOVE, ADD, DELETE }
 
 class PathCell extends RefCounted:
+  var id:int
   var mask:int
   var fixed:bool
-  func _init(m_mask, p_fixed):
+  func _init(m_id:int, m_mask:int, p_fixed:bool):
+    id = m_id
     mask = m_mask
     fixed = p_fixed
 
 class Change extends RefCounted:
   var type:ChangeType
-  var pos:Vector2i # position *before* the change
-  var dir:int
   var cell:PathCell
+
+  # new position
+  var pos:Vector2i
+
+  # direction of the change
+  var dir:int
 
   func _init(t:ChangeType, p:Vector2i, d:int, c:PathCell):
     type = t
@@ -23,7 +29,7 @@ class Change extends RefCounted:
     cell = c
 
   func _to_string() -> String:
-    return '%s(%s->%d)' % [ChangeType.find_key(type), pos, dir]
+    return '%s[%d](%s->%d)' % [ChangeType.find_key(type), cell.id, pos, dir]
 
 # [position, cell]
 var cells:Dictionary[Vector2i, PathCell]
@@ -33,6 +39,7 @@ var pawns:Dictionary[Vector2i, int]
 
 # allowed input directions [pos, direction]
 var inputs:Dictionary[Vector2i, int]
+
 # counter part output of an input. might be empty or a fixed block
 var outputs:Dictionary[Vector2i, Vector2i]
 
@@ -46,16 +53,18 @@ func init(data:LevelData)->void:
   _init_board(data)
   _init_inputs()
 
-func _get_mask(pd:PlateData)->int:
-  var m = pd.path_mask
-  for i in pd.rot:
-    m = (m >> 1) | (m << 3)
+func _rotate_mask(m:int, d:int)->int:
+  for i in posmod(d, 4):
+    m = (m >> 1) | (m << 3)&0xf
   return m
+
+func _get_mask(pd:PlateData)->int:
+  return _rotate_mask(pd.path_mask, pd.rot)
 
 func _init_board(data:LevelData)->void:
   for pos:Vector2i in data.plates:
     var pd:PlateData = data.plates[pos]
-    cells[pos] = PathCell.new(_get_mask(pd), pd.fixed)
+    cells[pos] = PathCell.new(pd.id, _get_mask(pd), pd.fixed)
 
   for pos:Vector2i in data.features:
     var pd:FeatureData = data.features[pos]
@@ -65,7 +74,7 @@ func _init_board(data:LevelData)->void:
       goal = pos
 
   for pd:PlateData in data.spares:
-    spares.append(PathCell.new(_get_mask(pd), false))
+    spares.append(PathCell.new(pd.id, _get_mask(pd), false))
 
 func _init_inputs()->void:
   for pos:Vector2i in cells:
@@ -87,14 +96,18 @@ func _init_inputs()->void:
       if not blocked:
         inputs[p] = posmod(2 + i, 4)
 
+func rotate_spare(d:int)->void:
+  var c:PathCell = spares[0]
+  var m:int = c.mask
+  c.mask = _rotate_mask(m, d)
+  prints('rotate spare %d: %s -> %s' % [d, String.num_int64(m, 2).pad_zeros(4), String.num_int64(c.mask, 2).pad_zeros(4)])
+
 func make_move(pos:Vector2i)->Array[Change]:
-  # assume all inputs are already correct calculated
-  # so every input is possible
+  # assume all inputs are already correctly calculated so every input is possible
+  assert(not spares.is_empty())
   var d:int = inputs[pos]
   var dir:Vector2i = Global.DIRS[posmod(d + 2, 4)]
   var changes:Array[Change] = []
-  #prints(pos, d, dir, outputs[pos])
-  #return  changes
   var p := outputs[pos]
   var removed:PathCell = null
   while p != pos:
@@ -106,15 +119,15 @@ func make_move(pos:Vector2i)->Array[Change]:
       cells[p] = spare
       break;
 
-    var cell = cells.get(prev)
-    if not cell: break
+    var cell:PathCell = cells[prev]
     cells.erase(prev)
     if not removed:
       removed = cell
       changes.append(Change.new(ChangeType.DELETE, prev, d, cell))
     else:
       cells[p] = cell
-      changes.append(Change.new(ChangeType.MOVE, prev, d, cell))
+      changes.append(Change.new(ChangeType.MOVE, p, d, cell))
     p = prev
-    spares.append(removed)
+  assert(removed)
+  spares.append(removed)
   return changes

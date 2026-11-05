@@ -18,16 +18,19 @@ func rotate_mask(m: int, quarter_turns: int) -> int:
 
 func bake() -> void:
   var cells:Dictionary[Vector2i, PlateData]= {}
+  var id:int = 0
   for c in map.get_used_cells():
     var name := map.mesh_library.get_item_name(map.get_cell_item(c))   # e.g. "corner", "corner_rock", "nest"
     var b := map.get_basis_with_orthogonal_index(map.get_cell_item_orientation(c))
     var rot := int(round(-b.get_euler().y / (PI / 2.0)))
     var kind := name.trim_suffix("_rock")
     var pd:PlateData = PlateData.new()
+    pd.id = id
     pd.rot = rot
     pd.fixed = name.ends_with('_rock')
     pd.path_mask = BASE.get(kind, 0)
     cells[Vector2i(c.x, c.z)] = pd
+    id += 1
 
   var spares:Array[PlateData]
   for c in spares_map.get_used_cells():
@@ -36,16 +39,20 @@ func bake() -> void:
     var rot := int(round(-b.get_euler().y / (PI / 2.0)))
     var kind := name.trim_suffix("_rock")
     var pd:PlateData = PlateData.new()
+    pd.id = id
     pd.rot = rot
     pd.fixed = name.ends_with('_rock')
     pd.path_mask = BASE.get(kind, 0)
     spares.append(pd)
+    id += 1
 
   var features:Dictionary[Vector2i, FeatureData]= {}
   for n in objects.get_children():
     var pd:FeatureData = FeatureData.new()
+    pd.id = id
     pd.type = FeatureData.TYPE[n.name.to_upper()]
     features[Vector2i(n.position.x, n.position.z)] = pd
+    id += 1
 
   data.plates = cells
   data.features = features

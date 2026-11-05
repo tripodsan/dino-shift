@@ -15,3 +15,6 @@ func make_move(pos:Vector2i)->Array[BoardState.Change]:
   var changes := board_state.make_move(pos)
   prints(changes)
   return changes
+
+func rotate_spare(dir:int)->void:
+  board_state.rotate_spare(dir)

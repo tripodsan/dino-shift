@@ -5,6 +5,10 @@
 [ext_resource type="Script" uid="uid://dbbt6oav0q7c2" path="res://sim/level_sim.gd" id="1_wp0oj"]
 [ext_resource type="Resource" uid="uid://bng6aql3nntcp" path="res://levels/level1.tres" id="2_s35nk"]
 [ext_resource type="Material" uid="uid://dvioht817ima" path="res://objects/lava.material" id="4_wp0oj"]
+[ext_resource type="Theme" uid="uid://5ptvqjqbamu1" path="res://ui_theme.tres" id="6_hcewj"]
+[ext_resource type="FontFile" uid="uid://bb82umv6wi4vn" path="res://fonts/Gluten-ExtraBold.ttf" id="7_jk0gk"]
+[ext_resource type="FontFile" uid="uid://yvxrpxxo5uup" path="res://fonts/Kablammo-Regular-VariableFont_MORF.ttf" id="8_jk0gk"]
+[ext_resource type="Script" uid="uid://bwx7pycv5b7ba" path="res://scripts/title_animation.gd" id="9_e8ttj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0uvjf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -28,6 +32,35 @@ fractal_octaves = 2
 material = ExtResource("4_wp0oj")
 size = Vector2(62, 30)
 orientation = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hcewj"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 5
+
+[sub_resource type="FontVariation" id="FontVariation_jk0gk"]
+base_font = ExtResource("8_jk0gk")
+variation_opentype = {
+1297044038: 55.330129134961005
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e8ttj"]
+content_margin_left = 30.0
+content_margin_top = 0.0
+content_margin_right = 30.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12758501, 0.19, 0.051299997, 0.627451)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 
 [node name="game" type="Node3D" unique_id=465486218]
 
@@ -78,3 +111,58 @@ size = 7.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.611, 0)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_hqkmm")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1883214002]
+
+[node name="gui" type="Control" parent="CanvasLayer" unique_id=1707246737]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("6_hcewj")
+
+[node name="margin" type="MarginContainer" parent="CanvasLayer/gui" unique_id=1233229679]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/gui/margin" unique_id=532213912]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hcewj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/gui/margin/PanelContainer" unique_id=1295963531]
+layout_mode = 2
+
+[node name="level" type="Label" parent="CanvasLayer/gui/margin/PanelContainer/VBoxContainer" unique_id=195486942]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_jk0gk")
+theme_override_font_sizes/font_size = 50
+text = "Lush Forest - Basin 1"
+
+[node name="Label2" type="Label" parent="CanvasLayer/gui/margin/PanelContainer/VBoxContainer" unique_id=1910543281]
+layout_mode = 2
+text = "E -> rotate right
+Q -> rotate left
+Space -> skip"
+
+[node name="title" type="Label" parent="CanvasLayer/gui/margin" unique_id=618727303]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_fonts/font = SubResource("FontVariation_jk0gk")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_e8ttj")
+text = "DinO SHIFT"
+script = ExtResource("9_e8ttj")
