@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://dnklnj766ecdf"]
+
+[ext_resource type="Script" uid="uid://dnxbfv8leossu" path="res://objects/dino_visual.gd" id="1_ymjgc"]
+[ext_resource type="Material" uid="uid://bunxg0xsccq42" path="res://objects/trex_skin.material" id="2_pq1gr"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_hqkmm"]
+material = ExtResource("2_pq1gr")
+size = Vector3(0.2, 0.3, 0.3)
+
+[sub_resource type="SphereMesh" id="SphereMesh_12346"]
+material = ExtResource("2_pq1gr")
+height = 0.837
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ivag"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_tyae8"]
+material = SubResource("StandardMaterial3D_3ivag")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_81dsa"]
+albedo_color = Color(0.078814976, 0.07881499, 0.078814976, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_64o7e"]
+material = SubResource("StandardMaterial3D_81dsa")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyae8"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hqkmm"]
+material = SubResource("StandardMaterial3D_tyae8")
+top_radius = 0.0
+bottom_radius = 0.03
+height = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pq1gr"]
+material = ExtResource("2_pq1gr")
+top_radius = 0.15
+bottom_radius = 0.1
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3fuab"]
+material = ExtResource("2_pq1gr")
+top_radius = 0.2
+bottom_radius = 0.15
+height = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_y7uf1"]
+material = ExtResource("2_pq1gr")
+top_radius = 0.15
+bottom_radius = 0.1
+height = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_pq1gr"]
+material = ExtResource("2_pq1gr")
+radius = 0.62
+height = 1.112
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nwann"]
+material = ExtResource("2_pq1gr")
+top_radius = 0.1
+bottom_radius = 0.2
+height = 1.1
+
+[sub_resource type="Animation" id="Animation_qytnp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("visual/body/tail:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w6j4e"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("visual/body/tail:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.34906584, 0), Vector3(0, 0, 0), Vector3(0, -0.34906584, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_81dsa"]
+_data = {
+&"RESET": SubResource("Animation_qytnp"),
+&"idle": SubResource("Animation_w6j4e")
+}
+
+[node name="visual" type="Node3D" unique_id=845073980]
+script = ExtResource("1_ymjgc")
+
+[node name="head" type="Node3D" parent="." unique_id=1302675036]
+transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0.084733516, 0.15970245, -0.0043571442)
+
+[node name="spore4" type="MeshInstance3D" parent="head" unique_id=367517849]
+transform = Transform3D(-4.0361673e-08, -0.4642286, 0.88571554, 1.6781549e-08, 0.8857154, 0.46422866, -1, 3.3600728e-08, -2.7958492e-08, 0.18096125, 1.388209, 1.0244548e-08)
+mesh = SubResource("PrismMesh_hqkmm")
+
+[node name="head" type="MeshInstance3D" parent="head" unique_id=1950349655]
+transform = Transform3D(0.905049, 0.26533952, 0, -0.34338048, 0.6993561, 0, 0, 0, 0.44199994, 0.44280648, 1.1036619, 0)
+mesh = SubResource("SphereMesh_12346")
+
+[node name="eye" type="MeshInstance3D" parent="head" unique_id=52146200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35497218, 1.3222431, 0.20088093)
+mesh = SubResource("SphereMesh_tyae8")
+
+[node name="pupil" type="MeshInstance3D" parent="head/eye" unique_id=843673004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0753541, 0, 0)
+mesh = SubResource("SphereMesh_64o7e")
+
+[node name="eye2" type="MeshInstance3D" parent="head" unique_id=1185556769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35487574, 1.3217927, -0.20000002)
+mesh = SubResource("SphereMesh_tyae8")
+
+[node name="pupil" type="MeshInstance3D" parent="head/eye2" unique_id=1314551307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0753541, 0, 0)
+mesh = SubResource("SphereMesh_64o7e")
+
+[node name="teeth1" type="MeshInstance3D" parent="head" unique_id=54564887]
+transform = Transform3D(0.9700686, 0.24283117, -2.1228974e-08, 0.24283117, -0.9700686, 8.480608e-08, 0, -8.742278e-08, -1, 0.77456224, 0.78509474, 0.08079623)
+mesh = SubResource("CylinderMesh_hqkmm")
+
+[node name="teeth2" type="MeshInstance3D" parent="head" unique_id=270638051]
+transform = Transform3D(0.9700686, 0.24283117, -2.1228974e-08, 0.24283117, -0.9700686, 8.480608e-08, 0, -8.742278e-08, -1, 0.77456224, 0.78509474, -0.060823645)
+mesh = SubResource("CylinderMesh_hqkmm")
+
+[node name="body" type="Node3D" parent="." unique_id=1145657418]
+transform = Transform3D(0.33509776, -0.2851482, 0, 0.2851482, 0.33509776, 0, 0, 0, 0.44, 0.08840278, 0.10618025, -0.0043571442)
+
+[node name="leg_0" type="MeshInstance3D" parent="body" unique_id=92938880]
+transform = Transform3D(0.9208522, -0.389912, 0, 0.389912, 0.9208522, 0, 0, 0, 0.9999999, 0.60565895, 0.31483245, 0.22679873)
+mesh = SubResource("CylinderMesh_pq1gr")
+
+[node name="leg_1" type="MeshInstance3D" parent="body" unique_id=323172748]
+transform = Transform3D(0.75889987, 0.6512077, 0, -0.6512077, 0.75889987, 0, 0, 0, 0.9999998, -0.08062559, 0.1369261, 0.16415282)
+mesh = SubResource("CylinderMesh_3fuab")
+
+[node name="leg_2" type="MeshInstance3D" parent="body" unique_id=1578828538]
+transform = Transform3D(0.75889987, 0.6512077, 0, -0.6512077, 0.75889987, 0, 0, 0, 0.9999998, -0.090040386, 0.12710573, -0.18852632)
+mesh = SubResource("CylinderMesh_3fuab")
+
+[node name="leg_3" type="MeshInstance3D" parent="body" unique_id=343441320]
+transform = Transform3D(0.9208522, -0.389912, 0, 0.389912, 0.9208522, 0, 0, 0, 0.9999999, 0.6197647, 0.3161819, -0.2135113)
+mesh = SubResource("CylinderMesh_y7uf1")
+
+[node name="body" type="MeshInstance3D" parent="body" unique_id=1957544618]
+transform = Transform3D(1.130223, -0.16870457, 0, 0.31171033, 0.6117015, 0, 0, 0, 0.7066428, 0.29182398, 0.5870426, 0)
+mesh = SubResource("SphereMesh_pq1gr")
+
+[node name="tail" type="Node3D" parent="body" unique_id=1706976977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.31148955, 0.73417336, 6.146729e-08)
+
+[node name="tail" type="MeshInstance3D" parent="body/tail" unique_id=2044593678]
+transform = Transform3D(0.24541396, -0.96941817, 3.2801893e-08, 0.9694185, 0.24541426, -3.838871e-08, 2.916468e-08, 4.121986e-08, 0.9999999, -0.38044962, -0.16041183, -6.016344e-07)
+mesh = SubResource("CylinderMesh_nwann")
+
+[node name="spore" type="MeshInstance3D" parent="body" unique_id=564674228]
+transform = Transform3D(-4.371139e-08, 0.06311628, 0.99800634, -1.7763568e-15, 0.99800634, -0.06311628, -0.99999994, -2.7588987e-09, -4.362423e-08, 0.37605548, 0.97203904, -1.5227124e-07)
+mesh = SubResource("PrismMesh_hqkmm")
+
+[node name="spore2" type="MeshInstance3D" parent="body" unique_id=974061285]
+transform = Transform3D(-4.3497494e-08, -0.3886989, 0.9213649, -4.3189345e-09, 0.9213649, 0.3886989, -0.99999976, 1.29281155e-08, -4.1755822e-08, 0.08667129, 0.9210591, 4.2375177e-08)
+mesh = SubResource("PrismMesh_hqkmm")
+
+[node name="spore3" type="MeshInstance3D" parent="body" unique_id=1604897645]
+transform = Transform3D(-4.371138e-08, -0.66678905, 0.74524665, 5.3290705e-15, 0.74524665, 0.66678905, -0.99999994, 2.9146271e-08, -3.257576e-08, -0.14608121, 0.7658932, 5.448237e-08)
+mesh = SubResource("PrismMesh_hqkmm")
+
+[node name="anim" type="AnimationPlayer" parent="." unique_id=1751548089]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_81dsa")

@@ -155,7 +155,7 @@ text = "Lush Forest - Basin 1"
 layout_mode = 2
 text = "E -> rotate right
 Q -> rotate left
-Space -> skip"
+Space -> pass"
 
 [node name="title" type="Label" parent="CanvasLayer/gui/margin" unique_id=618727303]
 layout_mode = 2

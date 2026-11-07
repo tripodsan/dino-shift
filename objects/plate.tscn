@@ -3,11 +3,25 @@
 [ext_resource type="Script" uid="uid://d1j7ouxlmj77r" path="res://objects/plate.gd" id="1_t7dlw"]
 [ext_resource type="BoxMesh" uid="uid://b411ywfaifw4t" path="res://objects/plate_mesh.tres" id="2_t7dlw"]
 
-[node name="plate" type="Node3D" unique_id=1698258200]
+[sub_resource type="BoxShape3D" id="BoxShape3D_hqkmm"]
+size = Vector3(0.9, 0.5, 0.9)
+
+[node name="plate" type="Area3D" unique_id=1263424093]
+monitoring = false
+monitorable = false
 script = ExtResource("1_t7dlw")
 
-[node name="body" type="MeshInstance3D" parent="." unique_id=1135496372]
+[node name="body" type="Node3D" parent="." unique_id=1844735142]
+
+[node name="body" type="MeshInstance3D" parent="body" unique_id=1135496372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 instance_shader_parameters/inst_mask = 0
 instance_shader_parameters/inst_stone = 0.0
 mesh = ExtResource("2_t7dlw")
+
+[node name="collision" type="CollisionShape3D" parent="." unique_id=1883685916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_hqkmm")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

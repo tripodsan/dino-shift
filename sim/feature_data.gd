@@ -1,7 +1,7 @@
 extends Resource
 class_name FeatureData
 
-enum TYPE { NONE, SPAWN, GOAL, VOLCANO, METEOR, RAPTOR }
+enum TYPE { NONE, SPAWN, GOAL, VOLCANO, METEOR, TREX }
 
 @export var id:int = 0
 

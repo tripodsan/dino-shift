@@ -18,6 +18,8 @@ var _bb_max:Vector2i
 # [id, plate]
 var _plates_cache:Dictionary[int, Plate] = {}
 
+var _dino_cache:Dictionary[int, Dino] = {}
+
 var _spare_plates:Array[Plate]
 
 func init(sim:LevelSim) -> void:
@@ -25,52 +27,84 @@ func init(sim:LevelSim) -> void:
   load_level()
   add_arrows()
   build_terrain()
+  update_move_indicators()
 
-func _make_move(pos:Vector2i)->void:
-  if _tween and _tween.is_running():
-    # wait until tween finished
-    return
-  apply_changes(_sim.make_move(pos))
+func _shift_plates(pos:Vector2i)->void:
+  # wait until tween finished
+  if _tween: return
+  _apply_changes(_sim.shift_plates(pos))
+  _next_move()
 
 const MOVE_SPEED := 0.25
 
 var _tween:Tween = null
 
-func apply_changes(changes:Array[BoardState.Change])->void:
-  var new_spare_sink:Vector3
+func _apply_changes(changes:Array[BoardState.Change])->void:
+  if changes.is_empty(): return
+  hide_move_indicators()
   var new_spare:Plate = null
-  assert(not _tween or not _tween.is_running())
-  _tween = create_tween()\
-    .set_parallel(true)\
+  var rider_sink:Dino = null
+  assert(not _tween)
+  _tween = create_tween() \
     .set_ease(Tween.EASE_IN_OUT)
+  _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
   for c:BoardState.Change in changes:
     if c.type == BoardState.ChangeType.MOVE:
       var p:Plate = _plates_cache[c.cell.id]
-      _tween.tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+      _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+      if c.rider:
+        var d:Dino = _dino_cache[c.rider.id]
+        _tween.parallel().tween_property(d, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
 
     elif c.type == BoardState.ChangeType.DELETE:
       var p:Plate = _plates_cache[c.cell.id]
       var npos:Vector2i = c.pos + Global.DIRS[c.dir]
       new_spare = p
-      new_spare_sink = Vector3(npos.x, 0, npos.y)
-      _tween.tween_property(p, 'position', new_spare_sink, MOVE_SPEED)
-      new_spare_sink += Vector3(0, -0.8, 0)
+      p.enable_hover(false)
+      _tween.parallel().tween_property(p, 'position', Vector3(npos.x, 0, npos.y), MOVE_SPEED)
+      if c.rider:
+        rider_sink = _dino_cache[c.rider.id]
+        _tween.parallel().tween_property(rider_sink, 'position', Vector3(npos.x, 0, npos.y), MOVE_SPEED)
 
     elif c.type == BoardState.ChangeType.ADD:
       _spare_plates.pop_front()
       # ensure spare plate is visible and at the correct location
       var p:Plate = _plates_cache[c.cell.id]
+      p.enable_hover(true)
       var sp:Vector2i = c.pos - Global.DIRS[c.dir]
       p.position = Vector3i(sp.x, 0, sp.y)
       p.visible = true
-      _tween.tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+      _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
 
-  _tween.chain() \
-    .tween_property(new_spare, 'position', new_spare_sink, MOVE_SPEED) \
-    .finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
+  _tween.tween_property(new_spare, 'position', Vector3(0, -0.8, 0), MOVE_SPEED).as_relative()
+  if rider_sink:
+    _tween.parallel().tween_property(rider_sink, 'position', Vector3(0, -2, 0), MOVE_SPEED * 3).as_relative()
+    _tween.parallel().tween_property(rider_sink, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative()
   _spare_plates.append(new_spare)
 
+func _apply_pawn_steps(steps:Array[BoardState.PawnStep])->void:
+  if steps.is_empty(): return
+  if not _tween:
+    _tween = create_tween().set_ease(Tween.EASE_IN_OUT)
+    _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
+
+  for ps:BoardState.PawnStep in steps:
+    var d:Dino = _dino_cache[ps.pawn.id]
+    var rot:int = posmod(-ps.dir * 90, 360)
+    var d_rot = rot - d.rotation_degrees.y
+    if d_rot != 0:
+      prints(d.rotation_degrees.y, '-->', rot, d_rot)
+      if abs(d_rot) == 270:
+        # avoid overturns
+        d_rot /= -3
+        d.rotation_degrees.y = rot - d_rot
+      _tween.tween_property(d, 'rotation_degrees:y', rot, MOVE_SPEED)
+    _tween.tween_property(d, 'position', Vector3(ps.pos.x, 0, ps.pos.y), MOVE_SPEED)
+
+
 func _on_move_anim_finished():
+  _tween = null
+  update_move_indicators()
   if selected_arrow:
     _on_arrow_hover_enter(selected_arrow)
 
@@ -83,20 +117,39 @@ func rotate_spare(dir:int)->void:
   _tween = create_tween() \
     .set_ease(Tween.EASE_IN_OUT);
   _tween.tween_property(sp, 'rotation_degrees:y', sp.rotation_degrees.y - dir * 90, MOVE_SPEED)
+  _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
 
 func skip_move()->void:
-  pass
+  if _tween: return
+  _next_move()
+
+func _next_move()->void:
+  _apply_pawn_steps(_sim.move_pawns())
+  _sim.tick_environment()
+
+func hide_move_indicators()->void:
+  for d:Dino in _dino_cache.values():
+    d.set_indicator(-1)
+
+func update_move_indicators()->void:
+  var steps:Array[BoardState.PawnStep] = _sim.board_state.get_pawn_move_directions()
+  for ps:BoardState.PawnStep in steps:
+    var d:Dino = _dino_cache[ps.pawn.id]
+    d.set_indicator(ps.dir)
 
 
 # -----------------------------------------
 # init
 
-func _create_plate(pos:Vector2i, mask:int, fixed:bool, rot:int)->Plate:
+func _create_plate(pos:Vector2i, pd:PlateData)->Plate:
     var p:Plate = scn_plate.instantiate()
     p.position = Vector3(pos.x, 0, pos.y)
-    p.rotation_degrees.y = rot * 90
-    p.path_mask = mask
-    p.stone = 1 if fixed else 0
+    p.rotation_degrees.y = pd.rot * 90
+    p.path_mask = pd.path_mask
+    p.stone = 1 if pd.fixed else 0
+    p.id = pd.id
+    p.hover_enter.connect(_on_plate_hover_enter.bind(p))
+    p.hover_exit.connect(_on_plate_hover_exit.bind(p))
     return p
 
 func load_level()->void:
@@ -106,8 +159,9 @@ func load_level()->void:
     var pd:PlateData = _sim.data.plates[pos]
     _bb_min = _bb_min.min(pos)
     _bb_max = _bb_max.max(pos)
-    var p := _create_plate(pos, pd.path_mask, pd.fixed, pd.rot)
+    var p := _create_plate(pos, pd)
     plates.add_child(p)
+    p.enable_hover(true)
     assert(not _plates_cache.has(pd.id))
     _plates_cache[pd.id] = p
   for pos:Vector2i in _sim.data.features:
@@ -117,12 +171,20 @@ func load_level()->void:
       n.position = Vector3(pos.x, 0, pos.y)
       plates.add_child(n)
     elif pd.type == FeatureData.TYPE.SPAWN:
-      var d := scn_dino.instantiate()
+      var d:Dino= scn_dino.instantiate()
       d.position = Vector3(pos.x, 0, pos.y)
-      d.rotation_degrees.y = pd.rot * 90
+      d.rotation_degrees.y = -pd.rot * 90
       plates.add_child(d)
+      _dino_cache[pd.id] = d
+    elif pd.type == FeatureData.TYPE.TREX:
+      var d:Dino= scn_dino.instantiate()
+      d.type = &'trex'
+      d.position = Vector3(pos.x, 0, pos.y)
+      d.rotation_degrees.y = -pd.rot * 90
+      plates.add_child(d)
+      _dino_cache[pd.id] = d
   for pd:PlateData in _sim.data.spares:
-    var p:Plate = _create_plate(Vector2i.ZERO, pd.path_mask, false, pd.rot)
+    var p:Plate = _create_plate(Vector2i.ZERO, pd)
     plates.add_child(p)
     p.visible = false
     assert(not _plates_cache.has(pd.id))
@@ -148,16 +210,26 @@ func add_arrows()->void:
 
 func _on_arrow_hover_enter(arrow:Arrow)->void:
   selected_arrow = arrow
-  prints('selected', arrow.position)
-  _spare_plates[0].position = Vector3i(arrow.position.x, 0, arrow.position.z)
-  _spare_plates[0].visible = true
+  #prints('selected', arrow.position)
+  if not _spare_plates.is_empty():
+    _spare_plates[0].position = Vector3i(arrow.position.x, 0, arrow.position.z)
+    _spare_plates[0].visible = true
 
 func _on_arrow_hover_exit(arrow:Arrow)->void:
   selected_arrow = null
-  _spare_plates[0].visible = false
+  if not _spare_plates.is_empty():
+    _spare_plates[0].visible = false
 
 func _on_arrow_clicked(arrow:Arrow)->void:
-  _make_move(Vector2i(arrow.position.x, arrow.position.z))
+  _shift_plates(Vector2i(arrow.position.x, arrow.position.z))
+
+
+func _on_plate_hover_enter(plate:Plate)->void:
+  var pos:Vector2i = Vector2i(plate.position.x, plate.position.z)
+  prints(_sim.board_state.cells.get(pos))
+
+func _on_plate_hover_exit(plate:Plate)->void:
+  pass
 
 # --------------------------------
 # terrain

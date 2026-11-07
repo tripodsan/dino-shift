@@ -47,10 +47,12 @@ func bake() -> void:
     id += 1
 
   var features:Dictionary[Vector2i, FeatureData]= {}
-  for n in objects.get_children():
+  for n:Node3D in objects.get_children():
     var pd:FeatureData = FeatureData.new()
     pd.id = id
     pd.type = FeatureData.TYPE[n.name.to_upper()]
+    prints(n.rotation_degrees.y)
+    pd.rot = -round(n.rotation_degrees.y / 90)
     features[Vector2i(n.position.x, n.position.z)] = pd
     id += 1
 

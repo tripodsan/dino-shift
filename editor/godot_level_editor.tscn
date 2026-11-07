@@ -7,6 +7,7 @@
 [ext_resource type="BoxMesh" uid="uid://b411ywfaifw4t" path="res://objects/plate_mesh.tres" id="2_aqvwb"]
 [ext_resource type="Material" uid="uid://es2swwgej26c" path="res://objects/plate_material.tres" id="3_4trpc"]
 [ext_resource type="PackedScene" uid="uid://bno34vileaxqf" path="res://objects/nest.tscn" id="6_5o4mt"]
+[ext_resource type="PackedScene" uid="uid://dnklnj766ecdf" path="res://objects/dino_trex.tscn" id="7_4iecb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyae8"]
 albedo_color = Color(0.39607844, 0.38039216, 1, 1)
@@ -49,6 +50,9 @@ plate_material = ExtResource("3_4trpc")
 out_path = "res://editor/tiles_library.res"
 
 [node name="objects" type="Node3D" parent="." unique_id=1241699543]
+
+[node name="trex" parent="objects" unique_id=845073980 instance=ExtResource("7_4iecb")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, -1)
 
 [node name="goal" parent="objects" unique_id=1698258200 instance=ExtResource("6_5o4mt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.2700007, 0)
