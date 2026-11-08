@@ -1,0 +1,340 @@
+[gd_scene format=3 uid="uid://cpcsor27pfg3m"]
+
+[ext_resource type="Script" uid="uid://c4xryumyjqouf" path="res://scripts/game.gd" id="1_0tnpc"]
+[ext_resource type="Script" uid="uid://b4m504e6xpbcm" path="res://scripts/world.gd" id="2_vtaks"]
+[ext_resource type="Script" uid="uid://dbbt6oav0q7c2" path="res://sim/level_sim.gd" id="3_kvpfn"]
+[ext_resource type="Script" uid="uid://c7ro1gek6wdeb" path="res://view/level.gd" id="4_dinhu"]
+[ext_resource type="Resource" uid="uid://bng6aql3nntcp" path="res://levels/level1.tres" id="5_kvuet"]
+[ext_resource type="Material" uid="uid://dvioht817ima" path="res://objects/lava.material" id="6_trtic"]
+[ext_resource type="Theme" uid="uid://5ptvqjqbamu1" path="res://ui_theme.tres" id="7_ir15t"]
+[ext_resource type="FontFile" uid="uid://bb82umv6wi4vn" path="res://fonts/Gluten-ExtraBold.ttf" id="8_ca42v"]
+[ext_resource type="Script" uid="uid://cyg1oxyhgmrt5" path="res://scripts/game_gui.gd" id="9_rysoc"]
+[ext_resource type="Script" uid="uid://b1d41651ljsu7" path="res://scenes/ui_died.gd" id="10_vtaks"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0uvjf"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_wp0oj"]
+sky_material = SubResource("ProceduralSkyMaterial_0uvjf")
+
+[sub_resource type="Environment" id="Environment_mof3u"]
+background_mode = 1
+background_color = Color(0.43, 0.27426836, 0.20210001, 1)
+background_energy_multiplier = 0.9
+sky = SubResource("Sky_wp0oj")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0uvjf"]
+noise_type = 3
+frequency = 0.0351
+fractal_octaves = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_hqkmm"]
+material = ExtResource("6_trtic")
+size = Vector2(62, 30)
+orientation = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hcewj"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4wr8"]
+
+[node name="game" type="Node3D" unique_id=465486218]
+process_mode = 3
+script = ExtResource("1_0tnpc")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1287245842]
+environment = SubResource("Environment_mof3u")
+
+[node name="sun" type="DirectionalLight3D" parent="." unique_id=556886645]
+transform = Transform3D(-0.25606352, -0.93377256, -0.24999997, 0.37215576, -0.3339162, 0.8660254, -0.8921499, 0.1287186, 0.43301263, 0, 3.6552124, 0)
+shadow_enabled = true
+directional_shadow_split_1 = 0.01
+sky_mode = 1
+
+[node name="lava" type="DirectionalLight3D" parent="." unique_id=798674524]
+transform = Transform3D(0.94721025, 0.3187377, 0.03462599, 0, 0.10799934, -0.99415094, -0.32061297, 0.94166994, 0.10229808, 0, 0, 0)
+visible = false
+light_color = Color(0.9029548, 0.4349156, 0.10409505, 1)
+light_energy = 10.54
+shadow_enabled = true
+sky_mode = 1
+
+[node name="world" type="Node3D" parent="." unique_id=261471552 node_paths=PackedStringArray("current_level")]
+process_mode = 1
+script = ExtResource("2_vtaks")
+current_level = NodePath("level1")
+
+[node name="sim" type="Node" parent="world" unique_id=396447557]
+script = ExtResource("3_kvpfn")
+
+[node name="level1" type="Node3D" parent="world" unique_id=1648158994]
+script = ExtResource("4_dinhu")
+default_data = ExtResource("5_kvuet")
+noise = SubResource("FastNoiseLite_0uvjf")
+
+[node name="plates" type="Node3D" parent="world/level1" unique_id=1212055135]
+
+[node name="terrain" type="Node3D" parent="world/level1" unique_id=1793064018]
+
+[node name="arrows" type="Node3D" parent="world/level1" unique_id=1718557199]
+
+[node name="pivot" type="Node3D" parent="world" unique_id=715605999]
+
+[node name="camera" type="Camera3D" parent="world/pivot" unique_id=1003720625]
+transform = Transform3D(0.70710677, -0.3535534, 0.6123724, 0, 0.8660254, 0.50000006, -0.70710677, -0.3535534, 0.6123724, 15.379028, 10.622681, 13.195923)
+projection = 1
+fov = 6.3
+size = 7.0
+
+[node name="ground" type="MeshInstance3D" parent="world" unique_id=1976459715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.611, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hqkmm")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1883214002]
+
+[node name="hud" type="Control" parent="CanvasLayer" unique_id=1707246737]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("7_ir15t")
+
+[node name="margin" type="MarginContainer" parent="CanvasLayer/hud" unique_id=1233229679]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/hud/margin" unique_id=532213912]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hcewj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/hud/margin/PanelContainer" unique_id=1295963531]
+layout_mode = 2
+
+[node name="level" type="Label" parent="CanvasLayer/hud/margin/PanelContainer/VBoxContainer" unique_id=195486942]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_ca42v")
+theme_override_font_sizes/font_size = 50
+text = "Lush Forest - Basin 1"
+
+[node name="Label2" type="Label" parent="CanvasLayer/hud/margin/PanelContainer/VBoxContainer" unique_id=1910543281]
+layout_mode = 2
+text = "E -> rotate right
+Q -> rotate left
+Space -> pass"
+
+[node name="gui" type="Control" parent="CanvasLayer" unique_id=883718087]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("7_ir15t")
+script = ExtResource("9_rysoc")
+
+[node name="ui_pause" type="CenterContainer" parent="CanvasLayer/gui" unique_id=260031156]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/gui/ui_pause" unique_id=1764900989]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/gui/ui_pause/PanelContainer" unique_id=1182239584]
+layout_mode = 2
+
+[node name="title" type="Label" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=2022559607]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=1254428881]
+layout_mode = 2
+theme_override_constants/separation = 25
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
+
+[node name="btn_continue" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=1864606460]
+layout_mode = 2
+text = "Continue"
+
+[node name="btn_restart" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=521466811]
+layout_mode = 2
+text = "Restart Level"
+
+[node name="btn_settings" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=748384014]
+layout_mode = 2
+text = "Settings"
+
+[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=132588386]
+layout_mode = 2
+text = "Exit to Title"
+
+[node name="ui_failed" type="CenterContainer" parent="CanvasLayer/gui" unique_id=846668703]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_vtaks")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/gui/ui_failed" unique_id=1275474621]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/gui/ui_failed/PanelContainer" unique_id=605724440]
+layout_mode = 2
+
+[node name="title" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=186612566]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Level Failed"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=1216105573]
+layout_mode = 2
+theme_override_constants/separation = 25
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
+
+[node name="lab_failed_trex" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=2058280449]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Blue became a snack!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="lab_failed_lava" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=946313498]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Blue tried to swim in lava."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="lab_failed_meteor" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=1156502310]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Blue looked up too late."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="lab_failed_vulcano" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=668605701]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Blue got a bit too toasty."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="lab_failed_raptor" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=1275566282]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "The raptor was quicker."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=1967520534]
+layout_mode = 2
+theme_override_constants/separation = 25
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
+
+[node name="btn_restart" type="Button" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=52056399]
+layout_mode = 2
+text = "Restart Level"
+
+[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=1084483768]
+layout_mode = 2
+text = "Exit to Title"
+
+[node name="ui_success" type="CenterContainer" parent="CanvasLayer/gui" unique_id=1900376799]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/gui/ui_success" unique_id=972666390]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/gui/ui_success/PanelContainer" unique_id=1412384045]
+layout_mode = 2
+
+[node name="title" type="Label" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=2117343956]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Level Finished"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=1614660252]
+layout_mode = 2
+theme_override_constants/separation = 25
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
+
+[node name="description" type="Label" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=110309396]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "The herd reached the exit"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=1544684817]
+layout_mode = 2
+theme_override_constants/separation = 25
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
+
+[node name="btn_next_level" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=524626759]
+layout_mode = 2
+text = "Next Level"
+
+[node name="btn_restart" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=582783724]
+layout_mode = 2
+text = "Restart Level"
+
+[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=680951989]
+layout_mode = 2
+text = "Exit to Title"
+
+[connection signal="pressed" from="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer/btn_continue" to="CanvasLayer/gui" method="_on_btn_continue_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer/btn_restart" to="CanvasLayer/gui" method="_on_btn_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer/btn_settings" to="CanvasLayer/gui" method="_on_btn_settings_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer/btn_exit_to_title" to="CanvasLayer/gui" method="_on_btn_exit_to_title_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer/btn_restart" to="CanvasLayer/gui" method="_on_btn_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer/btn_exit_to_title" to="CanvasLayer/gui" method="_on_btn_exit_to_title_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer/btn_next_level" to="CanvasLayer/gui" method="_on_btn_next_level_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer/btn_restart" to="CanvasLayer/gui" method="_on_btn_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer/btn_exit_to_title" to="CanvasLayer/gui" method="_on_btn_exit_to_title_pressed"]

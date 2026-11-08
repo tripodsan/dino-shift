@@ -5,12 +5,19 @@ class_name World
 
 @onready var sim: LevelSim = $sim
 
+signal level_completed()
+
+signal level_failed(event:BoardState.Event)
+
 func _ready() -> void:
   load_level()
 
 func load_level()->void:
   sim.init(current_level.default_data)
   current_level.init(sim)
+  # todo - looks weird
+  current_level.level_completed.connect(level_completed.emit)
+  current_level.level_failed.connect(level_failed.emit)
 
 func _unhandled_key_input(event):
   if event.is_action_pressed("rotate_left"):
@@ -19,3 +26,6 @@ func _unhandled_key_input(event):
     current_level.rotate_spare(1)
   elif event.is_action_pressed("skip"):
     current_level.perform_move(Vector2i.ZERO, true)
+
+func restart_level():
+  current_level.reset()

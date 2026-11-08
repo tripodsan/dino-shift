@@ -8,6 +8,9 @@ var board_state:BoardState
 
 func init(data:LevelData)->void:
   self.data = data
+  reset()
+
+func reset()->void:
   board_state = BoardState.new()
   board_state.init(data)
 

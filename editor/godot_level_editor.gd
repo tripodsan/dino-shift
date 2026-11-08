@@ -52,7 +52,7 @@ func bake() -> void:
     pd.id = id
     pd.type = FeatureData.TYPE[n.name.to_upper()]
     prints(n.rotation_degrees.y)
-    pd.rot = -round(n.rotation_degrees.y / 90)
+    pd.rot = posmod(-round(n.rotation_degrees.y / 90), 4)
     features[Vector2i(n.position.x, n.position.z)] = pd
     id += 1
 

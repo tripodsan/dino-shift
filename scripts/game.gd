@@ -1,0 +1,53 @@
+extends Node3D
+
+@onready var world: World = $world
+
+@onready var gui: GameGui = %gui
+
+enum STATE { PLAY, PAUSED, LEVEL_SUCCESS, LEVEL_FAILED }
+
+var state:STATE = STATE.PLAY
+
+func _ready() -> void:
+  gui.continue_pressed.connect(show_pause_menu.bind(false))
+  gui.restart_pressed.connect(restart_level)
+  gui.exit_pressed.connect(exit_game)
+  world.level_completed.connect(_on_level_completed)
+  world.level_failed.connect(_on_level_failed)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+  if event.is_action_pressed('menu'):
+    if state == STATE.PLAY:
+      show_pause_menu(true)
+    elif state == STATE.PAUSED:
+      show_pause_menu(false)
+
+func show_pause_menu(show:bool)->void:
+  if show:
+    state = STATE.PAUSED
+    get_tree().paused = true
+    gui.show_menu(true)
+  else:
+    state = STATE.PLAY
+    get_tree().paused = false
+    gui.close_all()
+
+func restart_level():
+  world.restart_level()
+  show_pause_menu(false)
+
+func exit_game():
+  GameController.show_title()
+
+# --------------------------------
+# game events
+
+func _on_level_completed()->void:
+  state = STATE.LEVEL_SUCCESS
+  get_tree().paused = true
+  gui.show_success()
+
+func _on_level_failed(event:BoardState.Event)->void:
+  state = STATE.LEVEL_FAILED
+  get_tree().paused = true
+  gui.show_failed(event)

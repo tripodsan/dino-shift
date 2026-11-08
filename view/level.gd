@@ -20,11 +20,26 @@ var _plates_cache:Dictionary[int, Plate] = {}
 
 var _dino_cache:Dictionary[int, Dino] = {}
 
+signal level_completed()
+
+signal level_failed(event:BoardState.Event)
+
 func init(sim:LevelSim) -> void:
   _sim = sim
   load_level()
   add_arrows()
   build_terrain()
+  update_move_indicators()
+
+func reset()->void:
+  _sim.reset()
+  _plates_cache.clear()
+  _dino_cache.clear()
+  remove_child(plates)
+  plates.queue_free()
+  plates = Node3D.new()
+  add_child(plates)
+  load_level()
   update_move_indicators()
 
 func perform_move(pos:Vector2i, skip_plates:bool)->void:
@@ -128,6 +143,12 @@ func _get_dino_at_pos(pos:Vector2i, board_state:BoardState)->Dino:
 
 func _on_move_anim_finished():
   _tween = null
+  if _sim.board_state.final_event == BoardState.Event.WIN:
+    level_completed.emit()
+    return
+  elif _sim.board_state.final_event:
+    level_failed.emit(_sim.board_state.final_event)
+
   update_move_indicators()
   if selected_arrow:
     _on_arrow_hover_enter(selected_arrow)
@@ -189,14 +210,14 @@ func load_level()->void:
     elif pd.type == FeatureData.TYPE.SPAWN:
       var d:Dino= scn_dino.instantiate()
       d.position = Vector3(pos.x, 0, pos.y)
-      d.rotation_degrees.y = -pd.rot * 90
+      d.rotation_degrees.y = posmod(-pd.rot * 90, 360)
       plates.add_child(d)
       _dino_cache[pd.id] = d
     elif pd.type == FeatureData.TYPE.TREX:
       var d:Dino= scn_dino.instantiate()
       d.type = &'trex'
       d.position = Vector3(pos.x, 0, pos.y)
-      d.rotation_degrees.y = -pd.rot * 90
+      d.rotation_degrees.y = posmod(-pd.rot * 90, 360)
       plates.add_child(d)
       _dino_cache[pd.id] = d
   for pd:PlateData in _sim.data.spares:

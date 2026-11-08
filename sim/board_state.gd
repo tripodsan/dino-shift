@@ -5,6 +5,8 @@ enum ChangeType { MOVE, ADD, DELETE, SUBDUCT }
 
 enum PawnType { DINO, TREX }
 
+enum Event { NONE = 0, WIN, FAIL_TREX, FAIL_LAVA, FAIL_METEOR, FAIL_VULCANO, FAIL_RAPTOR }
+
 class PathCell extends RefCounted:
   var id:int
   var mask:int
@@ -48,6 +50,7 @@ class Change extends RefCounted:
   var pos:Vector2i
   # direction of the change
   var dir:int
+  #var event:Event = Event.NONE
 
   func _init(t:ChangeType, p:Vector2i, d:int, c:PathCell, p_rider:Pawn):
     type = t
@@ -71,6 +74,9 @@ var inputs:Dictionary[Vector2i, int]
 var spares:Array[PathCell] = []
 
 var goal:Vector2i
+
+# is set when noe more moves can be made due to an event
+var final_event:Event = Event.NONE
 
 func init(data:LevelData)->void:
   _init_board(data)
@@ -152,6 +158,8 @@ func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
         changes.append(Change.new(ChangeType.SUBDUCT, pos, d, prev_cell, prev_rider))
       else:
         changes.append(Change.new(ChangeType.DELETE, pos, d, prev_cell, prev_rider))
+        if prev_rider and prev_rider.type == PawnType.DINO:
+          out.final_event = Event.FAIL_LAVA
         out.pawns.erase(prev)
       out.spares.append(prev_cell)
       break
@@ -170,6 +178,12 @@ func _get_pawn_step(pos:Vector2i, p:Pawn)->Change:
     var nc:PathCell = cells.get(new_pos, null)
     if not nc:
       continue
+    # check if the next cell has a rider.
+    var np:Pawn = pawns.get(new_pos)
+    if np:
+      # only allow id pawn is TREX and other is DINO
+      if not (np.type == PawnType.DINO and p.type == PawnType.TREX):
+        continue
     # check if this cell has an exit in this direction
     var c:PathCell = cells[pos]
     if c.mask & Global.PATH_MASK[dir] == 0:
@@ -197,14 +211,21 @@ func move_pawns(out:BoardState)->Array[Change]:
       var ps:Change = out._get_pawn_step(pos, p)
       if ps:
         steps.append(ps)
+        if out.pawns.has(ps.pos):
+          out.final_event = Event.FAIL_TREX
         out.pawns.erase(pos)
         out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)
+        if ps.pos == goal:
+          out.final_event = Event.WIN
+
   for pos:Vector2i in out.pawns:
     var p:Pawn = out.pawns[pos]
     if p.type == PawnType.TREX:
       var ps:Change = out._get_pawn_step(pos, p)
       if ps:
         steps.append(ps)
+        if out.pawns.has(ps.pos):
+          out.final_event = Event.FAIL_TREX
         out.pawns.erase(pos)
         out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)
   return steps
