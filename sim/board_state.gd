@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BoardState
 
-enum ChangeType { MOVE, ADD, DELETE }
+enum ChangeType { MOVE, ADD, DELETE, SUBDUCT }
 
 enum PawnType { DINO, TREX }
 
@@ -68,9 +68,6 @@ var pawns:Dictionary[Vector2i, Pawn]
 # allowed input directions [pos, direction]
 var inputs:Dictionary[Vector2i, int]
 
-# counter part output of an input. might be empty or a fixed block
-var outputs:Dictionary[Vector2i, Vector2i]
-
 var spares:Array[PathCell] = []
 
 var goal:Vector2i
@@ -105,21 +102,9 @@ func _init_inputs()->void:
     for i in 4:
       var d:Vector2i = Global.DIRS[i]
       var p := pos + d
-      if cells.has(p): continue
-      # check if there is a static rock in opposite direction
-      var blocked := false
-      var check := pos
-      while cells.has(check):
-        var c:PathCell = cells[check]
-        if c.fixed:
-          blocked = true
-          break
-        check = check - d
-      outputs[p] = check
-      if not blocked:
+      if not cells.has(p):
         inputs[p] = posmod(2 + i, 4)
   inputs.make_read_only()
-  outputs.make_read_only()
 
 func duplicate()->BoardState:
   var out:BoardState = BoardState.new()
@@ -127,7 +112,6 @@ func duplicate()->BoardState:
   out.pawns = pawns.duplicate()
   out.spares = spares.duplicate()
   out.inputs = inputs # todo, incase we allow modifying inputs
-  out.outputs = outputs
   out.goal = goal
   return out
 
@@ -141,40 +125,40 @@ func rotate_spare(d:int)->void:
 func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
   # assume all inputs are already correctly calculated so every input is valid
   var changes:Array[Change] = []
-
   var d:int = inputs[pos]
   var dir:Vector2i = Global.DIRS[d]
-  var end_pos := outputs[pos]
 
-  pos += dir
-
-  # add spare to first pos
-  var spare:PathCell = out.spares.pop_front()
-  out.cells[pos] = spare
-  changes.append(Change.new(ChangeType.ADD, pos, d, spare, null))
-
-  var prev:= pos
-  pos += dir
-
-  # shift inbetweens
-  while pos != end_pos:
-    var cell:PathCell = cells[prev]
-    out.cells[pos] = cell
-    var rider:Pawn = pawns.get(prev)
-    if rider:
-      out.pawns.erase(prev)
-      out.pawns[pos] = rider
-    changes.append(Change.new(ChangeType.MOVE, pos, d, cell, rider))
-    prev = pos
+  var prev_cell:PathCell = out.spares.pop_front()
+  var prev := pos
+  var type:ChangeType = ChangeType.ADD
+  # riders that moved during this shift.
+  # track speparate to avoid overwriting when several rider the same spawn
+  var riders:Dictionary[Vector2i, Pawn] = {}
+  while prev_cell:
     pos += dir
+    var cell:PathCell = cells.get(pos)
+    var prev_rider:Pawn = pawns.get(prev)
 
-  # sink last plate
-  var cell:PathCell = cells[prev]
-  var rider:Pawn = pawns.get(prev)
-  if rider:
-    out.pawns.erase(prev)
-  changes.append(Change.new(ChangeType.DELETE, pos, d, cell, rider))
-  out.spares.append(cell)
+    if cell and not cell.fixed:
+      changes.append(Change.new(type, pos, d, prev_cell, prev_rider))
+      type = ChangeType.MOVE
+      out.cells[pos] = prev_cell
+      if prev_rider:
+        out.pawns.erase(prev)
+        riders[pos] = prev_rider
+
+    else:
+      if cell:
+        changes.append(Change.new(ChangeType.SUBDUCT, pos, d, prev_cell, prev_rider))
+      else:
+        changes.append(Change.new(ChangeType.DELETE, pos, d, prev_cell, prev_rider))
+        out.pawns.erase(prev)
+      out.spares.append(prev_cell)
+      break
+
+    prev_cell = cell
+    prev = pos
+  out.pawns.merge(riders)
   return changes
 
 func _get_pawn_step(pos:Vector2i, p:Pawn)->Change:

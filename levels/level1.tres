@@ -6,18 +6,18 @@
 
 [sub_resource type="Resource" id="Resource_tg6hp"]
 script = ExtResource("1_tg6hp")
-id = 12
+id = 13
 type = 5
 rot = 1
 
 [sub_resource type="Resource" id="Resource_18trp"]
 script = ExtResource("1_tg6hp")
-id = 13
+id = 14
 type = 2
 
 [sub_resource type="Resource" id="Resource_jns00"]
 script = ExtResource("1_tg6hp")
-id = 14
+id = 15
 type = 1
 
 [sub_resource type="Resource" id="Resource_mqek0"]
@@ -33,7 +33,7 @@ path_mask = 5
 [sub_resource type="Resource" id="Resource_pqq28"]
 script = ExtResource("1_657pd")
 id = 2
-rot = -2
+rot = 2
 path_mask = 5
 
 [sub_resource type="Resource" id="Resource_s1s0i"]
@@ -44,49 +44,56 @@ path_mask = 5
 [sub_resource type="Resource" id="Resource_xhhct"]
 script = ExtResource("1_657pd")
 id = 4
-rot = -1
+rot = 1
 path_mask = 3
 
 [sub_resource type="Resource" id="Resource_q438e"]
 script = ExtResource("1_657pd")
 id = 5
-rot = 1
+rot = -1
 path_mask = 3
 
 [sub_resource type="Resource" id="Resource_rcs8e"]
 script = ExtResource("1_657pd")
 id = 6
-rot = 1
+rot = -1
 path_mask = 5
 
 [sub_resource type="Resource" id="Resource_u0srd"]
 script = ExtResource("1_657pd")
 id = 7
-rot = 1
+rot = -1
 path_mask = 7
 
 [sub_resource type="Resource" id="Resource_5c544"]
 script = ExtResource("1_657pd")
 id = 8
-rot = -2
+rot = 2
 path_mask = 3
 
 [sub_resource type="Resource" id="Resource_7qyml"]
 script = ExtResource("1_657pd")
 id = 9
-rot = -2
+rot = 2
 path_mask = 3
 
 [sub_resource type="Resource" id="Resource_5xxb4"]
 script = ExtResource("1_657pd")
 id = 10
-rot = -2
+rot = 2
 fixed = true
 path_mask = 1
 
 [sub_resource type="Resource" id="Resource_fawts"]
 script = ExtResource("1_657pd")
 id = 11
+rot = -1
+fixed = true
+path_mask = 1
+
+[sub_resource type="Resource" id="Resource_34apj"]
+script = ExtResource("1_657pd")
+id = 12
 path_mask = 5
 
 [resource]
@@ -99,6 +106,7 @@ Vector2i(1, 1): SubResource("Resource_q438e"),
 Vector2i(2, -1): SubResource("Resource_u0srd"),
 Vector2i(2, 0): SubResource("Resource_pqq28"),
 Vector2i(2, 1): SubResource("Resource_rcs8e"),
+Vector2i(3, -2): SubResource("Resource_fawts"),
 Vector2i(3, -1): SubResource("Resource_5c544"),
 Vector2i(3, 0): SubResource("Resource_s1s0i"),
 Vector2i(3, 1): SubResource("Resource_7qyml"),
@@ -109,5 +117,5 @@ Vector2i(0, 0): SubResource("Resource_jns00"),
 Vector2i(2, -1): SubResource("Resource_tg6hp"),
 Vector2i(4, 0): SubResource("Resource_18trp")
 })
-spares = Array[ExtResource("1_657pd")]([SubResource("Resource_fawts")])
+spares = Array[ExtResource("1_657pd")]([SubResource("Resource_34apj")])
 metadata/_custom_type_script = "uid://o673de4y7t5l"

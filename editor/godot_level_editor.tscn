@@ -28,7 +28,7 @@ cell_center_x = false
 cell_center_y = false
 cell_center_z = false
 data = {
-"cells": PackedInt32Array(0, 0, 6, 1, 0, 1, 2, 0, 655361, 3, 0, 1, 1, 65535, 1048578, 1, 1, 1441794, 2, 1, 1441793, 2, 65535, 1441795, 3, 65535, 655362, 3, 1, 655362, 4, 0, 655366)
+"cells": PackedInt32Array(0, 0, 6, 1, 0, 1, 2, 0, 655361, 3, 0, 1, 1, 65535, 1048578, 1, 1, 1441794, 2, 1, 1441793, 2, 65535, 1441795, 3, 65535, 655362, 3, 1, 655362, 4, 0, 655366, 3, 65534, 1441798)
 }
 script = ExtResource("1_cagfi")
 plate_mesh = ExtResource("2_aqvwb")

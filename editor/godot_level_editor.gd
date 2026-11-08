@@ -22,7 +22,7 @@ func bake() -> void:
   for c in map.get_used_cells():
     var name := map.mesh_library.get_item_name(map.get_cell_item(c))   # e.g. "corner", "corner_rock", "nest"
     var b := map.get_basis_with_orthogonal_index(map.get_cell_item_orientation(c))
-    var rot := int(round(-b.get_euler().y / (PI / 2.0)))
+    var rot := int(round(b.get_euler().y / (PI / 2.0)))
     var kind := name.trim_suffix("_rock")
     var pd:PlateData = PlateData.new()
     pd.id = id
