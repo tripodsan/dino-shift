@@ -5,8 +5,8 @@ uniform int mask = 0;                     // E=1, S=2, W=4, N=8
 uniform float stone = 0.0;                // 0 = grass plate, 1 = bedrock
 
 // runtime plates may override
-instance uniform int inst_mask = -1;
-instance uniform float inst_stone = -1.0;
+//instance uniform int inst_mask = -1;
+//instance uniform float inst_stone = -1.0;
 
 
 uniform vec3 grass : source_color = vec3(0.48, 0.64, 0.26);
@@ -35,8 +35,10 @@ float arm(vec2 p, vec2 dir) {
 }
 
 void fragment() {
-  int msk = inst_mask >= 0 ? inst_mask : mask;
-  float st = inst_stone >= 0.0 ? inst_stone : stone;
+  int msk = mask;
+  float st = stone;
+  //int msk = inst_mask >= 0 ? inst_mask : mask;
+  //float st = inst_stone >= 0.0 ? inst_stone : stone;
 
   // how much this pixel faces up in the plate's own space: 1 on top, blends across the bevel
   float up = smoothstep(0.6, 0.95, normalize(obj_nrm).y);

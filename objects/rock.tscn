@@ -1,13 +1,42 @@
-[gd_scene format=3 uid="uid://b6vxcj3j3e85f"]
-
-[ext_resource type="ArrayMesh" uid="uid://dxd1ks7by8fhq" path="res://assets/dodecahendron.tres" id="1_d1bt4"]
+[gd_scene format=4 uid="uid://b6vxcj3j3e85f"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1mssg"]
 albedo_color = Color(0.38359725, 0.38359725, 0.38359722, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lpgv4"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_41u16"]
+_surfaces = [{
+"aabb": AABB(-0.93417233, -0.93417233, -0.93417233, 1.8683447, 1.8683447, 1.8683447),
+"format": 34896613377,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAwAAAAIAAQAAAAQAAAADAAUAAwABAAYAAQAEAAcABwAGAAEAAwAGAAgACAAFAAMABgAHAAkABAAJAAcABgAJAAoACwAEAAAAAAAFAAsABAALAAwABQAIAA0ADgAIAAYACAAOAA0ADgAGAAoABQANAA8ADgAPAA0AEAALAAUAEAAFAA8ADgAQAA8ACwAQAAwAEAAOABEAEgAOAAoADgASABEAEgAQABEAEgAKAAkAEAATAAwAEAASABMACQATABIABAAMABMACQAEABMA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("/3///xtPAADjsP9/AAAAABrPGs/kMAAA///jsP9/AADkMBrP5DAAABrPGs8azwAAGs/kMOQwAAAbT/9/AAAAAP//G0//fwAA5DDkMOQwAAD/fwAAG08AAP9////jsAAA5DAazxrPAAAaz+QwGs8AAP9/AADjsAAA47D/f///AAAbT/9///8AAOQw5DAazwAAAAAbT/9/AAAAAOOw/38AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wrsvn"]
+resource_name = "dodecahedron_Solid"
+_surfaces = [{
+"aabb": AABB(-0.93417233, -0.93417233, -0.93417233, 1.8683447, 1.8683447, 1.8683447),
+"format": 34896613383,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAQAAAAMAAQADAAQABQAGAAcABgAFAAgABgAIAAkACgALAAwACwAKAA0ACwANAA4ADwAQABEAEAAPABIAEAASABMAFAAVABYAFQAUABcAFQAXABgAGQAaABsAGgAZABwAGgAcAB0AHgAfACAAHwAeACEAHwAhACIAIwAkACUAJAAjACYAJAAmACcAKAApACoAKQAoACsAKQArACwALQAuAC8ALgAtADAALgAwADEAMgAzADQAMwAyADUAMwA1ADYANwA4ADkAOAA3ADoAOAA6ADsA"),
+"material": SubResource("StandardMaterial3D_lpgv4"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 60,
+"vertex_data": PackedByteArray("/3///xtP2fLjsP9/AADZ8hrPGs/kMNny5DAaz+Qw2fIbT/9/AADZ8uOw/38AAMj5///jsP9/yPkazxrP5DDI+RrP5DDkMMj5//8bT/9/yPn//+Ow/38b+f9///8bTxv5Gs8az+QwG/kazxrPGs8b+f9////jsBv5G0//fwAA2fIaz+Qw5DDZ8uOw/38AANny5DDkMOQw2fL/fwAAG0/Z8v//G0//f9T0Gs8azxrP1PT//+Ow/3/U9BrP5DAaz9T047D/f///1PT/f///47Bn5+QwGs/kMGfn/3///xtPZ+fkMBrPGs9n5wAA47D/f2fn5DAaz+QwG9fkMOQw5DAb1xtP/38AABvXAADjsP9/G9cAABtP/38b1/9////jsAbPG0//f///Bs/kMBrPGs8GzxrPGs8azwbP47D/f///Bs///xtP/38b+f9/AADjsBv5Gs/kMBrPG/kaz+Qw5DAb+f9/AAAbTxv5/38AAOOwZ+cAABtP/39n5+Qw5DAaz2fn/38AABtPZ+fkMOQw5DBn5wAAG0//fzWrG0//f///NavkMOQwGs81qwAA47D/fzWr5DAazxrPNasbT/9///8Gz/9/AADjsAbP5DDkMBrPBs/jsP9///8GzxrP5DAazwbPVcBBLlXAQS5VwEEuVcBBLlXAQS6Xyi90l8ovdJfKL3SXyi90l8ovdAwyLxcMMi8XDDIvFwwyLxcMMi8XqT+90ak/vdGpP73RqT+90ak/vdFcqyF5XKsheVyrIXlcqyF5XKsheW14675teOu+bXjrvm14675teOu+vW+r5r1vq+a9b6vmvW+r5r1vq+a4kWSYuJFkmLiRZJi4kWSYuJFkmC6X8k0ul/JNLpfyTS6X8k0ul/JNEsFt+BLBbfgSwW34EsFt+BLBbfjycb3Y8nG92PJxvdjycb3Y8nG92EZummdGbppnRm6aZ0ZummdGbppn")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_41u16")
 
 [node name="rock" type="Node3D" unique_id=174985067]
 
 [node name="Dodecahendron" type="MeshInstance3D" parent="." unique_id=85536416]
 transform = Transform3D(0.07773759, 0.10316927, -0.0072557284, -0.12987028, 0.06120309, 0.019484235, 0.022351181, -0.003206465, 0.13844752, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_1mssg")
-mesh = ExtResource("1_d1bt4")
+mesh = SubResource("ArrayMesh_wrsvn")
