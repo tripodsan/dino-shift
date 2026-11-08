@@ -9,10 +9,17 @@ class PathCell extends RefCounted:
   var id:int
   var mask:int
   var fixed:bool
+
   func _init(p_id:int, p_mask:int, p_fixed:bool):
     id = p_id
     mask = p_mask
     fixed = p_fixed
+  func _get(property):
+    prints('get', property)
+    return null
+  func _set(property: StringName, value: Variant)->bool:
+    assert(false, property + " is read only")
+    return false
 
   func _to_string() -> String:
     return '[%d](m:%s, f:%s)' % [id, Global.format_mask(mask), fixed]
@@ -21,19 +28,24 @@ class Pawn extends RefCounted:
   var type:PawnType
   var id:int
   var dir:int
+
   func _init(p_id:int, p_type:PawnType, p_dir:int):
     id = p_id
     type = p_type
     dir = p_dir
+  func _get(property):
+    prints('get', property)
+    return null
+  func _set(property: StringName, value: Variant)->bool:
+    assert(false, property + " is read only")
+    return false
 
 class Change extends RefCounted:
   var type:ChangeType
   var cell:PathCell
   var rider:Pawn
-
   # new position
   var pos:Vector2i
-
   # direction of the change
   var dir:int
 
@@ -45,18 +57,7 @@ class Change extends RefCounted:
     rider = p_rider
 
   func _to_string() -> String:
-    return '%s[%d](%s->%d, r:%s)' % [ChangeType.find_key(type), cell.id, pos, dir, rider.id if rider else -1]
-
-class PawnStep extends RefCounted:
-  var pawn:Pawn
-  var pos:Vector2i
-  var dir:int
-  func _init(p:Vector2i, d:int, c:Pawn):
-    pos = p
-    dir = d
-    pawn = c
-  func _to_string() -> String:
-    return '[%d](%s->%d)' % [pawn.id, pos, dir]
+    return '%s[%d](%s->%d, r:%s)' % [ChangeType.find_key(type), cell.id if cell else -1, pos, dir, rider.id if rider else -1]
 
 # [position, cell]
 var cells:Dictionary[Vector2i, PathCell]
@@ -73,8 +74,6 @@ var outputs:Dictionary[Vector2i, Vector2i]
 var spares:Array[PathCell] = []
 
 var goal:Vector2i
-
-var step_counter:int
 
 func init(data:LevelData)->void:
   _init_board(data)
@@ -119,49 +118,66 @@ func _init_inputs()->void:
       outputs[p] = check
       if not blocked:
         inputs[p] = posmod(2 + i, 4)
+  inputs.make_read_only()
+  outputs.make_read_only()
+
+func duplicate()->BoardState:
+  var out:BoardState = BoardState.new()
+  out.cells = cells.duplicate()
+  out.pawns = pawns.duplicate()
+  out.spares = spares.duplicate()
+  out.inputs = inputs # todo, incase we allow modifying inputs
+  out.outputs = outputs
+  out.goal = goal
+  return out
 
 func rotate_spare(d:int)->void:
   var c:PathCell = spares[0]
   var m:int = c.mask
-  c.mask = Global.rotate_mask(m, -d)
+  spares[0] = PathCell.new(c.id, Global.rotate_mask(c.mask, -d), c.fixed)
   prints('rotate spare %d: %s -> %s' % [d, Global.format_mask(m), Global.format_mask(c.mask)])
 
-func shift_plates(pos:Vector2i)->Array[Change]:
-  # assume all inputs are already correctly calculated so every input is possible
-  assert(not spares.is_empty())
-  var d:int = inputs[pos]
-  var dir:Vector2i = Global.DIRS[posmod(d + 2, 4)]
+# shifts the plates and generates a new board state
+func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
+  # assume all inputs are already correctly calculated so every input is valid
   var changes:Array[Change] = []
-  var p := outputs[pos]
-  var removed:PathCell = null
-  while p != pos:
-    var prev = p + dir
-    if prev == pos:
-      # add new tile
-      var spare:PathCell = spares.pop_front()
-      changes.append(Change.new(ChangeType.ADD, p, d, spare, null))
-      cells[p] = spare
-      break;
 
+  var d:int = inputs[pos]
+  var dir:Vector2i = Global.DIRS[d]
+  var end_pos := outputs[pos]
+
+  pos += dir
+
+  # add spare to first pos
+  var spare:PathCell = out.spares.pop_front()
+  out.cells[pos] = spare
+  changes.append(Change.new(ChangeType.ADD, pos, d, spare, null))
+
+  var prev:= pos
+  pos += dir
+
+  # shift inbetweens
+  while pos != end_pos:
+    var cell:PathCell = cells[prev]
+    out.cells[pos] = cell
     var rider:Pawn = pawns.get(prev)
     if rider:
-      pawns.erase(prev)
-    var cell:PathCell = cells[prev]
-    cells.erase(prev)
-    if not removed:
-      removed = cell
-      changes.append(Change.new(ChangeType.DELETE, prev, d, cell, rider))
-    else:
-      cells[p] = cell
-      if rider:
-        pawns[p] = rider
-      changes.append(Change.new(ChangeType.MOVE, p, d, cell, rider))
-    p = prev
-  assert(removed)
-  spares.append(removed)
+      out.pawns.erase(prev)
+      out.pawns[pos] = rider
+    changes.append(Change.new(ChangeType.MOVE, pos, d, cell, rider))
+    prev = pos
+    pos += dir
+
+  # sink last plate
+  var cell:PathCell = cells[prev]
+  var rider:Pawn = pawns.get(prev)
+  if rider:
+    out.pawns.erase(prev)
+  changes.append(Change.new(ChangeType.DELETE, pos, d, cell, rider))
+  out.spares.append(cell)
   return changes
 
-func _get_pawn_step(pos:Vector2i, p:Pawn)->PawnStep:
+func _get_pawn_step(pos:Vector2i, p:Pawn)->Change:
   # check forward, right, left, back
   for d:int in [0, 1, 3, 2]:
     var dir:int = posmod(p.dir + d, 4)
@@ -177,36 +193,34 @@ func _get_pawn_step(pos:Vector2i, p:Pawn)->PawnStep:
     # check if next cell has an entrance from this cell
     if nc.mask & Global.PATH_MASK[(dir + 2)%4] == 0:
       continue
-    return PawnStep.new(new_pos, dir, p)
+    return Change.new(ChangeType.MOVE, new_pos, dir, null, p)
   return null
 
-func get_pawn_move_directions()->Array[PawnStep]:
-  var steps:Array[PawnStep] = []
+func get_pawn_move_directions()->Array[Change]:
+  var steps:Array[Change] = []
   for pos:Vector2i in pawns:
     var p:Pawn = pawns[pos]
-    var ps:PawnStep = _get_pawn_step(pos, p)
+    var ps:Change = _get_pawn_step(pos, p)
     if ps:
       steps.append(ps)
   return steps
 
-func move_pawns()->Array[PawnStep]:
-  var steps:Array[PawnStep] = []
-  for pos:Vector2i in pawns:
-    var p:Pawn = pawns[pos]
+func move_pawns(out:BoardState)->Array[Change]:
+  var steps:Array[Change] = []
+  for pos:Vector2i in out.pawns:
+    var p:Pawn = out.pawns[pos]
     if p.type == PawnType.DINO:
-      var ps:PawnStep = _get_pawn_step(pos, p)
+      var ps:Change = out._get_pawn_step(pos, p)
       if ps:
         steps.append(ps)
-        pawns.erase(pos)
-        pawns[ps.pos] = p
-        p.dir = ps.dir
-  for pos:Vector2i in pawns:
-    var p:Pawn = pawns[pos]
+        out.pawns.erase(pos)
+        out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)
+  for pos:Vector2i in out.pawns:
+    var p:Pawn = out.pawns[pos]
     if p.type == PawnType.TREX:
-      var ps:PawnStep = _get_pawn_step(pos, p)
+      var ps:Change = out._get_pawn_step(pos, p)
       if ps:
         steps.append(ps)
-        pawns.erase(pos)
-        pawns[ps.pos] = p
-        p.dir = ps.dir
+        out.pawns.erase(pos)
+        out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)
   return steps

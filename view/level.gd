@@ -20,8 +20,6 @@ var _plates_cache:Dictionary[int, Plate] = {}
 
 var _dino_cache:Dictionary[int, Dino] = {}
 
-var _spare_plates:Array[Plate]
-
 func init(sim:LevelSim) -> void:
   _sim = sim
   load_level()
@@ -29,20 +27,21 @@ func init(sim:LevelSim) -> void:
   build_terrain()
   update_move_indicators()
 
-func _shift_plates(pos:Vector2i)->void:
+func perform_move(pos:Vector2i, skip_plates:bool)->void:
   # wait until tween finished
   if _tween: return
-  _apply_changes(_sim.shift_plates(pos))
-  _next_move()
+  var step:LevelSim.Step = _sim.simulate(pos, skip_plates)
+  _apply_plate_changes(step.plate_moves)
+  _apply_pawn_steps(step.pawn_moves)
+  # _apply enironment
 
 const MOVE_SPEED := 0.25
 
 var _tween:Tween = null
 
-func _apply_changes(changes:Array[BoardState.Change])->void:
+func _apply_plate_changes(changes:Array[BoardState.Change])->void:
   if changes.is_empty(): return
   hide_move_indicators()
-  var new_spare:Plate = null
   var rider_sink:Dino = null
   assert(not _tween)
   _tween = create_tween() \
@@ -58,16 +57,14 @@ func _apply_changes(changes:Array[BoardState.Change])->void:
 
     elif c.type == BoardState.ChangeType.DELETE:
       var p:Plate = _plates_cache[c.cell.id]
-      var npos:Vector2i = c.pos + Global.DIRS[c.dir]
-      new_spare = p
       p.enable_hover(false)
-      _tween.parallel().tween_property(p, 'position', Vector3(npos.x, 0, npos.y), MOVE_SPEED)
+      _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
       if c.rider:
         rider_sink = _dino_cache[c.rider.id]
-        _tween.parallel().tween_property(rider_sink, 'position', Vector3(npos.x, 0, npos.y), MOVE_SPEED)
+        _tween.parallel().tween_property(rider_sink, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+      _tween.chain().tween_property(p, 'position', Vector3(0, -0.8, 0), MOVE_SPEED).as_relative()
 
     elif c.type == BoardState.ChangeType.ADD:
-      _spare_plates.pop_front()
       # ensure spare plate is visible and at the correct location
       var p:Plate = _plates_cache[c.cell.id]
       p.enable_hover(true)
@@ -76,20 +73,18 @@ func _apply_changes(changes:Array[BoardState.Change])->void:
       p.visible = true
       _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
 
-  _tween.tween_property(new_spare, 'position', Vector3(0, -0.8, 0), MOVE_SPEED).as_relative()
   if rider_sink:
     _tween.parallel().tween_property(rider_sink, 'position', Vector3(0, -2, 0), MOVE_SPEED * 3).as_relative()
     _tween.parallel().tween_property(rider_sink, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative()
-  _spare_plates.append(new_spare)
 
-func _apply_pawn_steps(steps:Array[BoardState.PawnStep])->void:
+func _apply_pawn_steps(steps:Array[BoardState.Change])->void:
   if steps.is_empty(): return
   if not _tween:
     _tween = create_tween().set_ease(Tween.EASE_IN_OUT)
     _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
 
-  for ps:BoardState.PawnStep in steps:
-    var d:Dino = _dino_cache[ps.pawn.id]
+  for ps:BoardState.Change in steps:
+    var d:Dino = _dino_cache[ps.rider.id]
     var rot:int = posmod(-ps.dir * 90, 360)
     var d_rot = rot - d.rotation_degrees.y
     if d_rot != 0:
@@ -113,28 +108,20 @@ func rotate_spare(dir:int)->void:
     # wait until tween finished
     return
   _sim.rotate_spare(dir)
-  var sp:Plate = _spare_plates[0]
+  var sp:Plate = _plates_cache[_sim.board_state.spares[0].id]
   _tween = create_tween() \
     .set_ease(Tween.EASE_IN_OUT);
   _tween.tween_property(sp, 'rotation_degrees:y', sp.rotation_degrees.y - dir * 90, MOVE_SPEED)
   _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
-
-func skip_move()->void:
-  if _tween: return
-  _next_move()
-
-func _next_move()->void:
-  _apply_pawn_steps(_sim.move_pawns())
-  _sim.tick_environment()
 
 func hide_move_indicators()->void:
   for d:Dino in _dino_cache.values():
     d.set_indicator(-1)
 
 func update_move_indicators()->void:
-  var steps:Array[BoardState.PawnStep] = _sim.board_state.get_pawn_move_directions()
-  for ps:BoardState.PawnStep in steps:
-    var d:Dino = _dino_cache[ps.pawn.id]
+  var steps:Array[BoardState.Change] = _sim.board_state.get_pawn_move_directions()
+  for ps:BoardState.Change in steps:
+    var d:Dino = _dino_cache[ps.rider.id]
     d.set_indicator(ps.dir)
 
 
@@ -189,7 +176,6 @@ func load_level()->void:
     p.visible = false
     assert(not _plates_cache.has(pd.id))
     _plates_cache[pd.id] = p
-    _spare_plates.append(p)
 
 # --------------------------------
 # arrows
@@ -210,19 +196,19 @@ func add_arrows()->void:
 
 func _on_arrow_hover_enter(arrow:Arrow)->void:
   selected_arrow = arrow
-  #prints('selected', arrow.position)
-  if not _spare_plates.is_empty():
-    _spare_plates[0].position = Vector3i(arrow.position.x, 0, arrow.position.z)
-    _spare_plates[0].visible = true
+  if _tween and _tween.is_running(): return
+  var sp:Plate = _plates_cache[_sim.board_state.spares[0].id]
+  sp.position = Vector3i(arrow.position.x, 0, arrow.position.z)
+  sp.visible = true
 
 func _on_arrow_hover_exit(arrow:Arrow)->void:
   selected_arrow = null
-  if not _spare_plates.is_empty():
-    _spare_plates[0].visible = false
+  if _tween and _tween.is_running(): return
+  var sp:Plate = _plates_cache[_sim.board_state.spares[0].id]
+  sp.visible = false
 
 func _on_arrow_clicked(arrow:Arrow)->void:
-  _shift_plates(Vector2i(arrow.position.x, arrow.position.z))
-
+  perform_move(Vector2i(arrow.position.x, arrow.position.z), false)
 
 func _on_plate_hover_enter(plate:Plate)->void:
   var pos:Vector2i = Vector2i(plate.position.x, plate.position.z)

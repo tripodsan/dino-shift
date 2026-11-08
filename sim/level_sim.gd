@@ -11,18 +11,22 @@ func init(data:LevelData)->void:
   board_state = BoardState.new()
   board_state.init(data)
 
-func shift_plates(pos:Vector2i)->Array[BoardState.Change]:
-  var changes := board_state.shift_plates(pos)
-  prints(changes)
-  return changes
+class Step extends RefCounted:
+  var plate_moves:Array[BoardState.Change]
+  var pawn_moves:Array[BoardState.Change]
+  var prev_state:BoardState
+  var state:BoardState
+
+func simulate(pos:Vector2i, skip_plates:bool)->Step:
+  var step:Step = Step.new()
+  step.prev_state = board_state
+  step.state = board_state.duplicate()
+  if not skip_plates:
+    step.plate_moves = board_state.shift_plates(step.state, pos)
+  step.pawn_moves = board_state.move_pawns(step.state)
+  # todo: tick environment
+  board_state = step.state
+  return step
 
 func rotate_spare(dir:int)->void:
   board_state.rotate_spare(dir)
-
-func move_pawns()->Array[BoardState.PawnStep]:
-  var steps := board_state.move_pawns()
-  prints(steps)
-  return steps
-
-func tick_environment():
-  pass

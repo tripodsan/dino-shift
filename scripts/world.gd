@@ -18,4 +18,4 @@ func _unhandled_key_input(event):
   elif event.is_action_pressed("rotate_right"):
     current_level.rotate_spare(1)
   elif event.is_action_pressed("skip"):
-    current_level.skip_move()
+    current_level.perform_move(Vector2i.ZERO, true)
