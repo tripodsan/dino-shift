@@ -46,18 +46,20 @@ class Change extends RefCounted:
   var type:ChangeType
   var cell:PathCell
   var rider:Pawn
+  var rider_hop:bool
   # new position
   var pos:Vector2i
   # direction of the change
   var dir:int
   #var event:Event = Event.NONE
 
-  func _init(t:ChangeType, p:Vector2i, d:int, c:PathCell, p_rider:Pawn):
+  func _init(t:ChangeType, p:Vector2i, d:int, c:PathCell, p_rider:Pawn, r_hop:bool = false):
     type = t
     pos = p
     dir = d
     cell = c
     rider = p_rider
+    rider_hop = r_hop
 
   func _to_string() -> String:
     return '%s[%d](%s->%d, r:%s)' % [ChangeType.find_key(type), cell.id if cell else -1, pos, dir, rider.id if rider else -1]
@@ -69,7 +71,10 @@ var cells:Dictionary[Vector2i, PathCell]
 var pawns:Dictionary[Vector2i, Pawn]
 
 # allowed input directions [pos, direction]
-var inputs:Dictionary[Vector2i, int]
+var inputs:Dictionary[Vector2i, int] = {}
+
+# stops (opposite from input, either laval or rock) [pos, pos]
+var stops:Dictionary[Vector2i, Vector2i] = {}
 
 var spares:Array[PathCell] = []
 
@@ -110,7 +115,12 @@ func _init_inputs()->void:
       var p := pos + d
       if not cells.has(p):
         inputs[p] = posmod(2 + i, 4)
+        var stop:Vector2i = p - d
+        while cells.has(stop) and not cells.get(stop).fixed:
+          stop -= d
+        stops[p] = stop
   inputs.make_read_only()
+  stops.make_read_only()
 
 func duplicate()->BoardState:
   var out:BoardState = BoardState.new()
@@ -118,6 +128,7 @@ func duplicate()->BoardState:
   out.pawns = pawns.duplicate()
   out.spares = spares.duplicate()
   out.inputs = inputs # todo, incase we allow modifying inputs
+  out.stops = stops
   out.goal = goal
   return out
 
@@ -134,39 +145,82 @@ func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
   var d:int = inputs[pos]
   var dir:Vector2i = Global.DIRS[d]
 
-  var prev_cell:PathCell = out.spares.pop_front()
-  var prev := pos
-  var type:ChangeType = ChangeType.ADD
-  # riders that moved during this shift.
-  # track speparate to avoid overwriting when several rider the same spawn
-  var riders:Dictionary[Vector2i, Pawn] = {}
-  while prev_cell:
-    pos += dir
-    var cell:PathCell = cells.get(pos)
+  var p:Vector2i = stops[pos]
+  while p != pos:
+    var prev := p - dir
+    var prev_cell:PathCell = cells.get(prev)
     var prev_rider:Pawn = pawns.get(prev)
-
-    if cell and not cell.fixed:
-      changes.append(Change.new(type, pos, d, prev_cell, prev_rider))
-      type = ChangeType.MOVE
-      out.cells[pos] = prev_cell
-      if prev_rider:
-        out.pawns.erase(prev)
-        riders[pos] = prev_rider
-
+    out.pawns.erase(prev)
+    if prev_cell == null:
+      prev_cell = out.spares.pop_front()
+      changes.append(Change.new(ChangeType.ADD, p, d, prev_cell, null))
+      out.cells[p] = prev_cell
     else:
-      if cell:
-        changes.append(Change.new(ChangeType.SUBDUCT, pos, d, prev_cell, prev_rider))
+      var cell:PathCell = cells.get(p)
+      if cell and not cell.fixed:
+        changes.append(Change.new(ChangeType.MOVE, p, d, prev_cell, prev_rider))
+        out.cells[p] = prev_cell
+        if prev_rider:
+          if out.pawns.has(p):
+            # collision. hop instead
+            out.pawns[prev] = prev_rider
+            changes[-1].rider_hop = true
+          else:
+            out.pawns[p] = prev_rider
+      elif cell:
+        changes.append(Change.new(ChangeType.SUBDUCT, p, d, prev_cell, prev_rider))
+        out.spares.append(prev_cell)
+        if prev_rider:
+          changes[-1].rider_hop = true
+          out.pawns[prev] = prev_rider
       else:
-        changes.append(Change.new(ChangeType.DELETE, pos, d, prev_cell, prev_rider))
-        if prev_rider and prev_rider.type == PawnType.DINO:
-          out.final_event = Event.FAIL_LAVA
-        out.pawns.erase(prev)
-      out.spares.append(prev_cell)
-      break
+        changes.append(Change.new(ChangeType.DELETE, p, d, prev_cell, prev_rider))
+        out.spares.append(prev_cell)
+        if prev_rider:
+          if prev_rider.type == PawnType.DINO:
+            out.final_event = Event.FAIL_LAVA
+          else:
+            changes[-1].rider_hop = true
+            out.pawns[prev] = prev_rider
 
-    prev_cell = cell
-    prev = pos
-  out.pawns.merge(riders)
+
+    p = prev
+
+  # TODO: keep the change order for now
+  changes.reverse()
+
+  #var prev := pos
+  #var type:ChangeType = ChangeType.ADD
+  ## riders that moved during this shift.
+  ## track speparate to avoid overwriting when several rider the same spawn
+  #var riders:Dictionary[Vector2i, Pawn] = {}
+  #while prev_cell:
+    #pos += dir
+    #var cell:PathCell = cells.get(pos)
+    #var prev_rider:Pawn = pawns.get(prev)
+#
+    #if cell and not cell.fixed:
+      #changes.append(Change.new(type, pos, d, prev_cell, prev_rider))
+      #type = ChangeType.MOVE
+      #out.cells[pos] = prev_cell
+      #if prev_rider:
+        #out.pawns.erase(prev)
+        #riders[pos] = prev_rider
+#
+    #else:
+      #if cell:
+        #changes.append(Change.new(ChangeType.SUBDUCT, pos, d, prev_cell, prev_rider))
+      #else:
+        #changes.append(Change.new(ChangeType.DELETE, pos, d, prev_cell, prev_rider))
+        #if prev_rider and prev_rider.type == PawnType.DINO:
+          #out.final_event = Event.FAIL_LAVA
+        #out.pawns.erase(prev)
+      #out.spares.append(prev_cell)
+      #break
+#
+    #prev_cell = cell
+    #prev = pos
+  #out.pawns.merge(riders)
   return changes
 
 func _get_pawn_step(pos:Vector2i, p:Pawn)->Change:

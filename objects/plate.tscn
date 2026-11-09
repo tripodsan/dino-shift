@@ -2,6 +2,23 @@
 
 [ext_resource type="Script" uid="uid://d1j7ouxlmj77r" path="res://objects/plate.gd" id="1_t7dlw"]
 [ext_resource type="BoxMesh" uid="uid://b411ywfaifw4t" path="res://objects/plate_mesh.tres" id="2_t7dlw"]
+[ext_resource type="Shader" uid="uid://cpy80iksjft2k" path="res://shader/plate_surface.gdshader" id="2_tuaiq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hb2ih"]
+render_priority = 0
+shader = ExtResource("2_tuaiq")
+shader_parameter/mask = 0
+shader_parameter/stone = 0.0
+shader_parameter/grass = Color(0.48, 0.64, 0.26, 1)
+shader_parameter/rock = Color(0.55, 0.53, 0.48, 1)
+shader_parameter/sand = Color(0.89, 0.79, 0.56, 1)
+shader_parameter/gravel = Color(0.76, 0.73, 0.66, 1)
+shader_parameter/soil = Color(0.42, 0.27, 0.15, 1)
+shader_parameter/stone_side = Color(0.37, 0.35, 0.31, 1)
+shader_parameter/lava_glow = Color(0.66, 0.22, 0.05, 1)
+shader_parameter/tile_size = 1.0
+shader_parameter/half_width = 0.22
+shader_parameter/plate_height = 0.22
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hqkmm"]
 size = Vector3(0.9, 0.5, 0.9)
@@ -15,6 +32,7 @@ script = ExtResource("1_t7dlw")
 
 [node name="body" type="MeshInstance3D" parent="body" unique_id=1135496372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+material_override = SubResource("ShaderMaterial_hb2ih")
 mesh = ExtResource("2_t7dlw")
 
 [node name="collision" type="CollisionShape3D" parent="." unique_id=1883685916]
