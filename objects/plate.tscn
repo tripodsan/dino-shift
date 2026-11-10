@@ -1,24 +1,7 @@
 [gd_scene format=3 uid="uid://bhh0t6yoaeo4t"]
 
 [ext_resource type="Script" uid="uid://d1j7ouxlmj77r" path="res://objects/plate.gd" id="1_t7dlw"]
-[ext_resource type="BoxMesh" uid="uid://b411ywfaifw4t" path="res://objects/plate_mesh.tres" id="2_t7dlw"]
-[ext_resource type="Shader" uid="uid://cpy80iksjft2k" path="res://shader/plate_surface.gdshader" id="2_tuaiq"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hb2ih"]
-render_priority = 0
-shader = ExtResource("2_tuaiq")
-shader_parameter/mask = 0
-shader_parameter/stone = 0.0
-shader_parameter/grass = Color(0.48, 0.64, 0.26, 1)
-shader_parameter/rock = Color(0.55, 0.53, 0.48, 1)
-shader_parameter/sand = Color(0.89, 0.79, 0.56, 1)
-shader_parameter/gravel = Color(0.76, 0.73, 0.66, 1)
-shader_parameter/soil = Color(0.42, 0.27, 0.15, 1)
-shader_parameter/stone_side = Color(0.37, 0.35, 0.31, 1)
-shader_parameter/lava_glow = Color(0.66, 0.22, 0.05, 1)
-shader_parameter/tile_size = 1.0
-shader_parameter/half_width = 0.22
-shader_parameter/plate_height = 0.22
+[ext_resource type="PackedScene" uid="uid://dhmmp7vkhxbqk" path="res://models/plates.glb" id="4_hb2ih"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hqkmm"]
 size = Vector3(0.9, 0.5, 0.9)
@@ -27,13 +10,58 @@ size = Vector3(0.9, 0.5, 0.9)
 monitoring = false
 monitorable = false
 script = ExtResource("1_t7dlw")
+path_mask = 4
 
 [node name="body" type="Node3D" parent="." unique_id=1844735142]
 
-[node name="body" type="MeshInstance3D" parent="body" unique_id=1135496372]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
-material_override = SubResource("ShaderMaterial_hb2ih")
-mesh = ExtResource("2_t7dlw")
+[node name="plates" parent="body" unique_id=1251476120 instance=ExtResource("4_hb2ih")]
+
+[node name="0000" parent="body/plates" index="0" unique_id=1476858469]
+transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
+visible = false
+
+[node name="0000_rock" parent="body/plates" index="1" unique_id=563770037]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="0001" parent="body/plates" index="2" unique_id=1043677503]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+
+[node name="0001_rock" parent="body/plates" index="3" unique_id=1711121262]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="0011" parent="body/plates" index="4" unique_id=40749427]
+transform = Transform3D(-4.152582e-08, 0, 0.95, 0, 1, 0, -0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="0011_rock" parent="body/plates" index="5" unique_id=696686686]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="0101" parent="body/plates" index="6" unique_id=1311387868]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="0101_rock" parent="body/plates" index="7" unique_id=988799630]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="0111" parent="body/plates" index="8" unique_id=991217610]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="0111_rock" parent="body/plates" index="9" unique_id=1815624965]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="1111" parent="body/plates" index="10" unique_id=1211665447]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="1111_rock" parent="body/plates" index="11" unique_id=1855138284]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
 
 [node name="collision" type="CollisionShape3D" parent="." unique_id=1883685916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
@@ -42,3 +70,5 @@ disabled = true
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+
+[editable path="body/plates"]

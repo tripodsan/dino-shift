@@ -2,20 +2,74 @@
 extends Node3D
 class_name Plate
 
-@onready var body: MeshInstance3D = $body/body
 @onready var collision: CollisionShape3D = $collision
-
-enum TYPE { }
 
 @export_flags('E', 'S', 'W', 'N') var path_mask:int = 0:
   set(value):
     path_mask = value
     _dirty = true
 
-@export_range(0.0, 1.0, 0.1) var stone:float = 0.0:
+@export var stone:bool = false:
   set(value):
     stone = value
     _dirty = true
+
+@onready var _0011: Node3D = $'body/plates/0011'
+@onready var _0101: Node3D = $'body/plates/0101'
+@onready var _0111: Node3D = $'body/plates/0111'
+@onready var _1111: Node3D = $'body/plates/1111'
+@onready var _0000: Node3D = $'body/plates/0000'
+@onready var _0001: Node3D = $'body/plates/0001'
+@onready var _0011_rock: Node3D = $'body/plates/0011_rock'
+@onready var _0101_rock: Node3D = $'body/plates/0101_rock'
+@onready var _0111_rock: Node3D = $'body/plates/0111_rock'
+@onready var _1111_rock: Node3D = $'body/plates/1111_rock'
+@onready var _0000_rock: Node3D = $'body/plates/0000_rock'
+@onready var _0001_rock: Node3D = $'body/plates/0001_rock'
+
+class Geom:
+  var node:Node3D
+  var rot:int
+  func _init(n:Node3D, r:int):
+    node = n
+    rot = r
+
+@onready var MAPPING = {
+  0b0000: Geom.new(_0000, 0),
+  0b0001: Geom.new(_0001, 3),
+  0b0010: Geom.new(_0001, 0),
+  0b0011: Geom.new(_0011, 3),
+  0b0100: Geom.new(_0001, 1),
+  0b0101: Geom.new(_0101, 1),
+  0b0110: Geom.new(_0011, 0),
+  0b0111: Geom.new(_0111, 3),
+  0b1000: Geom.new(_0001, 2),
+  0b1001: Geom.new(_0011, 2),
+  0b1010: Geom.new(_0101, 0),
+  0b1011: Geom.new(_0111, 2),
+  0b1100: Geom.new(_0011, 1),
+  0b1101: Geom.new(_0111, 1),
+  0b1110: Geom.new(_0111, 0),
+  0b1111: Geom.new(_1111, 0),
+}
+@onready var MAPPING_ROCK = {
+  0b0000: Geom.new(_0000_rock, 0),
+  0b0001: Geom.new(_0001_rock, 3),
+  0b0010: Geom.new(_0001_rock, 0),
+  0b0011: Geom.new(_0011_rock, 3),
+  0b0100: Geom.new(_0001_rock, 1),
+  0b0101: Geom.new(_0101_rock, 1),
+  0b0110: Geom.new(_0011_rock, 0),
+  0b0111: Geom.new(_0111_rock, 3),
+  0b1000: Geom.new(_0001_rock, 2),
+  0b1001: Geom.new(_0011_rock, 2),
+  0b1010: Geom.new(_0101_rock, 0),
+  0b1011: Geom.new(_0111_rock, 2),
+  0b1100: Geom.new(_0011_rock, 1),
+  0b1101: Geom.new(_0111_rock, 1),
+  0b1110: Geom.new(_0111_rock, 0),
+  0b1111: Geom.new(_1111_rock, 0),
+}
 
 signal hover_enter()
 signal hover_exit()
@@ -24,12 +78,15 @@ var id:int = -1
 
 var _dirty:bool = false
 
-var _mat:ShaderMaterial
+var _visible_node:Node3D = null
 
 func _ready() -> void:
   collision.disabled = true
-  await get_tree().process_frame
-  _dirty = true
+  for n:Node3D in $body/plates.get_children():
+    n.visible= false
+    n.position = Vector3(0, -0.25, 0)
+    n.scale = Vector3(0.95, 1.0, 0.95)
+  _update_visual()
 
 func _process(delta: float) -> void:
   if _dirty:
@@ -37,13 +94,11 @@ func _process(delta: float) -> void:
     _update_visual()
 
 func _update_visual()->void:
-  if not _mat:
-    _mat = body.get_active_material(0).duplicate()
-    body.material_override = _mat
-  _mat.set_shader_parameter(&'mask', path_mask)
-  _mat.set_shader_parameter(&'stone', stone)
-  #body.set_instance_shader_parameter(&'inst_mask', path_mask)
-  #body.set_instance_shader_parameter(&'inst_stone', stone)
+  if _visible_node: _visible_node.visible = false
+  var map:Geom = MAPPING_ROCK[path_mask] if stone else MAPPING[path_mask]
+  map.node.visible = true
+  map.node.rotation_degrees.y = -map.rot * 90
+  _visible_node = map.node
 
 func enable_hover(enable:bool)->void:
   collision.disabled = not enable

@@ -20,9 +20,10 @@ sky_material = SubResource("ProceduralSkyMaterial_0uvjf")
 
 [sub_resource type="Environment" id="Environment_mof3u"]
 background_mode = 1
-background_color = Color(0.43, 0.27426836, 0.20210001, 1)
-background_energy_multiplier = 0.9
 sky = SubResource("Sky_wp0oj")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.12
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_0uvjf"]
 noise_type = 3
