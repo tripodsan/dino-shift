@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dbbt6oav0q7c2" path="res://sim/level_sim.gd" id="3_kvpfn"]
 [ext_resource type="Script" uid="uid://c7ro1gek6wdeb" path="res://view/level.gd" id="4_dinhu"]
 [ext_resource type="Resource" uid="uid://bng6aql3nntcp" path="res://levels/level1.tres" id="5_kvuet"]
+[ext_resource type="Script" uid="uid://ddv6kkh46o4gu" path="res://scripts/board.gd" id="6_kvpfn"]
 [ext_resource type="Material" uid="uid://dvioht817ima" path="res://objects/lava.material" id="6_trtic"]
 [ext_resource type="Theme" uid="uid://5ptvqjqbamu1" path="res://ui_theme.tres" id="7_ir15t"]
 [ext_resource type="FontFile" uid="uid://bb82umv6wi4vn" path="res://fonts/Gluten-ExtraBold.ttf" id="8_ca42v"]
@@ -73,21 +74,22 @@ sky_mode = 1
 [node name="world" type="Node3D" parent="." unique_id=261471552 node_paths=PackedStringArray("current_level")]
 process_mode = 1
 script = ExtResource("2_vtaks")
-current_level = NodePath("level1")
+current_level = NodePath("level")
 
 [node name="sim" type="Node" parent="world" unique_id=396447557]
 script = ExtResource("3_kvpfn")
 
-[node name="level1" type="Node3D" parent="world" unique_id=1648158994]
+[node name="level" type="Node3D" parent="world" unique_id=1648158994]
 script = ExtResource("4_dinhu")
 default_data = ExtResource("5_kvuet")
 noise = SubResource("FastNoiseLite_0uvjf")
 
-[node name="plates" type="Node3D" parent="world/level1" unique_id=1212055135]
+[node name="plates" type="Node3D" parent="world/level" unique_id=1212055135]
+script = ExtResource("6_kvpfn")
 
-[node name="terrain" type="Node3D" parent="world/level1" unique_id=1793064018]
+[node name="terrain" type="Node3D" parent="world/level" unique_id=1793064018]
 
-[node name="arrows" type="Node3D" parent="world/level1" unique_id=1718557199]
+[node name="arrows" type="Node3D" parent="world/level" unique_id=1718557199]
 
 [node name="pivot" type="Node3D" parent="world" unique_id=715605999]
 

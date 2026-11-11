@@ -1,24 +1,13 @@
 extends Node3D
 class_name Level
 
-var scn_plate := preload('res://objects/plate.tscn')
-var scn_nest := preload('res://objects/nest.tscn')
-var scn_dino := preload('res://objects/dino.tscn')
-
 @export var default_data:LevelData
 
-@onready var plates: Node3D = $plates
+@onready var board: Board = $plates
 @onready var terrain: Node3D = $terrain
 @onready var arrows: Node3D = $arrows
 
 var _sim:LevelSim
-var _bb_min:Vector2i
-var _bb_max:Vector2i
-
-# [id, plate]
-var _plates_cache:Dictionary[int, Plate] = {}
-
-var _dino_cache:Dictionary[int, Dino] = {}
 
 signal level_completed()
 
@@ -26,20 +15,15 @@ signal level_failed(event:BoardState.Event)
 
 func init(sim:LevelSim) -> void:
   _sim = sim
-  load_level()
+  board.load_level(_sim.data)
   add_arrows()
   build_terrain()
   update_move_indicators()
 
 func reset()->void:
   _sim.reset()
-  _plates_cache.clear()
-  _dino_cache.clear()
-  remove_child(plates)
-  plates.queue_free()
-  plates = Node3D.new()
-  add_child(plates)
-  load_level()
+  board.reset()
+  board.load_level(_sim.data)
   update_move_indicators()
 
 func perform_move(pos:Vector2i, skip_plates:bool)->void:
@@ -65,29 +49,29 @@ func _apply_plate_changes(step:LevelSim.Step)->void:
   _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
   for c:BoardState.Change in changes:
     if c.type == BoardState.ChangeType.MOVE:
-      var p:Plate = _plates_cache[c.cell.id]
+      var p:Plate = board.get_plate(c.cell.id)
       _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
       if c.rider:
         if c.rider_hop:
           _tween_add_rider_hop(c.rider)
         else:
-          var d:Dino = _dino_cache[c.rider.id]
+          var d:Dino = board.get_dino(c.rider.id)
           _tween.parallel().tween_property(d, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
 
     elif c.type == BoardState.ChangeType.DELETE:
-      var p:Plate = _plates_cache[c.cell.id]
+      var p:Plate = board.get_plate(c.cell.id)
       p.enable_hover(false)
       _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, -0.1, c.pos.y), MOVE_SPEED)
       if c.rider:
         if c.rider_hop:
           _tween_add_rider_hop(c.rider)
         else:
-          rider_sink = _dino_cache[c.rider.id]
+          rider_sink = board.get_dino(c.rider.id)
           _tween.parallel().tween_property(rider_sink, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
       _tween.chain().tween_property(p, 'position', Vector3(0, -0.8, 0), MOVE_SPEED).as_relative()
 
     elif c.type == BoardState.ChangeType.SUBDUCT:
-      var p:Plate = _plates_cache[c.cell.id]
+      var p:Plate = board.get_plate(c.cell.id)
       p.enable_hover(false)
       _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, -0.1, c.pos.y), MOVE_SPEED)
       # make subduction plate move a little
@@ -101,7 +85,7 @@ func _apply_plate_changes(step:LevelSim.Step)->void:
 
     elif c.type == BoardState.ChangeType.ADD:
       # ensure spare plate is visible and at the correct location
-      var p:Plate = _plates_cache[c.cell.id]
+      var p:Plate = board.get_plate(c.cell.id)
       p.enable_hover(true)
       var sp:Vector2i = c.pos - Global.DIRS[c.dir]
       p.position = Vector3i(sp.x, 0, sp.y)
@@ -113,7 +97,7 @@ func _apply_plate_changes(step:LevelSim.Step)->void:
     _tween.parallel().tween_property(rider_sink, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative()
 
 func _tween_add_rider_hop(p:BoardState.Pawn)->void:
-  _tween.parallel().tween_subtween(_create_hop_tween(_dino_cache[p.id]))
+  _tween.parallel().tween_subtween(_create_hop_tween(board.get_dino(p.id)))
 
 func _animate_subduction_plate(value:float, p:Plate, d:Dino)->void:
   p.position.y = sin(PI * value) * 0.05
@@ -147,7 +131,7 @@ func _apply_pawn_steps(step:LevelSim.Step)->void:
     _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
 
   for ps:BoardState.Change in steps:
-    var d:Dino = _dino_cache[ps.rider.id]
+    var d:Dino = board.get_dino(ps.rider.id)
     var rot:int = posmod(-ps.dir * 90, 360)
     var d_rot = rot - d.rotation_degrees.y
     if d_rot != 0:
@@ -161,11 +145,11 @@ func _apply_pawn_steps(step:LevelSim.Step)->void:
 
 func _get_plate_at_pos(pos:Vector2i, board_state:BoardState)->Plate:
   var cell:BoardState.PathCell = board_state.cells.get(pos)
-  return _plates_cache.get(cell.id) if cell else null
+  return board.get_plate(cell.id) if cell else null
 
 func _get_dino_at_pos(pos:Vector2i, board_state:BoardState)->Dino:
   var cell:BoardState.Pawn = board_state.pawns.get(pos)
-  return _dino_cache.get(cell.id) if cell else null
+  return board.get_dino(cell.id) if cell else null
 
 func _on_move_anim_finished():
   _tween = null
@@ -184,74 +168,21 @@ func rotate_spare(dir:int)->void:
     # wait until tween finished
     return
   _sim.rotate_spare(dir)
-  var sp:Plate = _plates_cache[_sim.board_state.spares[0].id]
+  var sp:Plate = board.get_plates(_sim.board_state.spares[0].id)
   _tween = create_tween() \
     .set_ease(Tween.EASE_IN_OUT);
   _tween.tween_property(sp, 'rotation_degrees:y', sp.rotation_degrees.y - dir * 90, MOVE_SPEED)
   _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
 
 func hide_move_indicators()->void:
-  for d:Dino in _dino_cache.values():
+  for d:Dino in board.get_dinos():
     d.set_indicator(-1)
 
 func update_move_indicators()->void:
   var steps:Array[BoardState.Change] = _sim.board_state.get_pawn_move_directions()
   for ps:BoardState.Change in steps:
-    var d:Dino = _dino_cache[ps.rider.id]
+    var d:Dino = board.get_dino(ps.rider.id)
     d.set_indicator(ps.dir)
-
-
-# -----------------------------------------
-# init
-
-func _create_plate(pos:Vector2i, pd:PlateData)->Plate:
-    var p:Plate = scn_plate.instantiate()
-    p.position = Vector3(pos.x, 0, pos.y)
-    p.rotation_degrees.y = pd.rot * 90
-    p.path_mask = pd.path_mask
-    p.stone = 1 if pd.fixed else 0
-    p.id = pd.id
-    p.hover_enter.connect(_on_plate_hover_enter.bind(p))
-    p.hover_exit.connect(_on_plate_hover_exit.bind(p))
-    return p
-
-func load_level()->void:
-  _bb_min = Vector2i(INT32_MAX, INT32_MAX)
-  _bb_max = Vector2i(INT32_MIN, INT32_MIN)
-  for pos:Vector2i in _sim.data.plates:
-    var pd:PlateData = _sim.data.plates[pos]
-    _bb_min = _bb_min.min(pos)
-    _bb_max = _bb_max.max(pos)
-    var p := _create_plate(pos, pd)
-    plates.add_child(p)
-    p.enable_hover(true)
-    assert(not _plates_cache.has(pd.id))
-    _plates_cache[pd.id] = p
-  for pos:Vector2i in _sim.data.features:
-    var pd:FeatureData = _sim.data.features[pos]
-    if pd.type == FeatureData.TYPE.GOAL:
-      var n := scn_nest.instantiate()
-      n.position = Vector3(pos.x, 0, pos.y)
-      plates.add_child(n)
-    elif pd.type == FeatureData.TYPE.SPAWN:
-      var d:Dino= scn_dino.instantiate()
-      d.position = Vector3(pos.x, 0, pos.y)
-      d.rotation_degrees.y = posmod(-pd.rot * 90, 360)
-      plates.add_child(d)
-      _dino_cache[pd.id] = d
-    elif pd.type == FeatureData.TYPE.TREX:
-      var d:Dino= scn_dino.instantiate()
-      d.type = &'trex'
-      d.position = Vector3(pos.x, 0, pos.y)
-      d.rotation_degrees.y = posmod(-pd.rot * 90, 360)
-      plates.add_child(d)
-      _dino_cache[pd.id] = d
-  for pd:PlateData in _sim.data.spares:
-    var p:Plate = _create_plate(Vector2i.ZERO, pd)
-    plates.add_child(p)
-    p.visible = false
-    assert(not _plates_cache.has(pd.id))
-    _plates_cache[pd.id] = p
 
 # --------------------------------
 # arrows
@@ -273,14 +204,14 @@ func add_arrows()->void:
 func _on_arrow_hover_enter(arrow:Arrow)->void:
   selected_arrow = arrow
   if _tween and _tween.is_running(): return
-  var sp:Plate = _plates_cache[_sim.board_state.spares[0].id]
+  var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
   sp.position = Vector3i(arrow.position.x, 0, arrow.position.z)
   sp.visible = true
 
 func _on_arrow_hover_exit(arrow:Arrow)->void:
   selected_arrow = null
   if _tween and _tween.is_running(): return
-  var sp:Plate = _plates_cache[_sim.board_state.spares[0].id]
+  var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
   sp.visible = false
 
 func _on_arrow_clicked(arrow:Arrow)->void:
@@ -306,6 +237,8 @@ var scn_tree := preload('res://objects/tree.tscn')
 @export var noise:FastNoiseLite
 
 func build_terrain()->void:
+  var _bb_min:Vector2i = board._bb_min
+  var _bb_max:Vector2i = board._bb_max
   for z in range(_bb_min.y - SPREAD, _bb_max.y + SPREAD + 1):
     for x in range(_bb_min.x - SPREAD, _bb_max.x + SPREAD + 1):
       var ox:int = _bb_min.x - x if x <  _bb_min.x else (x - _bb_max.x if x > _bb_max.x else 0)
