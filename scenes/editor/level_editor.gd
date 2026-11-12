@@ -50,7 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
   elif event.is_action_pressed('editor_add_plate'):
     var pd:PlateData = level_data.plates.get(cursor_pos)
     if pd:
-      pass # TODO
+      # TODO
       return
     new_data.id = next_level_data_id
     level_data.plates[cursor_pos] = new_data
@@ -59,7 +59,6 @@ func _unhandled_input(event: InputEvent) -> void:
     board.add_plate(new_data.id, new_plate)
     _init_new_plate()
     new_data = new_data.duplicate()
-
     if not item_list.get_selected_items().is_empty():
       _on_item_list_item_selected(item_list.get_selected_items()[0])
   elif event.is_action_pressed('editor_delete_plate'):
@@ -67,6 +66,19 @@ func _unhandled_input(event: InputEvent) -> void:
     if not pd: return
     level_data.plates.erase(cursor_pos)
     board.delete_plate(pd.id)
+  elif event.is_action_pressed('rotate_left'):
+    _on_rotate(-1)
+  elif event.is_action_pressed('rotate_right'):
+    _on_rotate(1)
+
+func _on_rotate(dir:int)->void:
+  var pd:PlateData = level_data.plates.get(cursor_pos)
+  if pd:
+    pd.rot = posmod(pd.rot - dir, 4)
+    board.get_plate(pd.id).rotation_degrees.y -= dir * 90
+  elif cursor_plate:
+    new_data.rot = posmod(new_data.rot - dir, 4)
+    cursor_plate.rotation_degrees.y -= dir * 90
 
 func _init_new_plate()->void:
   new_data = PlateData.new()
@@ -85,6 +97,7 @@ func _on_item_list_item_selected(index: int) -> void:
   new_data.fixed = meta.fixed
 
 func _on_load_level_selected(path:String)->void:
+  unpause()
   if not path: return
   level_data = ResourceLoader.load(path)
   board.reset()
@@ -92,17 +105,34 @@ func _on_load_level_selected(path:String)->void:
   next_level_data_id = level_data.max_id + 1
 
 func _on_save_level_selected(path:String)->void:
+  unpause()
   if not path: return
   ResourceSaver.save(level_data, path)
 
+func pause():
+  if cursor_plate:
+    cursor_plate.hide()
+  cursor.hide()
+  get_tree().paused = true
+
+func unpause():
+  if cursor_plate:
+    cursor_plate.show()
+  get_tree().paused = false
+
 func _on_btn_load_pressed() -> void:
+  pause()
   dlg_level_file.open()
   dlg_level_file.level_selected.connect(_on_load_level_selected, CONNECT_ONE_SHOT)
 
 func _on_btn_save_pressed() -> void:
-  dlg_level_file.open(true)
+  pause()
+  dlg_level_file.open(true, level_data.resource_path if level_data else '')
   dlg_level_file.level_selected.connect(_on_save_level_selected, CONNECT_ONE_SHOT)
 
 func _on_btn_clear_pressed() -> void:
   board.reset()
   next_level_data_id = 0
+
+func _on_btn_play_pressed() -> void:
+  GameController.show_title()

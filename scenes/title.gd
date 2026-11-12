@@ -10,3 +10,6 @@ func _on_btn_start_pressed() -> void:
 
 func _on_btn_exit_pressed() -> void:
   GameController.exit_game()
+
+func _on_btn_lvl_pressed() -> void:
+  GameController.open_level_edit()

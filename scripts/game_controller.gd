@@ -2,6 +2,7 @@ extends Node
 
 var scn_title = preload('res://scenes/title.tscn')
 var scn_game = preload('res://scenes/game.tscn')
+var scn_edit = preload('res://scenes/editor/level_editor.scn')
 
 #func _ready() -> void:
   #if OS.get_cmdline_args().has('skip-title'):
@@ -16,3 +17,6 @@ func show_title():
 
 func exit_game():
   get_tree().quit()
+
+func open_level_edit():
+  get_tree().change_scene_to_packed(scn_edit)
