@@ -52,13 +52,21 @@ func _unhandled_input(event: InputEvent) -> void:
     if pd:
       pass # TODO
       return
+    new_data.id = next_level_data_id
     level_data.plates[cursor_pos] = new_data
     level_data.max_id = next_level_data_id
     next_level_data_id += 1
-    new_plate.reparent(board)
+    board.add_plate(new_data.id, new_plate)
     _init_new_plate()
+    new_data = new_data.duplicate()
+
     if not item_list.get_selected_items().is_empty():
       _on_item_list_item_selected(item_list.get_selected_items()[0])
+  elif event.is_action_pressed('editor_delete_plate'):
+    var pd:PlateData = level_data.plates.get(cursor_pos)
+    if not pd: return
+    level_data.plates.erase(cursor_pos)
+    board.delete_plate(pd.id)
 
 func _init_new_plate()->void:
   new_plate = scn_plate.instantiate()
@@ -71,7 +79,6 @@ func _on_item_list_item_selected(index: int) -> void:
   new_plate.stone = meta.fixed
   cursor_plate = new_plate
   new_data = PlateData.new()
-  new_data.id = next_level_data_id
   new_data.path_mask = meta.path_mask
   new_data.rot = 0
   new_data.fixed = meta.fixed

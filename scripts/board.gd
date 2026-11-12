@@ -23,6 +23,18 @@ func reset():
 func get_plate(id:int)->Plate:
   return _plates_cache.get(id)
 
+func add_plate(id:int, p:Plate)->void:
+  assert(not _plates_cache.has(id))
+  _plates_cache[id] = p
+  p.reparent(self)
+
+func delete_plate(id:int)->void:
+  var plate:Plate = _plates_cache.get(id)
+  assert(plate)
+  if plate:
+    remove_child(plate)
+    plate.queue_free()
+
 func get_dino(id:int)->Dino:
   return _dino_cache.get(id)
 
