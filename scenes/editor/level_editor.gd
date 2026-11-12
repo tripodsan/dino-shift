@@ -5,10 +5,10 @@ var scn_plate = preload('res://objects/plate.tscn')
 
 @export var item_list:MeshLibraryList
 @export var camera:Camera3D
-
 @onready var cursor: MeshInstance3D = $cursor
-
 @onready var board: Board = $board
+
+@onready var dlg_level_file:LevelFileDialog = %dlg_level_file
 
 var level_data:LevelData = LevelData.new()
 
@@ -69,6 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
     board.delete_plate(pd.id)
 
 func _init_new_plate()->void:
+  new_data = PlateData.new()
   new_plate = scn_plate.instantiate()
   new_plate.hide()
   add_child(new_plate)
@@ -83,16 +84,24 @@ func _on_item_list_item_selected(index: int) -> void:
   new_data.rot = 0
   new_data.fixed = meta.fixed
 
-
-func _on_btn_load_pressed() -> void:
-  level_data = ResourceLoader.load('res://levels/level1.tres')
+func _on_load_level_selected(path:String)->void:
+  if not path: return
+  level_data = ResourceLoader.load(path)
   board.reset()
   board.load_level(level_data)
   next_level_data_id = level_data.max_id + 1
 
+func _on_save_level_selected(path:String)->void:
+  if not path: return
+  ResourceSaver.save(level_data, path)
+
+func _on_btn_load_pressed() -> void:
+  dlg_level_file.open()
+  dlg_level_file.level_selected.connect(_on_load_level_selected, CONNECT_ONE_SHOT)
 
 func _on_btn_save_pressed() -> void:
-  ResourceSaver.save(level_data, 'res://levels/level1.tres')
+  dlg_level_file.open(true)
+  dlg_level_file.level_selected.connect(_on_save_level_selected, CONNECT_ONE_SHOT)
 
 func _on_btn_clear_pressed() -> void:
   board.reset()
