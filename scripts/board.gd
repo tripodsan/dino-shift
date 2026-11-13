@@ -13,6 +13,8 @@ var _plates_cache:Dictionary[int, Plate] = {}
 
 var _dino_cache:Dictionary[int, Dino] = {}
 
+var _features_cache:Dictionary[int, Feature] = {}
+
 func reset():
   _plates_cache.clear()
   _dino_cache.clear()
@@ -34,23 +36,47 @@ func delete_plate(id:int)->void:
   if plate:
     remove_child(plate)
     plate.queue_free()
+    _plates_cache.erase(id)
 
 func get_dino(id:int)->Dino:
   return _dino_cache.get(id)
+
+func add_dino(id:int, d:Dino)->void:
+  assert(not _dino_cache.has(id))
+  _dino_cache[id] = d
+  d.reparent(self)
+
+func get_feature(id:int)->Feature:
+  if _dino_cache.has(id) :
+    return _dino_cache.get(id)
+  return _features_cache.get(id)
+
+func delete_feature(id:int)->void:
+  var dino:Dino = _dino_cache.get(id)
+  if dino:
+    remove_child(dino)
+    dino.queue_free()
+    _dino_cache.erase(id)
+    return
+  var feat:Feature = _features_cache.get(id)
+  if feat:
+    remove_child(feat)
+    feat.queue_free()
+    _features_cache.erase(id)
 
 func get_dinos()->Array[Dino]:
   return _dino_cache.values()
 
 func _create_plate(pos:Vector2i, pd:PlateData)->Plate:
-    var p:Plate = scn_plate.instantiate()
-    p.position = Vector3(pos.x, 0, pos.y)
-    p.rotation_degrees.y = pd.rot * 90
-    p.path_mask = pd.path_mask
-    p.stone = 1 if pd.fixed else 0
-    p.id = pd.id
-    #p.hover_enter.connect(_on_plate_hover_enter.bind(p))
-    #p.hover_exit.connect(_on_plate_hover_exit.bind(p))
-    return p
+  var p:Plate = scn_plate.instantiate()
+  p.position = Vector3(pos.x, 0, pos.y)
+  p.rotation_degrees.y = pd.rot * 90
+  p.path_mask = pd.path_mask
+  p.stone = 1 if pd.fixed else 0
+  p.id = pd.id
+  #p.hover_enter.connect(_on_plate_hover_enter.bind(p))
+  #p.hover_exit.connect(_on_plate_hover_exit.bind(p))
+  return p
 
 func load_level(data:LevelData)->void:
   _bb_min = Vector2i(INT32_MAX, INT32_MAX)
@@ -69,20 +95,16 @@ func load_level(data:LevelData)->void:
     if pd.type == FeatureData.TYPE.GOAL:
       var n := scn_nest.instantiate()
       n.position = Vector3(pos.x, 0, pos.y)
+      _features_cache[pd.id] = n
       add_child(n)
-    elif pd.type == FeatureData.TYPE.SPAWN:
-      var d:Dino= scn_dino.instantiate()
+    elif pd.type == FeatureData.TYPE.SPAWN || pd.type == FeatureData.TYPE.TREX:
+      var d:Dino = scn_dino.instantiate()
+      d.type = pd.type
       d.position = Vector3(pos.x, 0, pos.y)
-      d.rotation_degrees.y = posmod(-pd.rot * 90, 360)
-      add_child(d)
+      d.rotation_degrees.y = posmod(pd.rot * 90, 360)
       _dino_cache[pd.id] = d
-    elif pd.type == FeatureData.TYPE.TREX:
-      var d:Dino= scn_dino.instantiate()
-      d.type = &'trex'
-      d.position = Vector3(pos.x, 0, pos.y)
-      d.rotation_degrees.y = posmod(-pd.rot * 90, 360)
       add_child(d)
-      _dino_cache[pd.id] = d
+
   for pd:PlateData in data.spares:
     var p:Plate = _create_plate(Vector2i.ZERO, pd)
     add_child(p)

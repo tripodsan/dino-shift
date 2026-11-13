@@ -1,13 +1,14 @@
 shader_type spatial;
 //render_mode blend_premul_alpha;
 
-uniform int scale_0 : hint_range(1, 1024, 1);
-uniform int scale_1 : hint_range(1, 1024, 1);
+uniform float scale_0 : hint_range(0., 1024., 1.);
+uniform float scale_1 : hint_range(0., 1024., 1.);
+uniform vec2 offset = vec2(0.,0.);
 
 uniform float line_scale_0 : hint_range(0.001, 1, 0.001);
 uniform float line_scale_1 : hint_range(0.001, 1, 0.001);
-uniform float bg_alpha : hint_range(0.0, 1);
 
+uniform vec4 color_bg: source_color;
 uniform vec4 color_0 : source_color;
 uniform vec4 color_1 : source_color;
 
@@ -41,12 +42,13 @@ float pristineGrid( vec2 uv, vec2 lineWidth) {
 }
 
 void fragment() {
-  vec2 uv = UV;
+  vec2 uv = UV + offset / scale_0;
   vec4 grid_0 = vec4(pristineGrid(uv * float(scale_0), vec2(line_scale_0)));
   vec4 grid_1 = vec4(pristineGrid(uv * float(scale_1), vec2(line_scale_1)));
-  ALPHA = bg_alpha;
+  ALPHA = color_bg.a;
   ALPHA = mix(ALPHA, color_0.a, grid_0.a);
   ALPHA = mix(ALPHA, color_1.a, grid_1.a);
+  ALBEDO.rgb = color_bg.rgb;
   ALBEDO.rgb = mix(ALBEDO.rgb, color_0.rgb, grid_0.rgb);
   ALBEDO.rgb = mix(ALBEDO.rgb, color_1.rgb, grid_1.rgb);
 }

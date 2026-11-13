@@ -1,10 +1,10 @@
 extends Resource
 class_name EditorItemMeta
 
+@export var feature:FeatureData.TYPE
+
 @export var path_mask:int
 
-@export var fixed:bool
+@export var rot:int
 
-func _init(p:int = 0, f:bool = false)->void:
-  path_mask = p
-  fixed = f
+@export var fixed:bool

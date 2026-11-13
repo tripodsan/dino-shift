@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dcpgjn5x2uaeg"]
+
+[ext_resource type="Script" uid="uid://d6et52ox7dat" path="res://develop/mesh_library_manager.gd" id="1_eekcb"]
+[ext_resource type="MeshLibrary" uid="uid://bsoipkqdcbu5v" path="res://objects/plates_library.res" id="2_51lka"]
+[ext_resource type="Material" uid="uid://dccnngcn21ai0" path="res://objects/dino_skin.material" id="3_m1j1u"]
+[ext_resource type="Material" uid="uid://bunxg0xsccq42" path="res://objects/trex_skin.material" id="4_51lka"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hqkmm"]
+material = ExtResource("3_m1j1u")
+top_radius = 0.0
+bottom_radius = 0.4
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xr7pa"]
+material = ExtResource("4_51lka")
+top_radius = 0.0
+bottom_radius = 0.4
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pttnk"]
+albedo_color = Color(0.7795731, 0.66546506, 0.1299491, 1)
+metallic = 0.59
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3ivag"]
+material = SubResource("StandardMaterial3D_pttnk")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 1.0
+
+[node name="MeshLibManager" type="Node3D" unique_id=2134013763]
+script = ExtResource("1_eekcb")
+libraries = Array[MeshLibrary]([ExtResource("2_51lka")])
+
+[node name="scene_items" type="Node3D" parent="." unique_id=782834016]
+
+[node name="spawn" type="MeshInstance3D" parent="scene_items" unique_id=2061513876]
+mesh = SubResource("CylinderMesh_hqkmm")
+
+[node name="trex" type="MeshInstance3D" parent="scene_items" unique_id=352558467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08817744, 0, 1.1347147)
+mesh = SubResource("CylinderMesh_xr7pa")
+
+[node name="goal" type="MeshInstance3D" parent="scene_items" unique_id=294975906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08817744, 0, 1.1347147)
+mesh = SubResource("CylinderMesh_3ivag")

@@ -1,22 +1,20 @@
-extends Node3D
+extends Feature
 class_name Dino
 
 @onready var indicator: Node3D = $indicator
 @onready var ind0: MeshInstance3D = $indicator/triangle
 @onready var ind1: MeshInstance3D = $indicator/stem
 
-var types:Dictionary[StringName, Dictionary] = {
-  &"baby": {
+var types:Dictionary[FeatureData.TYPE, Dictionary] = {
+  FeatureData.TYPE.SPAWN: {
     'scn': preload('res://objects/dino_baby.tscn'),
     'mat': preload('res://objects/indicator_dino.material')
   },
-  &"trex": {
+  FeatureData.TYPE.TREX: {
     'scn': preload('res://objects/dino_trex.tscn'),
     'mat': preload('res://objects/indicator_trex.material')
   }
 }
-
-@export var type:StringName = &'baby'
 
 @onready var visual: DinoVisual = $visual
 

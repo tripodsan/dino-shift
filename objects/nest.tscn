@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bno34vileaxqf"]
 
+[ext_resource type="Script" uid="uid://b6p7hy2cvqet1" path="res://objects/feature.gd" id="1_v7oox"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyae8"]
 albedo_color = Color(0.42, 0.23099999, 0.042000007, 1)
 
@@ -17,6 +19,8 @@ radius = 0.1
 height = 0.3
 
 [node name="nest" type="Node3D" unique_id=1698258200]
+script = ExtResource("1_v7oox")
+type = 2
 
 [node name="nest" type="MeshInstance3D" parent="." unique_id=1477017462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02635625, 0)
