@@ -344,6 +344,18 @@ corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 corner_detail = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqkmm"]
+bg_color = Color(0.11, 0.11, 0.11, 0.3764706)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.557534, 0.33938572, 0.084932365, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="DPITexture" id="DPITexture_cn8e6"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#fff\" fill-opacity=\".75\" d=\"m1 3 2-2 5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z\"/></svg>
 "
@@ -463,6 +475,10 @@ corner_detail = 5
 [resource]
 default_font = ExtResource("1_touxu")
 default_font_size = 30
+BoldLabel/base_type = &"Label"
+BoldLabel/colors/font_color = Color(1, 1, 1, 1)
+BoldLabel/colors/font_outline_color = Color(0.9825066, 0.7801598, 0.5939975, 1)
+BoldLabel/constants/outline_size = 3
 Button/colors/font_color = Color(0.9825066, 0.7801598, 0.5939975, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
@@ -472,9 +488,9 @@ Button/colors/font_outline_color = Color(0, 0, 0, 1)
 Button/colors/font_pressed_color = Color(1, 1, 1, 1)
 Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
 Button/colors/icon_focus_color = Color(1, 1, 1, 1)
-Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(0.9825066, 0.7801598, 0.5939975, 1)
 Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
-Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(0.9935295, 0.7251468, 0.3046738, 1)
 Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
 Button/constants/align_to_largest_stylebox = 0
 Button/constants/h_separation = 4
@@ -536,6 +552,7 @@ ItemList/styles/selected = SubResource("StyleBoxFlat_cn8e6")
 ItemList/styles/selected_focus = SubResource("StyleBoxFlat_2v547")
 ItemListFlatTop/base_type = &"ItemList"
 ItemListFlatTop/styles/panel = SubResource("StyleBoxFlat_jq0ff")
+Label/colors/font_color = Color(0.9911645, 0.8769246, 0.7750598, 1)
 OptionButton/colors/font_color = Color(0.9935295, 0.7251468, 0.3046738, 1)
 OptionButton/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 OptionButton/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
@@ -558,6 +575,8 @@ OptionButton/styles/normal_mirrored = SubResource("StyleBoxFlat_684jh")
 OptionButton/styles/pressed = SubResource("StyleBoxFlat_bysmj")
 OptionButton/styles/pressed_mirrored = SubResource("StyleBoxFlat_nvl62")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_5y56j")
+PlatePreviewPanel/base_type = &"PanelContainer"
+PlatePreviewPanel/styles/panel = SubResource("StyleBoxFlat_hqkmm")
 TabBar/colors/drop_mark_color = Color(1, 1, 1, 1)
 TabBar/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 TabBar/colors/font_hovered_color = Color(0.95, 0.95, 0.95, 1)

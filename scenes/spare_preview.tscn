@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://rx7i8rwr5vem"]
+
+[ext_resource type="PackedScene" uid="uid://bhh0t6yoaeo4t" path="res://objects/plate.tscn" id="1_voktk"]
+[ext_resource type="Script" uid="uid://c1m6toicdnjf6" path="res://scenes/spare_preview.gd" id="1_x6lpo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_voktk"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_x6lpo"]
+sky_material = SubResource("ProceduralSkyMaterial_voktk")
+
+[sub_resource type="Environment" id="Environment_inotm"]
+background_mode = 1
+sky = SubResource("Sky_x6lpo")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.64
+
+[node name="spare_preview" type="Node3D" unique_id=1899591794]
+script = ExtResource("1_x6lpo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=930337964]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+sky_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1837538378]
+environment = SubResource("Environment_inotm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=565311977]
+transform = Transform3D(0.7071068, -0.35355338, 0.61237246, 0, 0.8660254, 0.50000006, -0.7071068, -0.35355338, 0.61237246, 1.837, 1.25, 1.837)
+projection = 1
+size = 1.5
+
+[node name="plate" parent="." unique_id=1263424093 instance=ExtResource("1_voktk")]

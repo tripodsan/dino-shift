@@ -11,11 +11,11 @@ var scn_dino := preload('res://objects/dino.tscn')
 @onready var board: Board = $board
 
 @onready var btn_save: Button = %btn_save # todo: use observer
-@onready var edit_title: LineEdit = %edit_title
-@onready var edit_par: SpinBox = %edit_par
+@onready var lab_level_title: Label = %lab_level_title
 
 @onready var dlg_level_file:LevelFileDialog = %dlg_level_file
 @onready var dlg_share: ShareLevelDialog = %dlg_share
+@onready var dlg_settings: LevelSettingsDialog = %dlg_settings
 
 var SPARE_RECT = Rect2i(-6, 2, 5, 5)
 
@@ -46,8 +46,7 @@ func _init_board():
   _load_spares()
   next_level_data_id = level_data.max_id + 1
   _reset_cursor()
-  edit_title.text = level_data.title
-  edit_par.value = level_data.par
+  _update_title()
 
 func _enter_plate_mode():
   level_lut = level_data.plates
@@ -126,7 +125,7 @@ func _unhandled_input(event: InputEvent) -> void:
         level_data.spares.erase(d)
         _mark_modified()
         _spares.erase(cursor_pos)
-      board.delete_plate(d.id)
+        board.delete_plate(d.id)
 
   elif event.is_action_pressed('rotate_left'):
     _on_rotate(-1)
@@ -181,6 +180,10 @@ func _on_item_list_item_selected(index: int) -> void:
     cursor_node.rotation_degrees.y = cursor_meta.rot * 90
     cursor_node.position = Vector3(cursor_pos.x, 0, cursor_pos.y)
 
+func _update_title()->void:
+  var title:String = level_data.title
+  lab_level_title.text = 'Level: %s' % (title if title else '(untitled)')
+
 func _mark_modified(is_modified:bool = true):
   level_data.modified = true
   btn_save.text = 'Save*' if is_modified else 'Save'
@@ -231,6 +234,8 @@ func _on_btn_clear_pressed() -> void:
   level_data = LevelData.new()
   board.reset()
   next_level_data_id = 0
+  _update_title()
+  _mark_modified(false)
 
 func _on_btn_play_pressed() -> void:
   GameController.editor_level = level_data
@@ -262,3 +267,13 @@ func _on_btn_share_pressed() -> void:
   var code:String = level_data.to_share_string()
   dlg_share.open(code)
   dlg_share.code_imported.connect(_on_code_imported, CONNECT_ONE_SHOT)
+
+func _on_settings_applied(applied:bool)->void:
+  unpause()
+  if not applied: return
+  _update_title()
+
+func _on_btn_edit_pressed() -> void:
+  pause()
+  dlg_settings.open(level_data)
+  dlg_settings.settings_applied.connect(_on_settings_applied, CONNECT_ONE_SHOT)

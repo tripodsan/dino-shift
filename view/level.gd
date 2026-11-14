@@ -13,18 +13,22 @@ signal level_completed()
 
 signal level_failed(event:BoardState.Event)
 
+signal spare_changed(p:Plate)
+
 func init(sim:LevelSim) -> void:
   _sim = sim
   board.load_level(_sim.data)
   add_arrows()
   build_terrain()
   update_move_indicators()
+  _notify_spare_change()
 
 func reset()->void:
   _sim.reset()
   board.reset()
   board.load_level(_sim.data)
   update_move_indicators()
+  _notify_spare_change()
 
 func perform_move(pos:Vector2i, skip_plates:bool)->void:
   # wait until tween finished
@@ -158,10 +162,10 @@ func _on_move_anim_finished():
     return
   elif _sim.board_state.final_event:
     level_failed.emit(_sim.board_state.final_event)
-
   update_move_indicators()
   if selected_arrow:
     _on_arrow_hover_enter(selected_arrow)
+  _notify_spare_change()
 
 func rotate_spare(dir:int)->void:
   if _tween and _tween.is_running():
@@ -224,6 +228,10 @@ func _on_plate_hover_enter(plate:Plate)->void:
 
 func _on_plate_hover_exit(plate:Plate)->void:
   pass
+
+func _notify_spare_change()->void:
+  var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
+  spare_changed.emit(sp)
 
 # --------------------------------
 # terrain

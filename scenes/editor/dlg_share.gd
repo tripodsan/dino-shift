@@ -40,7 +40,7 @@ func _on_btn_copy_pressed() -> void:
   DisplayServer.clipboard_set(edit_code.text)
   lab_copied.visible = true
   await get_tree().create_timer(1.0).timeout
-  hide()
+  close()
 
 func _on_btn_paste_pressed() -> void:
   edit_code.text = DisplayServer.clipboard_get()

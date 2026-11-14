@@ -29,17 +29,18 @@ script = ExtResource("1_bs5tw")
 
 [node name="top_grass_0" type="MeshInstance3D" parent="." unique_id=712115255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+visible = false
 material_override = SubResource("StandardMaterial3D_bs5tw")
 mesh = SubResource("BoxMesh_pttnk")
 
 [node name="top_grass_1" type="MeshInstance3D" parent="." unique_id=1873753348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+visible = false
 material_override = SubResource("StandardMaterial3D_w477m")
 mesh = SubResource("BoxMesh_pttnk")
 
 [node name="top_stone_0" type="MeshInstance3D" parent="." unique_id=816157439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-visible = false
 material_override = SubResource("StandardMaterial3D_hmkag")
 mesh = SubResource("BoxMesh_pttnk")
 

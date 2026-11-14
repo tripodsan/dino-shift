@@ -3,6 +3,8 @@ class_name LevelData
 
 @export var title:String = ''
 
+@export var intro:String = ''
+
 @export var par:int = 1
 
 @export var plates:Dictionary[Vector2i, ItemData] = {}
@@ -19,6 +21,7 @@ var modified:bool = false
 func to_json()->Dictionary:
   var ret:={
     'title': title,
+    'intro': intro,
     'par': par,
     'plates': {},
     'features': {},
@@ -39,6 +42,7 @@ static func from_json(obj:Dictionary)->LevelData:
   var ret:LevelData = LevelData.new()
   ret.title = obj.get('title', '')
   ret.par = obj.get('par', 1)
+  ret.intro = obj.get('intro', '')
   @warning_ignore('shadowed_variable')
   var plates:Dictionary = obj.get('plates', {})
   for str_pos:String in plates:
