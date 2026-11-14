@@ -87,25 +87,25 @@ func init(data:LevelData)->void:
   _init_board(data)
   _init_inputs()
 
-func _get_mask(pd:PlateData)->int:
-  return Global.rotate_mask(pd.path_mask, pd.rot)
+func _get_mask(d:ItemData)->int:
+  return Global.rotate_mask(d.getPathMask(), d.rot)
 
 func _init_board(data:LevelData)->void:
   for pos:Vector2i in data.plates:
-    var pd:PlateData = data.plates[pos]
-    cells[pos] = PathCell.new(pd.id, _get_mask(pd), pd.fixed)
+    var d:ItemData = data.plates[pos]
+    cells[pos] = PathCell.new(d.id, _get_mask(d), d.isFixed())
 
   for pos:Vector2i in data.features:
-    var pd:FeatureData = data.features[pos]
-    if pd.type == FeatureData.TYPE.SPAWN:
-      pawns[pos] = Pawn.new(pd.id, PawnType.DINO, pd.rot)
-    elif pd.type == FeatureData.TYPE.TREX:
-      pawns[pos] = Pawn.new(pd.id, PawnType.TREX, pd.rot)
-    elif pd.type == FeatureData.TYPE.GOAL:
+    var d:ItemData = data.features[pos]
+    if d.type == ItemData.TYPE.SPAWN:
+      pawns[pos] = Pawn.new(d.id, PawnType.DINO, d.rot)
+    elif d.type == ItemData.TYPE.TREX:
+      pawns[pos] = Pawn.new(d.id, PawnType.TREX, d.rot)
+    elif d.type == ItemData.TYPE.EXIT:
       goal = pos
 
-  for pd:PlateData in data.spares:
-    spares.append(PathCell.new(pd.id, _get_mask(pd), false))
+  for d:ItemData in data.spares:
+    spares.append(PathCell.new(d.id, _get_mask(d), false))
 
 func _init_inputs()->void:
   for pos:Vector2i in cells:

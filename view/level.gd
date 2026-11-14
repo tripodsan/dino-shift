@@ -55,7 +55,7 @@ func _apply_plate_changes(step:LevelSim.Step)->void:
         if c.rider_hop:
           _tween_add_rider_hop(c.rider)
         else:
-          var d:Dino = board.get_dino(c.rider.id)
+          var d:Dino = board.get_feature(c.rider.id)
           _tween.parallel().tween_property(d, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
 
     elif c.type == BoardState.ChangeType.DELETE:
@@ -66,7 +66,7 @@ func _apply_plate_changes(step:LevelSim.Step)->void:
         if c.rider_hop:
           _tween_add_rider_hop(c.rider)
         else:
-          rider_sink = board.get_dino(c.rider.id)
+          rider_sink = board.get_feature(c.rider.id)
           _tween.parallel().tween_property(rider_sink, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
       _tween.chain().tween_property(p, 'position', Vector3(0, -0.8, 0), MOVE_SPEED).as_relative()
 
@@ -97,7 +97,7 @@ func _apply_plate_changes(step:LevelSim.Step)->void:
     _tween.parallel().tween_property(rider_sink, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative()
 
 func _tween_add_rider_hop(p:BoardState.Pawn)->void:
-  _tween.parallel().tween_subtween(_create_hop_tween(board.get_dino(p.id)))
+  _tween.parallel().tween_subtween(_create_hop_tween(board.get_feature(p.id)))
 
 func _animate_subduction_plate(value:float, p:Plate, d:Dino)->void:
   p.position.y = sin(PI * value) * 0.05
@@ -131,7 +131,7 @@ func _apply_pawn_steps(step:LevelSim.Step)->void:
     _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
 
   for ps:BoardState.Change in steps:
-    var d:Dino = board.get_dino(ps.rider.id)
+    var d:Dino = board.get_feature(ps.rider.id)
     var rot:int = posmod(-ps.dir * 90, 360)
     var d_rot = rot - d.rotation_degrees.y
     if d_rot != 0:
@@ -149,7 +149,7 @@ func _get_plate_at_pos(pos:Vector2i, board_state:BoardState)->Plate:
 
 func _get_dino_at_pos(pos:Vector2i, board_state:BoardState)->Dino:
   var cell:BoardState.Pawn = board_state.pawns.get(pos)
-  return board.get_dino(cell.id) if cell else null
+  return board.get_feature(cell.id) if cell else null
 
 func _on_move_anim_finished():
   _tween = null
@@ -168,20 +168,21 @@ func rotate_spare(dir:int)->void:
     # wait until tween finished
     return
   _sim.rotate_spare(dir)
-  var sp:Plate = board.get_plates(_sim.board_state.spares[0].id)
+  var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
   _tween = create_tween() \
     .set_ease(Tween.EASE_IN_OUT);
   _tween.tween_property(sp, 'rotation_degrees:y', sp.rotation_degrees.y - dir * 90, MOVE_SPEED)
   _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
 
 func hide_move_indicators()->void:
-  for d:Dino in board.get_dinos():
-    d.set_indicator(-1)
+  for d:Feature in board.get_features():
+    if d is Dino:
+      d.set_indicator(-1)
 
 func update_move_indicators()->void:
   var steps:Array[BoardState.Change] = _sim.board_state.get_pawn_move_directions()
   for ps:BoardState.Change in steps:
-    var d:Dino = board.get_dino(ps.rider.id)
+    var d:Dino = board.get_feature(ps.rider.id)
     d.set_indicator(ps.dir)
 
 # --------------------------------

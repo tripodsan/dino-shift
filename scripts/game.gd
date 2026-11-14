@@ -12,6 +12,7 @@ func _ready() -> void:
   gui.continue_pressed.connect(show_pause_menu.bind(false))
   gui.restart_pressed.connect(restart_level)
   gui.exit_pressed.connect(exit_game)
+  gui.exit_to_editor_pressed.connect(exit_to_editor)
   world.level_completed.connect(_on_level_completed)
   world.level_failed.connect(_on_level_failed)
 
@@ -38,6 +39,9 @@ func restart_level():
 
 func exit_game():
   GameController.show_title()
+
+func exit_to_editor():
+  GameController.open_level_edit()
 
 # --------------------------------
 # game events

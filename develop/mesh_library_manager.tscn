@@ -41,6 +41,6 @@ mesh = SubResource("CylinderMesh_hqkmm")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08817744, 0, 1.1347147)
 mesh = SubResource("CylinderMesh_xr7pa")
 
-[node name="goal" type="MeshInstance3D" parent="scene_items" unique_id=294975906]
+[node name="exit" type="MeshInstance3D" parent="scene_items" unique_id=294975906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08817744, 0, 1.1347147)
 mesh = SubResource("CylinderMesh_3ivag")

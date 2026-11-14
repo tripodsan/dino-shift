@@ -7,6 +7,9 @@ class_name UIFailed
 @onready var lab_failed_vulcano: Label = %lab_failed_vulcano
 @onready var lab_failed_raptor: Label = %lab_failed_raptor
 
+@onready var btn_exit_to_title: Button = $PanelContainer/VBoxContainer/btn_exit_to_title
+@onready var btn_exit_to_editor: Button = $PanelContainer/VBoxContainer/btn_exit_to_editor
+
 @onready var msgs:Dictionary[BoardState.Event, Label] = {
   BoardState.Event.FAIL_TREX: lab_failed_trex,
   BoardState.Event.FAIL_LAVA: lab_failed_lava,

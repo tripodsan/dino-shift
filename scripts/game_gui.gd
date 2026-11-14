@@ -15,6 +15,7 @@ signal continue_pressed()
 signal restart_pressed()
 signal settings_pressed()
 signal exit_pressed()
+signal exit_to_editor_pressed()
 signal next_level_pressed()
 
 func _ready() -> void:
@@ -52,3 +53,6 @@ func _on_btn_exit_to_title_pressed() -> void:
 
 func _on_btn_next_level_pressed() -> void:
   next_level_pressed.emit()
+
+func _on_btn_exit_to_editor_pressed() -> void:
+  exit_to_editor_pressed.emit()

@@ -5,12 +5,12 @@ class_name Dino
 @onready var ind0: MeshInstance3D = $indicator/triangle
 @onready var ind1: MeshInstance3D = $indicator/stem
 
-var types:Dictionary[FeatureData.TYPE, Dictionary] = {
-  FeatureData.TYPE.SPAWN: {
+var types:Dictionary[ItemData.TYPE, Dictionary] = {
+  ItemData.TYPE.SPAWN: {
     'scn': preload('res://objects/dino_baby.tscn'),
     'mat': preload('res://objects/indicator_dino.material')
   },
-  FeatureData.TYPE.TREX: {
+  ItemData.TYPE.TREX: {
     'scn': preload('res://objects/dino_trex.tscn'),
     'mat': preload('res://objects/indicator_trex.material')
   }

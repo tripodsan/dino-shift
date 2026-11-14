@@ -16,53 +16,6 @@ path_mask = 4
 
 [node name="plates" parent="body" unique_id=1251476120 instance=ExtResource("4_hb2ih")]
 
-[node name="0000" parent="body/plates" index="0" unique_id=1476858469]
-transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
-visible = false
-
-[node name="0000_rock" parent="body/plates" index="1" unique_id=563770037]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
-[node name="0001" parent="body/plates" index="2" unique_id=1043677503]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-
-[node name="0001_rock" parent="body/plates" index="3" unique_id=1711121262]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
-[node name="0011" parent="body/plates" index="4" unique_id=40749427]
-transform = Transform3D(-4.152582e-08, 0, 0.95, 0, 1, 0, -0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
-[node name="0011_rock" parent="body/plates" index="5" unique_id=696686686]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
-[node name="0101" parent="body/plates" index="6" unique_id=1311387868]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
-[node name="0101_rock" parent="body/plates" index="7" unique_id=988799630]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
-[node name="0111" parent="body/plates" index="8" unique_id=991217610]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
-[node name="0111_rock" parent="body/plates" index="9" unique_id=1815624965]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
-[node name="1111" parent="body/plates" index="10" unique_id=1211665447]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
-[node name="1111_rock" parent="body/plates" index="11" unique_id=1855138284]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
 [node name="collision" type="CollisionShape3D" parent="." unique_id=1883685916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_hqkmm")

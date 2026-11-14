@@ -14,18 +14,18 @@ class_name Plate
     stone = value
     _dirty = true
 
-@onready var _0011: Node3D = $'body/plates/0011'
-@onready var _0101: Node3D = $'body/plates/0101'
-@onready var _0111: Node3D = $'body/plates/0111'
-@onready var _1111: Node3D = $'body/plates/1111'
-@onready var _0000: Node3D = $'body/plates/0000'
-@onready var _0001: Node3D = $'body/plates/0001'
-@onready var _0011_rock: Node3D = $'body/plates/0011_rock'
-@onready var _0101_rock: Node3D = $'body/plates/0101_rock'
-@onready var _0111_rock: Node3D = $'body/plates/0111_rock'
-@onready var _1111_rock: Node3D = $'body/plates/1111_rock'
-@onready var _0000_rock: Node3D = $'body/plates/0000_rock'
-@onready var _0001_rock: Node3D = $'body/plates/0001_rock'
+@onready var _0011: Node3D = $'body/plates/plate_0011'
+@onready var _0101: Node3D = $'body/plates/plate_0101'
+@onready var _0111: Node3D = $'body/plates/plate_0111'
+@onready var _1111: Node3D = $'body/plates/plate_1111'
+@onready var _0000: Node3D = $'body/plates/plate_0000'
+@onready var _0001: Node3D = $'body/plates/plate_0001'
+@onready var _0011_rock: Node3D = $'body/plates/rock_0011'
+@onready var _0101_rock: Node3D = $'body/plates/rock_0101'
+@onready var _0111_rock: Node3D = $'body/plates/rock_0111'
+@onready var _1111_rock: Node3D = $'body/plates/rock_1111'
+@onready var _0000_rock: Node3D = $'body/plates/rock_0000'
+@onready var _0001_rock: Node3D = $'body/plates/rock_0001'
 
 class Geom:
   var node:Node3D
@@ -73,8 +73,6 @@ class Geom:
 
 signal hover_enter()
 signal hover_exit()
-
-var id:int = -1
 
 var _dirty:bool = false
 

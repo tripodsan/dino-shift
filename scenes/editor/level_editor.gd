@@ -10,11 +10,15 @@ var scn_dino := preload('res://objects/dino.tscn')
 @onready var cursor: MeshInstance3D = $cursor
 @onready var board: Board = $board
 
+@onready var btn_save: Button = %btn_save # todo: use observer
+@onready var edit_title: LineEdit = %edit_title
+@onready var edit_par: SpinBox = %edit_par
+
 @onready var dlg_level_file:LevelFileDialog = %dlg_level_file
 
 var SPARE_RECT = Rect2i(-6, 2, 5, 5)
 
-var _spares:Dictionary[Vector2i, PlateData]
+var _spares:Dictionary[Vector2i, ItemData]
 
 var level_data:LevelData = LevelData.new()
 
@@ -22,12 +26,42 @@ var next_level_data_id:int = 0
 
 var ground := Plane(Vector3.UP, 0)
 
-var cursor_meta:EditorItemMeta
+var level_lut:Dictionary[Vector2i, ItemData]
+var cursor_meta:ItemData
 var cursor_node:Node3D
 var cursor_pos:Vector2i
 
 func _ready() -> void:
+  if GameController.editor_level:
+    level_data = GameController.editor_level
   cursor.hide()
+  _enter_plate_mode()
+  _init_board()
+  _mark_modified(level_data.modified)
+
+func _init_board():
+  board.reset()
+  board.load_level(level_data)
+  _load_spares()
+  next_level_data_id = level_data.max_id + 1
+  _reset_cursor()
+  edit_title.text = level_data.title
+  edit_par.value = level_data.par
+
+func _enter_plate_mode():
+  level_lut = level_data.plates
+
+func _enter_feature_mode():
+  level_lut = level_data.features
+
+func _reset_cursor():
+  if cursor_node:
+    cursor_node.queue_free()
+  item_list.deselect_all()
+  cursor_node = null
+  cursor_meta = null
+  _enter_plate_mode()
+
 
 func _unhandled_input(event: InputEvent) -> void:
   if event is InputEventMouseMotion:
@@ -38,58 +72,36 @@ func _unhandled_input(event: InputEvent) -> void:
     cursor.hide()
     var pos:Vector3i = hit.snappedf(1.0)
     cursor_pos = Vector2i(pos.x, pos.z)
-    if cursor_node is Feature:
-      var fd:FeatureData = level_data.features.get(cursor_pos)
-      if fd:
-        cursor.show()
-        cursor.position = pos
-      else:
-        cursor_node.show()
-        cursor_node.position = pos
-      return
-
-    var pd:PlateData = level_data.plates.get(cursor_pos)
-    if pd:
+    var d:ItemData = level_lut.get(cursor_pos)
+    if d:
       cursor.show()
       cursor.position = pos
     elif cursor_node:
       cursor_node.show()
       cursor_node.position = pos
-    return
 
   if event.is_action_pressed('ui_cancel'):
-    if cursor_node:
-      cursor_node.queue_free()
-      cursor_node = null
-    item_list.deselect_all()
-    cursor_node = null
+    _reset_cursor()
 
   elif event.is_action_pressed('editor_add_plate'):
     if not cursor_node: return
-    if cursor_node is Dino:
-      if level_data.features.has(cursor_pos):
+    if level_lut.has(cursor_pos) || _spares.has(cursor_pos): return
+    var d:ItemData = cursor_meta.duplicate()
+    d.id = next_level_data_id
+    if SPARE_RECT.has_point(cursor_pos):
+      if not d.isPlate() or d.isFixed():
         return
-      var fd:FeatureData = FeatureData.new()
-      fd.id = next_level_data_id
-      fd.type = cursor_meta.feature
-      fd.rot = cursor_meta.rot
-      board.add_dino(fd.id, cursor_node)
-      level_data.features[cursor_pos] = fd
-
+      level_data.spares.append(d)
+      cursor_node.reparent(board) # todo: move to board?
+      _spares[cursor_pos] = d
+    elif d.isPlate():
+      board.add_plate(d.id, cursor_node)
+      level_data.plates[cursor_pos] = d
     else:
-      if level_data.plates.has(cursor_pos) || _spares.has(cursor_pos):
-        return
-      var pd:PlateData = PlateData.new()
-      pd.id = next_level_data_id
-      pd.path_mask = cursor_meta.path_mask
-      pd.rot = cursor_meta.rot
-      pd.fixed = cursor_meta.fixed
-      board.add_plate(pd.id, cursor_node)
-      if SPARE_RECT.has_point(cursor_pos):
-        level_data.spares.append(pd)
-        _spares[cursor_pos] = pd
-      else:
-        level_data.plates[cursor_pos] = pd
+      board.add_feature(d.id, cursor_node)
+      level_lut[cursor_pos] = d
+
+    _mark_modified()
     level_data.max_id = next_level_data_id
     next_level_data_id += 1
     cursor_node = null
@@ -97,23 +109,23 @@ func _unhandled_input(event: InputEvent) -> void:
       _on_item_list_item_selected(item_list.get_selected_items()[0])
 
   elif event.is_action_pressed('editor_delete_plate'):
-    if cursor_node is Feature:
-      if level_data.features.has(cursor_pos):
-        var fd:FeatureData = level_data.features.get(cursor_pos)
-        level_data.features.erase(cursor_pos)
-        board.delete_feature(fd.id)
+    if level_lut.has(cursor_pos):
+      var d:ItemData = level_lut.get(cursor_pos)
+      level_lut.erase(cursor_pos)
+      _mark_modified()
+      if d.isPlate():
+        board.delete_plate(d.id)
+      else:
+        board.delete_feature(d.id)
       return
 
     if SPARE_RECT.has_point(cursor_pos):
-      var pd:PlateData = _spares.get(cursor_pos)
-      if pd:
-        level_data.spares.erase(pd)
+      var d:ItemData = _spares.get(cursor_pos)
+      if d:
+        level_data.spares.erase(d)
+        _mark_modified()
         _spares.erase(cursor_pos)
-      board.delete_plate(pd.id)
-    elif level_data.plates.has(cursor_pos):
-      var pd:PlateData = level_data.plates.get(cursor_pos)
-      level_data.plates.erase(cursor_pos)
-      board.delete_plate(pd.id)
+      board.delete_plate(d.id)
 
   elif event.is_action_pressed('rotate_left'):
     _on_rotate(-1)
@@ -122,70 +134,76 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _load_spares()->void:
   var spare_idx:int = 0
-  for pd:PlateData in level_data.spares:
+  for d:ItemData in level_data.spares:
     var pos = SPARE_RECT.position + Vector2i(spare_idx % SPARE_RECT.size.x, spare_idx / SPARE_RECT.size.x)
-    var p:Plate = board._plates_cache.get(pd.id)
+    var p:Plate = board.get_plate(d.id)
     p.position = Vector3(pos.x, 0, pos.y)
     p.visible = true
-    _spares[pos] = pd
+    _spares[pos] = d
     spare_idx += 1
 
 func _on_rotate(dir:int)->void:
-  if cursor_node is Feature:
-    var fd:FeatureData = level_data.features.get(cursor_pos)
-    if fd:
-      fd.rot = posmod(fd.rot - dir, 4)
-      board.get_feature(fd.id).rotation_degrees.y = fd.rot * 90
-    elif cursor_node:
-      cursor_meta.rot = posmod(cursor_meta.rot - dir, 4)
-      cursor_node.rotation_degrees.y = cursor_meta.rot * 90
-    return
-
-  var pd:PlateData = level_data.plates.get(cursor_pos)
-  if pd:
-    pd.rot = posmod(pd.rot - dir, 4)
-    board.get_plate(pd.id).rotation_degrees.y = pd.rot * 90
+  var d:ItemData = level_lut.get(cursor_pos)
+  if d:
+    d.rot = posmod(d.rot - dir, 4)
+    _mark_modified()
+    var node:Node3D = board.get_plate(d.id) if d.isPlate() else board.get_feature(d.id)
+    node.rotation_degrees.y = d.rot * 90
   elif cursor_node:
     cursor_meta.rot = posmod(cursor_meta.rot - dir, 4)
     cursor_node.rotation_degrees.y = cursor_meta.rot * 90
+  return
 
 func _on_item_list_item_selected(index: int) -> void:
-  var meta = item_list.metadata.get(index)
-  if cursor_meta and cursor_meta.feature != meta.feature:
+  var meta:ItemData = item_list.metadata.get(index)
+  if cursor_meta and cursor_meta.type != meta.type:
     cursor_node.queue_free()
     cursor_node = null
   cursor_meta = meta
   if not cursor_node:
-    if cursor_meta.feature:
-      if cursor_meta.feature == FeatureData.TYPE.GOAL:
+    if cursor_meta.isFeature():
+      if cursor_meta.type == ItemData.TYPE.EXIT:
         cursor_node = scn_nest.instantiate()
-      elif cursor_meta.feature == FeatureData.TYPE.SPAWN || cursor_meta.feature == FeatureData.TYPE.TREX:
+      elif cursor_meta.type == ItemData.TYPE.SPAWN || cursor_meta.type == ItemData.TYPE.TREX:
         cursor_node = scn_dino.instantiate()
       else:
         assert(false)
-      cursor_node.type = cursor_meta.feature
+      cursor_node.type = cursor_meta.type
+      _enter_feature_mode()
     else:
       cursor_node = scn_plate.instantiate()
-      cursor_node.path_mask = cursor_meta.path_mask
-      cursor_node.stone = cursor_meta.fixed
-    cursor_node.hide()
+      cursor_node.path_mask = cursor_meta.getPathMask()
+      cursor_node.stone = cursor_meta.isFixed()
+      cursor_node.hide()
+      _enter_plate_mode()
     add_child(cursor_node)
     cursor_node.rotation_degrees.y = cursor_meta.rot * 90
     cursor_node.position = Vector3(cursor_pos.x, 0, cursor_pos.y)
+
+func _mark_modified(is_modified:bool = true):
+  level_data.modified = true
+  btn_save.text = 'Save*' if is_modified else 'Save'
 
 func _on_load_level_selected(path:String)->void:
   unpause()
   if not path: return
   level_data = ResourceLoader.load(path)
-  board.reset()
-  board.load_level(level_data)
-  _load_spares()
-  next_level_data_id = level_data.max_id + 1
+  _init_board()
+  _mark_modified(false)
 
 func _on_save_level_selected(path:String)->void:
   unpause()
   if not path: return
-  ResourceSaver.save(level_data, path)
+  var dir:String = path.get_base_dir()
+  if not DirAccess.dir_exists_absolute(dir):
+    var err = DirAccess.make_dir_absolute(dir)
+    if err:
+      printerr('Error creating ', dir, ': ', error_string(err))
+  var err:Error = ResourceSaver.save(level_data, path)
+  if err:
+    printerr('Error saving ', path, ': ', error_string(err))
+  else:
+    _mark_modified(false)
 
 func pause():
   if cursor_node:
@@ -209,8 +227,22 @@ func _on_btn_save_pressed() -> void:
   dlg_level_file.level_selected.connect(_on_save_level_selected, CONNECT_ONE_SHOT)
 
 func _on_btn_clear_pressed() -> void:
+  level_data = LevelData.new()
   board.reset()
   next_level_data_id = 0
 
 func _on_btn_play_pressed() -> void:
+  GameController.editor_level = level_data
+  GameController.start_game()
+
+func _on_btn_exit_pressed() -> void:
+  GameController.editor_level = null
   GameController.show_title()
+
+func _on_edit_par_value_changed(value: float) -> void:
+  level_data.par = value
+  _mark_modified()
+
+func _on_edit_title_text_changed(new_text: String) -> void:
+  level_data.title = new_text
+  _mark_modified()

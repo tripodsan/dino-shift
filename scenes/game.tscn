@@ -4,13 +4,15 @@
 [ext_resource type="Script" uid="uid://b4m504e6xpbcm" path="res://scripts/world.gd" id="2_vtaks"]
 [ext_resource type="Script" uid="uid://dbbt6oav0q7c2" path="res://sim/level_sim.gd" id="3_kvpfn"]
 [ext_resource type="Script" uid="uid://c7ro1gek6wdeb" path="res://view/level.gd" id="4_dinhu"]
-[ext_resource type="Resource" uid="uid://bng6aql3nntcp" path="res://levels/level1.tres" id="5_kvuet"]
+[ext_resource type="Resource" uid="uid://m28mvqwy8vqj" path="res://levels/level1.tres" id="5_kvuet"]
 [ext_resource type="Script" uid="uid://ddv6kkh46o4gu" path="res://scripts/board.gd" id="6_kvpfn"]
 [ext_resource type="Material" uid="uid://dvioht817ima" path="res://objects/lava.material" id="6_trtic"]
 [ext_resource type="Theme" uid="uid://5ptvqjqbamu1" path="res://ui_theme.tres" id="7_ir15t"]
 [ext_resource type="FontFile" uid="uid://bb82umv6wi4vn" path="res://fonts/Gluten-ExtraBold.ttf" id="8_ca42v"]
 [ext_resource type="Script" uid="uid://cyg1oxyhgmrt5" path="res://scripts/game_gui.gd" id="9_rysoc"]
 [ext_resource type="Script" uid="uid://b1d41651ljsu7" path="res://scenes/ui_died.gd" id="10_vtaks"]
+[ext_resource type="Script" uid="uid://c342affafq5k8" path="res://scripts/ui/btn_exit_to_title.gd" id="11_kvuet"]
+[ext_resource type="Script" uid="uid://b2wpnaceef7qf" path="res://scripts/ui/btn_exit_to_editor.gd" id="12_dinhu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0uvjf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -202,6 +204,12 @@ text = "Settings"
 [node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=132588386]
 layout_mode = 2
 text = "Exit to Title"
+script = ExtResource("11_kvuet")
+
+[node name="btn_exit_to_editor" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=1856317193]
+layout_mode = 2
+text = "Back to Editor"
+script = ExtResource("12_dinhu")
 
 [node name="ui_failed" type="CenterContainer" parent="CanvasLayer/gui" unique_id=846668703]
 layout_mode = 1
@@ -281,6 +289,12 @@ text = "Restart Level"
 [node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=1084483768]
 layout_mode = 2
 text = "Exit to Title"
+script = ExtResource("11_kvuet")
+
+[node name="btn_exit_to_editor" type="Button" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=571954895]
+layout_mode = 2
+text = "Back to Editor"
+script = ExtResource("12_dinhu")
 
 [node name="ui_success" type="CenterContainer" parent="CanvasLayer/gui" unique_id=1900376799]
 visible = false
@@ -331,13 +345,22 @@ text = "Restart Level"
 [node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=680951989]
 layout_mode = 2
 text = "Exit to Title"
+script = ExtResource("11_kvuet")
+
+[node name="btn_exit_to_editor" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=1136719524]
+layout_mode = 2
+text = "Back to Editor"
+script = ExtResource("12_dinhu")
 
 [connection signal="pressed" from="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer/btn_continue" to="CanvasLayer/gui" method="_on_btn_continue_pressed"]
 [connection signal="pressed" from="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer/btn_restart" to="CanvasLayer/gui" method="_on_btn_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer/btn_settings" to="CanvasLayer/gui" method="_on_btn_settings_pressed"]
 [connection signal="pressed" from="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer/btn_exit_to_title" to="CanvasLayer/gui" method="_on_btn_exit_to_title_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer/btn_exit_to_editor" to="CanvasLayer/gui" method="_on_btn_exit_to_editor_pressed"]
 [connection signal="pressed" from="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer/btn_restart" to="CanvasLayer/gui" method="_on_btn_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer/btn_exit_to_title" to="CanvasLayer/gui" method="_on_btn_exit_to_title_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer/btn_exit_to_editor" to="CanvasLayer/gui" method="_on_btn_exit_to_editor_pressed"]
 [connection signal="pressed" from="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer/btn_next_level" to="CanvasLayer/gui" method="_on_btn_next_level_pressed"]
 [connection signal="pressed" from="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer/btn_restart" to="CanvasLayer/gui" method="_on_btn_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer/btn_exit_to_title" to="CanvasLayer/gui" method="_on_btn_exit_to_title_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer/btn_exit_to_editor" to="CanvasLayer/gui" method="_on_btn_exit_to_editor_pressed"]

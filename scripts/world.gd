@@ -10,6 +10,8 @@ signal level_completed()
 signal level_failed(event:BoardState.Event)
 
 func _ready() -> void:
+  if GameController.editor_level:
+    current_level.default_data = GameController.editor_level
   load_level()
 
 func load_level()->void:
