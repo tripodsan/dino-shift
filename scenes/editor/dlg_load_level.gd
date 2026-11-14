@@ -22,7 +22,7 @@ func _ready():
   hide()
 
 func can_save_game_levels()->bool:
-  return false
+  return OS.has_feature("editor_runtime")
 
 func open(save:bool = false, hint:String = ''):
   prints('save', save, 'hint', hint)

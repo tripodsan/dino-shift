@@ -43,3 +43,17 @@ func isFixed()->bool:
 
 func getPathMask()->int:
   return type & 0x000f
+
+func to_json()->Dictionary:
+  return {
+    't': type,
+    'i': id,
+    'r': rot
+  }
+
+static func from_json(obj:Dictionary)->ItemData:
+  var ret:ItemData = ItemData.new()
+  ret.type = obj['t']
+  ret.id = obj['i']
+  ret.rot = obj['r']
+  return ret

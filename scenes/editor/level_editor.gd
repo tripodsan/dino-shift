@@ -15,6 +15,7 @@ var scn_dino := preload('res://objects/dino.tscn')
 @onready var edit_par: SpinBox = %edit_par
 
 @onready var dlg_level_file:LevelFileDialog = %dlg_level_file
+@onready var dlg_share: ShareLevelDialog = %dlg_share
 
 var SPARE_RECT = Rect2i(-6, 2, 5, 5)
 
@@ -246,3 +247,18 @@ func _on_edit_par_value_changed(value: float) -> void:
 func _on_edit_title_text_changed(new_text: String) -> void:
   level_data.title = new_text
   _mark_modified()
+
+func _on_code_imported(code:String)->void:
+  unpause()
+  if not code: return
+  var new_data = LevelData.from_share_string(code)
+  if not new_data: return
+  level_data = new_data
+  _init_board()
+  _mark_modified(false)
+
+func _on_btn_share_pressed() -> void:
+  pause()
+  var code:String = level_data.to_share_string()
+  dlg_share.open(code)
+  dlg_share.code_imported.connect(_on_code_imported, CONNECT_ONE_SHOT)
