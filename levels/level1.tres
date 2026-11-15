@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cf3pky1lr1xxw"]
 
-[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://sim/item_data.gd" id="1_657pd"]
-[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://sim/level_data.gd" id="2_tg6hp"]
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_657pd"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_tg6hp"]
 
 [sub_resource type="Resource" id="Resource_657pd"]
 script = ExtResource("1_657pd")

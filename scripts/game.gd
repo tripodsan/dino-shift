@@ -55,3 +55,15 @@ func _on_level_failed(event:BoardState.Event)->void:
   state = STATE.LEVEL_FAILED
   get_tree().paused = true
   gui.show_failed(event)
+
+
+func _on_btn_pass_pressed() -> void:
+  world.game_skip()
+
+
+func _on_btn_restart_pressed() -> void:
+  restart_level()
+
+
+func _on_btn_menu_pressed() -> void:
+  show_pause_menu(true)

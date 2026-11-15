@@ -64,6 +64,9 @@ class Change extends RefCounted:
   func _to_string() -> String:
     return '%s[%d](%s->%d, r:%s)' % [ChangeType.find_key(type), cell.id if cell else -1, pos, dir, rider.id if rider else -1]
 
+# step counter
+var steps = 0
+
 # [position, cell]
 var cells:Dictionary[Vector2i, PathCell]
 
@@ -130,6 +133,7 @@ func duplicate()->BoardState:
   out.inputs = inputs # todo, incase we allow modifying inputs
   out.stops = stops
   out.goal = goal
+  out.steps = steps + 1
   return out
 
 func rotate_spare(d:int)->PathCell:
