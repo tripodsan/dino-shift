@@ -9,10 +9,11 @@ const DIRS = [
 
 const PATH_MASK := [1, 2, 4, 8]
 
+const ANIM_SPEED := 0.25
+
 func rotate_mask(m:int, d:int)->int:
-  for i in posmod(d, 4):
-    m = (m >> 1) | (m << 3)&0xf
-  return m
+  var s:int = m << posmod(d, 4)
+  return s & 0x0f | (s >> 4)
 
 func format_mask(m:int)->String:
     return String.num_int64(m, 2).pad_zeros(4)
@@ -29,3 +30,15 @@ func gzip_decode(data:PackedByteArray)->String:
   gzip.start_decompression()
   gzip.put_data(data)
   return gzip.get_utf8_string(gzip.get_available_bytes())
+
+func animate_rot_y(tween:Tween, node:Node3D, rot:int, time:float = ANIM_SPEED)->PropertyTweener:
+  var to := posmod(-rot * 90, 360)
+  var from := posmod(int(node.rotation_degrees.y), 360)
+  var delta = to - from
+  if delta != 0:
+    if abs(delta) == 270:
+      # avoid overturns
+      delta /= -3
+      from = to - delta
+    return tween.tween_property(node, 'rotation_degrees:y', to, time).from(from)
+  return null

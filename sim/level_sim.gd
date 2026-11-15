@@ -31,5 +31,5 @@ func simulate(pos:Vector2i, skip_plates:bool)->Step:
   board_state = step.state
   return step
 
-func rotate_spare(dir:int)->void:
-  board_state.rotate_spare(dir)
+func rotate_spare(dir:int)->BoardState.PathCell:
+  return board_state.rotate_spare(dir)

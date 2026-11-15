@@ -16,6 +16,7 @@ var scn_dino := preload('res://objects/dino.tscn')
 @onready var dlg_level_file:LevelFileDialog = %dlg_level_file
 @onready var dlg_share: ShareLevelDialog = %dlg_share
 @onready var dlg_settings: LevelSettingsDialog = %dlg_settings
+@onready var dlg_alert: EditorAlertDialog = %dlg_alert
 
 var SPARE_RECT = Rect2i(-6, 2, 5, 5)
 
@@ -29,7 +30,7 @@ var ground := Plane(Vector3.UP, 0)
 
 var level_lut:Dictionary[Vector2i, ItemData]
 var cursor_meta:ItemData
-var cursor_node:Node3D
+var cursor_node:Item
 var cursor_pos:Vector2i
 
 func _ready() -> void:
@@ -145,13 +146,13 @@ func _load_spares()->void:
 func _on_rotate(dir:int)->void:
   var d:ItemData = level_lut.get(cursor_pos)
   if d:
-    d.rot = posmod(d.rot - dir, 4)
+    d.rot = posmod(d.rot + dir, 4)
     _mark_modified()
-    var node:Node3D = board.get_plate(d.id) if d.isPlate() else board.get_feature(d.id)
-    node.rotation_degrees.y = d.rot * 90
+    var item:Item = board.get_plate(d.id) if d.isPlate() else board.get_feature(d.id)
+    item.set_rot_animated(d.rot)
   elif cursor_node:
-    cursor_meta.rot = posmod(cursor_meta.rot - dir, 4)
-    cursor_node.rotation_degrees.y = cursor_meta.rot * 90
+    cursor_meta.rot = posmod(cursor_meta.rot + dir, 4)
+    cursor_node.set_rot_animated(cursor_meta.rot)
   return
 
 func _on_item_list_item_selected(index: int) -> void:
@@ -169,15 +170,15 @@ func _on_item_list_item_selected(index: int) -> void:
       else:
         assert(false)
       cursor_node.type = cursor_meta.type
+      cursor_node.rot = cursor_meta.rot
       _enter_feature_mode()
     else:
       cursor_node = scn_plate.instantiate()
-      cursor_node.path_mask = cursor_meta.getPathMask()
-      cursor_node.stone = cursor_meta.isFixed()
+      cursor_node.type = cursor_meta.type
+      cursor_node.rot = cursor_meta.rot
       cursor_node.hide()
       _enter_plate_mode()
     add_child(cursor_node)
-    cursor_node.rotation_degrees.y = cursor_meta.rot * 90
     cursor_node.position = Vector3(cursor_pos.x, 0, cursor_pos.y)
 
 func _update_title()->void:
@@ -238,6 +239,12 @@ func _on_btn_clear_pressed() -> void:
   _mark_modified(false)
 
 func _on_btn_play_pressed() -> void:
+  if level_data.spares.is_empty():
+    pause()
+    await dlg_alert.open('Spare plate missing.').closed
+    unpause()
+    return
+
   GameController.editor_level = level_data
   GameController.start_game()
 

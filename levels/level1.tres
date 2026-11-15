@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://ia2u7o5pwkwy"]
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cf3pky1lr1xxw"]
 
 [ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://sim/item_data.gd" id="1_657pd"]
 [ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://sim/level_data.gd" id="2_tg6hp"]
@@ -59,7 +59,7 @@ id = 23
 [resource]
 script = ExtResource("2_tg6hp")
 title = "First Steps"
-intro = "Each turn you shift a line of plates and take a step."
+intro = "Each turn you can shift the plates or pass. The Dinos will always take a step if they can."
 par = 4
 plates = Dictionary[Vector2i, ExtResource("1_657pd")]({
 Vector2i(0, -1): SubResource("Resource_18trp"),

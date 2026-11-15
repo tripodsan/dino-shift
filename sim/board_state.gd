@@ -46,14 +46,14 @@ class Change extends RefCounted:
   var type:ChangeType
   var cell:PathCell
   var rider:Pawn
-  var rider_hop:bool
+  var rider_hop:int
   # new position
   var pos:Vector2i
   # direction of the change
   var dir:int
   #var event:Event = Event.NONE
 
-  func _init(t:ChangeType, p:Vector2i, d:int, c:PathCell, p_rider:Pawn, r_hop:bool = false):
+  func _init(t:ChangeType, p:Vector2i, d:int, c:PathCell, p_rider:Pawn, r_hop:int = 0):
     type = t
     pos = p
     dir = d
@@ -132,11 +132,12 @@ func duplicate()->BoardState:
   out.goal = goal
   return out
 
-func rotate_spare(d:int)->void:
+func rotate_spare(d:int)->PathCell:
   var c:PathCell = spares[0]
   var m:int = c.mask
-  spares[0] = PathCell.new(c.id, Global.rotate_mask(c.mask, -d), c.fixed)
+  spares[0] = PathCell.new(c.id, Global.rotate_mask(c.mask, d), c.fixed)
   prints('rotate spare %d: %s -> %s' % [d, Global.format_mask(m), Global.format_mask(c.mask)])
+  return spares[0]
 
 # shifts the plates and generates a new board state
 func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
@@ -146,6 +147,7 @@ func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
   var dir:Vector2i = Global.DIRS[d]
 
   var p:Vector2i = stops[pos]
+  var saved_by_hop:Change = null
   while p != pos:
     var prev := p - dir
     var prev_cell:PathCell = cells.get(prev)
@@ -162,16 +164,21 @@ func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
         out.cells[p] = prev_cell
         if prev_rider:
           if out.pawns.has(p):
-            # collision. hop instead
-            out.pawns[prev] = prev_rider
-            changes[-1].rider_hop = true
+            if saved_by_hop and saved_by_hop.rider == out.pawns.get(p):
+              # trex can't hop to safety after all ;-)
+              out.pawns[p] = prev_rider
+              saved_by_hop.rider_hop = -1 # hack to indicated failed hop
+            else:
+              # collision. hop instead
+              out.pawns[prev] = prev_rider
+              changes[-1].rider_hop = 1
           else:
             out.pawns[p] = prev_rider
       elif cell:
         changes.append(Change.new(ChangeType.SUBDUCT, p, d, prev_cell, prev_rider))
         out.spares.append(prev_cell)
         if prev_rider:
-          changes[-1].rider_hop = true
+          changes[-1].rider_hop = 1
           out.pawns[prev] = prev_rider
       else:
         changes.append(Change.new(ChangeType.DELETE, p, d, prev_cell, prev_rider))
@@ -180,7 +187,8 @@ func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
           if prev_rider.type == PawnType.DINO:
             out.final_event = Event.FAIL_LAVA
           else:
-            changes[-1].rider_hop = true
+            saved_by_hop = changes[-1]
+            changes[-1].rider_hop = 1
             out.pawns[prev] = prev_rider
 
 
@@ -188,39 +196,6 @@ func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
 
   # TODO: keep the change order for now
   changes.reverse()
-
-  #var prev := pos
-  #var type:ChangeType = ChangeType.ADD
-  ## riders that moved during this shift.
-  ## track speparate to avoid overwriting when several rider the same spawn
-  #var riders:Dictionary[Vector2i, Pawn] = {}
-  #while prev_cell:
-    #pos += dir
-    #var cell:PathCell = cells.get(pos)
-    #var prev_rider:Pawn = pawns.get(prev)
-#
-    #if cell and not cell.fixed:
-      #changes.append(Change.new(type, pos, d, prev_cell, prev_rider))
-      #type = ChangeType.MOVE
-      #out.cells[pos] = prev_cell
-      #if prev_rider:
-        #out.pawns.erase(prev)
-        #riders[pos] = prev_rider
-#
-    #else:
-      #if cell:
-        #changes.append(Change.new(ChangeType.SUBDUCT, pos, d, prev_cell, prev_rider))
-      #else:
-        #changes.append(Change.new(ChangeType.DELETE, pos, d, prev_cell, prev_rider))
-        #if prev_rider and prev_rider.type == PawnType.DINO:
-          #out.final_event = Event.FAIL_LAVA
-        #out.pawns.erase(prev)
-      #out.spares.append(prev_cell)
-      #break
-#
-    #prev_cell = cell
-    #prev = pos
-  #out.pawns.merge(riders)
   return changes
 
 func _get_pawn_step(pos:Vector2i, p:Pawn)->Change:
@@ -259,7 +234,7 @@ func get_pawn_move_directions()->Array[Change]:
 
 func move_pawns(out:BoardState)->Array[Change]:
   var steps:Array[Change] = []
-  for pos:Vector2i in out.pawns:
+  for pos:Vector2i in out.pawns.keys():
     var p:Pawn = out.pawns[pos]
     if p.type == PawnType.DINO:
       var ps:Change = out._get_pawn_step(pos, p)
@@ -267,12 +242,13 @@ func move_pawns(out:BoardState)->Array[Change]:
         steps.append(ps)
         if out.pawns.has(ps.pos):
           out.final_event = Event.FAIL_TREX
+          return steps
         out.pawns.erase(pos)
         out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)
         if ps.pos == goal:
           out.final_event = Event.WIN
 
-  for pos:Vector2i in out.pawns:
+  for pos:Vector2i in out.pawns.keys():
     var p:Pawn = out.pawns[pos]
     if p.type == PawnType.TREX:
       var ps:Change = out._get_pawn_step(pos, p)
@@ -280,6 +256,7 @@ func move_pawns(out:BoardState)->Array[Change]:
         steps.append(ps)
         if out.pawns.has(ps.pos):
           out.final_event = Event.FAIL_TREX
+          return steps
         out.pawns.erase(pos)
         out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)
   return steps

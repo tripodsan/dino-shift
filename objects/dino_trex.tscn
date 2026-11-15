@@ -105,7 +105,7 @@ _data = {
 script = ExtResource("1_ymjgc")
 
 [node name="head" type="Node3D" parent="." unique_id=1302675036]
-transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0.084733516, 0.15970245, -0.0043571442)
+transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0.084733516, 0.20656002, -0.0043571442)
 
 [node name="spore4" type="MeshInstance3D" parent="head" unique_id=367517849]
 transform = Transform3D(-4.0361673e-08, -0.4642286, 0.88571554, 1.6781549e-08, 0.8857154, 0.46422866, -1, 3.3600728e-08, -2.7958492e-08, 0.18096125, 1.388209, 1.0244548e-08)
@@ -140,7 +140,7 @@ transform = Transform3D(0.9700686, 0.24283117, -2.1228974e-08, 0.24283117, -0.97
 mesh = SubResource("CylinderMesh_hqkmm")
 
 [node name="body" type="Node3D" parent="." unique_id=1145657418]
-transform = Transform3D(0.33509776, -0.2851482, 0, 0.2851482, 0.33509776, 0, 0, 0, 0.44, 0.08840278, 0.10618025, -0.0043571442)
+transform = Transform3D(0.33509776, -0.2851482, 0, 0.2851482, 0.33509776, 0, 0, 0, 0.44, 0.08840278, 0.15303782, -0.0043571442)
 
 [node name="leg_0" type="MeshInstance3D" parent="body" unique_id=92938880]
 transform = Transform3D(0.9208522, -0.389912, 0, 0.389912, 0.9208522, 0, 0, 0, 0.9999999, 0.60565895, 0.31483245, 0.22679873)

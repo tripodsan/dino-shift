@@ -25,9 +25,9 @@ func _ready() -> void:
     visual.queue_free()
 
   visual = types[type].scn.instantiate()
+  visual.rotation_degrees.y = -rot * 90
   ind0.material_override = types[type].mat
   ind1.material_override = types[type].mat
-
   add_child(visual)
 
 func set_indicator(dir:int)->void:
@@ -37,3 +37,18 @@ func set_indicator(dir:int)->void:
     indicator.visible = true
     indicator.global_position = global_position
     indicator.global_rotation_degrees.y = -dir * 90
+
+func set_rot_animated(r:int, tween:Tween = null)->Tween:
+  set_rot(r)
+  if _rot_modified:
+    _rot_modified = false
+    if not tween:
+      tween = create_tween().set_ease(Tween.EASE_IN_OUT)
+    Global.animate_rot_y(tween, visual, rot)
+    return tween
+  return null
+
+func _process(delta: float) -> void:
+  if _rot_modified and visual:
+    _rot_modified = false
+    visual.rotation_degrees.y = -rot * 90

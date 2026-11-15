@@ -58,12 +58,9 @@ func get_features()->Array[Feature]:
 func _create_plate(pos:Vector2i, d:ItemData)->Plate:
   var p:Plate = scn_plate.instantiate()
   p.position = Vector3(pos.x, 0, pos.y)
-  p.rotation_degrees.y = d.rot * 90
-  p.path_mask = d.getPathMask()
-  p.stone = 1 if d.isFixed() else 0
-  #p.id = d.id
-  #p.hover_enter.connect(_on_plate_hover_enter.bind(p))
-  #p.hover_exit.connect(_on_plate_hover_exit.bind(p))
+  p.rot = d.rot
+  p.type = d.type
+  p.id = d.id
   return p
 
 func load_level(data:LevelData)->void:
@@ -88,8 +85,9 @@ func load_level(data:LevelData)->void:
     elif pd.type == ItemData.TYPE.SPAWN || pd.type == ItemData.TYPE.TREX:
       var d:Dino = scn_dino.instantiate()
       d.type = pd.type
+      d.rot = pd.rot
+      d.id = pd.id
       d.position = Vector3(pos.x, 0, pos.y)
-      d.rotation_degrees.y = posmod(pd.rot * 90, 360)
       _features_cache[pd.id] = d
       add_child(d)
 

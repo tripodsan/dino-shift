@@ -67,8 +67,11 @@ func _apply_plate_changes(step:LevelSim.Step)->void:
       p.enable_hover(false)
       _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, -0.1, c.pos.y), MOVE_SPEED)
       if c.rider:
-        if c.rider_hop:
+        if c.rider_hop > 0:
           _tween_add_rider_hop(c.rider)
+        elif c.rider_hop < 0:
+          _tween_add_rider_bounce(c.rider, c.dir)
+          rider_sink = board.get_feature(c.rider.id)
         else:
           rider_sink = board.get_feature(c.rider.id)
           _tween.parallel().tween_property(rider_sink, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
@@ -103,6 +106,9 @@ func _apply_plate_changes(step:LevelSim.Step)->void:
 func _tween_add_rider_hop(p:BoardState.Pawn)->void:
   _tween.parallel().tween_subtween(_create_hop_tween(board.get_feature(p.id)))
 
+func _tween_add_rider_bounce(p:BoardState.Pawn, dir:int)->void:
+  _tween.parallel().tween_subtween(_create_bounce_tween(board.get_feature(p.id), dir))
+
 func _animate_subduction_plate(value:float, p:Plate, d:Dino)->void:
   p.position.y = sin(PI * value) * 0.05
   if d:
@@ -127,6 +133,28 @@ func _create_hop_tween(p:Node3D) -> Tween:
   tw.tween_property(p, "scale", Vector3.ONE, 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
   return tw
 
+func _create_bounce_tween(p:Node3D, dir:int) -> Tween:
+  var y0 := position.y
+  var tw := create_tween()
+  var t_up := MOVE_SPEED / 2.0
+  var t_down := MOVE_SPEED / 2.0
+  var height := 0.6
+  # anticipation
+  tw.tween_property(p, "scale", Vector3(1.15, 0.75, 1.15), 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+  # rise: decelerate, stretch
+  tw.tween_property(p, "position:y", y0 + height, t_up).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+  tw.parallel().tween_property(p, "scale", Vector3(0.9, 1.15, 0.9), t_up * 0.6)
+  # fall: accelerate, back to normal
+  tw.tween_property(p, "position:y", y0, t_down).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+  prints(dir)
+  if dir % 2 == 0:
+    tw.parallel().tween_property(p, "position:x", 1 - dir, t_down).as_relative().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
+  else:
+    tw.parallel().tween_property(p, "position:z", 2 - dir, t_down).as_relative().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
+
+  tw.parallel().tween_property(p, "scale", Vector3.ONE, t_down)
+  return tw
+
 func _apply_pawn_steps(step:LevelSim.Step)->void:
   var steps:Array[BoardState.Change] = step.pawn_moves
   if steps.is_empty(): return
@@ -136,15 +164,7 @@ func _apply_pawn_steps(step:LevelSim.Step)->void:
 
   for ps:BoardState.Change in steps:
     var d:Dino = board.get_feature(ps.rider.id)
-    var rot:int = posmod(-ps.dir * 90, 360)
-    var d_rot = rot - d.rotation_degrees.y
-    if d_rot != 0:
-      prints(d.rotation_degrees.y, '-->', rot, d_rot)
-      if abs(d_rot) == 270:
-        # avoid overturns
-        d_rot /= -3
-        d.rotation_degrees.y = rot - d_rot
-      _tween.tween_property(d, 'rotation_degrees:y', rot, MOVE_SPEED)
+    d.set_rot_animated(ps.dir, _tween)
     _tween.tween_property(d, 'position', Vector3(ps.pos.x, 0, ps.pos.y), MOVE_SPEED)
 
 func _get_plate_at_pos(pos:Vector2i, board_state:BoardState)->Plate:
@@ -171,12 +191,11 @@ func rotate_spare(dir:int)->void:
   if _tween and _tween.is_running():
     # wait until tween finished
     return
-  _sim.rotate_spare(dir)
-  var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
-  _tween = create_tween() \
-    .set_ease(Tween.EASE_IN_OUT);
-  _tween.tween_property(sp, 'rotation_degrees:y', sp.rotation_degrees.y - dir * 90, MOVE_SPEED)
+  var s:BoardState.PathCell = _sim.rotate_spare(dir)
+  var p:Plate = board.get_plate(s.id)
+  _tween = p.set_rot_animated(p.rot + dir)
   _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
+  _notify_spare_change()
 
 func hide_move_indicators()->void:
   for d:Feature in board.get_features():

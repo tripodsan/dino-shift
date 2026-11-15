@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://b4m504e6xpbcm" path="res://scripts/world.gd" id="2_vtaks"]
 [ext_resource type="Script" uid="uid://dbbt6oav0q7c2" path="res://sim/level_sim.gd" id="3_kvpfn"]
 [ext_resource type="Script" uid="uid://c7ro1gek6wdeb" path="res://view/level.gd" id="4_dinhu"]
-[ext_resource type="Resource" uid="uid://ia2u7o5pwkwy" path="res://levels/level1.tres" id="5_kvuet"]
+[ext_resource type="Resource" uid="uid://cf3pky1lr1xxw" path="res://levels/level1.tres" id="5_kvuet"]
 [ext_resource type="Script" uid="uid://ddv6kkh46o4gu" path="res://scripts/board.gd" id="6_kvpfn"]
 [ext_resource type="Material" uid="uid://dvioht817ima" path="res://objects/lava.material" id="6_trtic"]
 [ext_resource type="Theme" uid="uid://5ptvqjqbamu1" path="res://ui_theme.tres" id="7_ir15t"]
@@ -56,7 +56,7 @@ script = ExtResource("1_0tnpc")
 environment = SubResource("Environment_mof3u")
 
 [node name="sun" type="DirectionalLight3D" parent="." unique_id=556886645]
-transform = Transform3D(-0.25606352, -0.93377256, -0.24999997, 0.37215576, -0.3339162, 0.8660254, -0.8921499, 0.1287186, 0.43301263, 0, 3.6552124, 0)
+transform = Transform3D(-0.81190944, -0.56925905, 0.12940949, 0.37215573, -0.33391616, 0.8660254, -0.44978097, 0.7512946, 0.48296285, 0, 3.6552124, 0)
 shadow_enabled = true
 directional_shadow_split_1 = 0.01
 sky_mode = 1
@@ -137,10 +137,11 @@ layout_mode = 2
 theme_override_constants/separation = 5
 
 [node name="lab_level_title" type="Label" parent="CanvasLayer/hud/margin/top_right/VBoxContainer" unique_id=195486942]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-text = "First Steps"
+text = "Title"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/hud/margin/top_right/VBoxContainer" unique_id=263720276]
 layout_mode = 2
@@ -188,12 +189,24 @@ layout_mode = 2
 theme_override_constants/separation = 14
 theme_override_styles/separator = SubResource("StyleBoxEmpty_tyae8")
 
+[node name="lab_level_intro" type="Label" parent="CanvasLayer/hud/margin/top_right/VBoxContainer" unique_id=498905996]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+text = "Each turn you can shift the plates or pass. The Dinos will always take a step if they can."
+autowrap_mode = 3
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/hud/margin/top_right/VBoxContainer" unique_id=1583282249]
+layout_mode = 2
+theme_override_constants/separation = 22
+theme_override_styles/separator = SubResource("StyleBoxEmpty_tyae8")
+
 [node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/hud/margin/top_right/VBoxContainer" unique_id=1678849468]
 layout_mode = 2
 
 [node name="btn_pass" type="Button" parent="CanvasLayer/hud/margin/top_right/VBoxContainer/HBoxContainer2" unique_id=622105361]
 layout_mode = 2
-text = "pass"
+text = "Pass"
 
 [node name="VSeparator" type="VSeparator" parent="CanvasLayer/hud/margin/top_right/VBoxContainer/HBoxContainer2" unique_id=377644592]
 layout_mode = 2
@@ -202,11 +215,11 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_3ivag")
 
 [node name="btn_restart" type="Button" parent="CanvasLayer/hud/margin/top_right/VBoxContainer/HBoxContainer2" unique_id=1808421377]
 layout_mode = 2
-text = "restart"
+text = "Restart"
 
 [node name="btn_menu" type="Button" parent="CanvasLayer/hud/margin/top_right/VBoxContainer/HBoxContainer2" unique_id=1889886139]
 layout_mode = 2
-text = "menu"
+text = "Menu"
 
 [node name="bot_left" type="PanelContainer" parent="CanvasLayer/hud/margin" unique_id=2001163859]
 layout_mode = 2

@@ -5,6 +5,9 @@ class_name World
 
 @onready var sim: LevelSim = $sim
 
+@onready var lab_level_title: Label = %lab_level_title
+@onready var lab_level_intro: Label = %lab_level_intro
+
 signal level_completed()
 
 signal level_failed(event:BoardState.Event)
@@ -23,6 +26,8 @@ func load_level()->void:
   # todo - looks weird
   current_level.level_completed.connect(level_completed.emit)
   current_level.level_failed.connect(level_failed.emit)
+  lab_level_title.text = current_level.default_data.title
+  lab_level_intro.text = current_level.default_data.intro
 
 func _unhandled_key_input(event):
   if event.is_action_pressed("rotate_left"):

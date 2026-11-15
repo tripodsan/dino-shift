@@ -8,10 +8,8 @@ func _ready() -> void:
   world.spare_changed.connect(_on_spare_changed)
 
 func _on_spare_changed(p:Plate)->void:
-  if p.path_mask != plate.path_mask:
-    plate.path_mask = p.path_mask
-    plate.rotation = p.rotation
+  if plate.type != p.type:
+    plate.type = p.type
+    plate.rot = p.rot
   else:
-    var _tween:Tween = create_tween() \
-      .set_ease(Tween.EASE_IN_OUT);
-    _tween.tween_property(plate, 'rotation_degrees:y', p.rotation_degrees.y, 0.25)
+    plate.set_rot_animated(p.rot)

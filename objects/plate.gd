@@ -1,80 +1,26 @@
 @tool
-extends Node3D
+extends Item
 class_name Plate
 
 @onready var collision: CollisionShape3D = $collision
 
-@export_flags('E', 'S', 'W', 'N') var path_mask:int = 0:
-  set(value):
-    path_mask = value
-    _dirty = true
-
-@export var stone:bool = false:
-  set(value):
-    stone = value
-    _dirty = true
-
-@onready var _0011: Node3D = $'body/plates/plate_0011'
-@onready var _0101: Node3D = $'body/plates/plate_0101'
-@onready var _0111: Node3D = $'body/plates/plate_0111'
-@onready var _1111: Node3D = $'body/plates/plate_1111'
-@onready var _0000: Node3D = $'body/plates/plate_0000'
-@onready var _0001: Node3D = $'body/plates/plate_0001'
-@onready var _0011_rock: Node3D = $'body/plates/rock_0011'
-@onready var _0101_rock: Node3D = $'body/plates/rock_0101'
-@onready var _0111_rock: Node3D = $'body/plates/rock_0111'
-@onready var _1111_rock: Node3D = $'body/plates/rock_1111'
-@onready var _0000_rock: Node3D = $'body/plates/rock_0000'
-@onready var _0001_rock: Node3D = $'body/plates/rock_0001'
-
-class Geom:
-  var node:Node3D
-  var rot:int
-  func _init(n:Node3D, r:int):
-    node = n
-    rot = r
-
-@onready var MAPPING = {
-  0b0000: Geom.new(_0000, 0),
-  0b0001: Geom.new(_0001, 3),
-  0b0010: Geom.new(_0001, 0),
-  0b0011: Geom.new(_0011, 3),
-  0b0100: Geom.new(_0001, 1),
-  0b0101: Geom.new(_0101, 1),
-  0b0110: Geom.new(_0011, 0),
-  0b0111: Geom.new(_0111, 3),
-  0b1000: Geom.new(_0001, 2),
-  0b1001: Geom.new(_0011, 2),
-  0b1010: Geom.new(_0101, 0),
-  0b1011: Geom.new(_0111, 2),
-  0b1100: Geom.new(_0011, 1),
-  0b1101: Geom.new(_0111, 1),
-  0b1110: Geom.new(_0111, 0),
-  0b1111: Geom.new(_1111, 0),
-}
-@onready var MAPPING_ROCK = {
-  0b0000: Geom.new(_0000_rock, 0),
-  0b0001: Geom.new(_0001_rock, 3),
-  0b0010: Geom.new(_0001_rock, 0),
-  0b0011: Geom.new(_0011_rock, 3),
-  0b0100: Geom.new(_0001_rock, 1),
-  0b0101: Geom.new(_0101_rock, 1),
-  0b0110: Geom.new(_0011_rock, 0),
-  0b0111: Geom.new(_0111_rock, 3),
-  0b1000: Geom.new(_0001_rock, 2),
-  0b1001: Geom.new(_0011_rock, 2),
-  0b1010: Geom.new(_0101_rock, 0),
-  0b1011: Geom.new(_0111_rock, 2),
-  0b1100: Geom.new(_0011_rock, 1),
-  0b1101: Geom.new(_0111_rock, 1),
-  0b1110: Geom.new(_0111_rock, 0),
-  0b1111: Geom.new(_1111_rock, 0),
+@onready var _visuals:Dictionary[ItemData.TYPE, MeshInstance3D] = {
+  ItemData.TYPE.PLATE_0000: $'body/plates/plate_0000',
+  ItemData.TYPE.PLATE_0001: $'body/plates/plate_0001',
+  ItemData.TYPE.PLATE_0011: $'body/plates/plate_0011',
+  ItemData.TYPE.PLATE_0101: $'body/plates/plate_0101',
+  ItemData.TYPE.PLATE_0111: $'body/plates/plate_0111',
+  ItemData.TYPE.PLATE_1111: $'body/plates/plate_1111',
+  ItemData.TYPE.ROCK_0000 : $'body/plates/rock_0000',
+  ItemData.TYPE.ROCK_0001 : $'body/plates/rock_0001',
+  ItemData.TYPE.ROCK_0011 : $'body/plates/rock_0011',
+  ItemData.TYPE.ROCK_0101 : $'body/plates/rock_0101',
+  ItemData.TYPE.ROCK_0111 : $'body/plates/rock_0111',
+  ItemData.TYPE.ROCK_1111 : $'body/plates/rock_1111',
 }
 
 signal hover_enter()
 signal hover_exit()
-
-var _dirty:bool = false
 
 var _visible_node:Node3D = null
 
@@ -86,17 +32,28 @@ func _ready() -> void:
     n.scale = Vector3(0.95, 1.0, 0.95)
   _update_visual()
 
+func set_rot_animated(r:int, tween = null)->Tween:
+  set_rot(r)
+  if _rot_modified and _visible_node:
+    _rot_modified = false
+    if not tween:
+      tween = create_tween().set_ease(Tween.EASE_IN_OUT)
+    Global.animate_rot_y(tween, _visible_node, rot)
+    return tween
+  return null
+
 func _process(delta: float) -> void:
-  if _dirty:
-    _dirty = false
+  if _rot_modified or _type_modified:
+    _rot_modified = false
+    _type_modified = false
     _update_visual()
 
 func _update_visual()->void:
   if _visible_node: _visible_node.visible = false
-  var map:Geom = MAPPING_ROCK[path_mask] if stone else MAPPING[path_mask]
-  map.node.visible = true
-  map.node.rotation_degrees.y = -map.rot * 90
-  _visible_node = map.node
+  _visible_node = _visuals.get(type, null)
+  if _visible_node:
+    _visible_node.visible = true
+    _visible_node.rotation_degrees.y = -rot * 90
 
 func enable_hover(enable:bool)->void:
   collision.disabled = not enable

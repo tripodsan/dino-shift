@@ -1,4 +1,2 @@
-extends Node3D
+extends Item
 class_name Feature
-
-@export var type:ItemData.TYPE
