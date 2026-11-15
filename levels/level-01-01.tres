@@ -58,6 +58,7 @@ id = 23
 
 [resource]
 script = ExtResource("2_tg6hp")
+level_id = "01-01"
 title = "First Steps"
 intro = "Each turn you can shift the plates or pass. The Dinos will always take a step if they can."
 par = 4

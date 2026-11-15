@@ -16,12 +16,6 @@ class PathCell extends RefCounted:
     id = p_id
     mask = p_mask
     fixed = p_fixed
-  func _get(property):
-    prints('get', property)
-    return null
-  func _set(property: StringName, value: Variant)->bool:
-    assert(false, property + " is read only")
-    return false
 
   func _to_string() -> String:
     return '[%d](m:%s, f:%s)' % [id, Global.format_mask(mask), fixed]
@@ -35,12 +29,6 @@ class Pawn extends RefCounted:
     id = p_id
     type = p_type
     dir = p_dir
-  func _get(property):
-    prints('get', property)
-    return null
-  func _set(property: StringName, value: Variant)->bool:
-    assert(false, property + " is read only")
-    return false
 
 class Change extends RefCounted:
   var type:ChangeType
@@ -65,7 +53,7 @@ class Change extends RefCounted:
     return '%s[%d](%s->%d, r:%s)' % [ChangeType.find_key(type), cell.id if cell else -1, pos, dir, rider.id if rider else -1]
 
 # step counter
-var steps = 0
+var num_moves = 0
 
 # [position, cell]
 var cells:Dictionary[Vector2i, PathCell]
@@ -133,7 +121,7 @@ func duplicate()->BoardState:
   out.inputs = inputs # todo, incase we allow modifying inputs
   out.stops = stops
   out.goal = goal
-  out.steps = steps + 1
+  out.num_moves = num_moves + 1
   return out
 
 func rotate_spare(d:int)->PathCell:

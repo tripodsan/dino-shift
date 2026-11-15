@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://b4m504e6xpbcm" path="res://scripts/world.gd" id="2_vtaks"]
 [ext_resource type="Script" uid="uid://dbbt6oav0q7c2" path="res://scripts/sim/level_sim.gd" id="3_kvpfn"]
 [ext_resource type="Script" uid="uid://c7ro1gek6wdeb" path="res://scripts/level.gd" id="4_dinhu"]
-[ext_resource type="Resource" uid="uid://cf3pky1lr1xxw" path="res://levels/level1.tres" id="5_kvuet"]
 [ext_resource type="Script" uid="uid://ddv6kkh46o4gu" path="res://scripts/board.gd" id="6_kvpfn"]
 [ext_resource type="Material" uid="uid://dvioht817ima" path="res://objects/lava.material" id="6_trtic"]
 [ext_resource type="Theme" uid="uid://5ptvqjqbamu1" path="res://ui_theme.tres" id="7_ir15t"]
@@ -70,17 +69,15 @@ light_energy = 10.54
 shadow_enabled = true
 sky_mode = 1
 
-[node name="world" type="Node3D" parent="." unique_id=261471552 node_paths=PackedStringArray("current_level")]
+[node name="world" type="Node3D" parent="." unique_id=261471552]
 process_mode = 1
 script = ExtResource("2_vtaks")
-current_level = NodePath("level")
 
 [node name="sim" type="Node" parent="world" unique_id=396447557]
 script = ExtResource("3_kvpfn")
 
 [node name="level" type="Node3D" parent="world" unique_id=1648158994]
 script = ExtResource("4_dinhu")
-default_data = ExtResource("5_kvuet")
 noise = SubResource("FastNoiseLite_0uvjf")
 
 [node name="plates" type="Node3D" parent="world/level" unique_id=1212055135]
@@ -180,7 +177,8 @@ layout_mode = 2
 theme_override_constants/separation = 10
 theme_override_styles/separator = SubResource("StyleBoxEmpty_hqkmm")
 
-[node name="l2" type="Label" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer" unique_id=207675042]
+[node name="lab_best_title" type="Label" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer" unique_id=207675042]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Best"
 
@@ -459,7 +457,7 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
 [node name="description" type="Label" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=110309396]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-text = "The herd reached the exit"
+text = "Blue reached the exit!"
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -486,6 +484,49 @@ layout_mode = 2
 text = "Back to Editor"
 script = ExtResource("12_dinhu")
 
+[node name="ui_thank_you" type="CenterContainer" parent="CanvasLayer/gui" unique_id=1901697260]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/gui/ui_thank_you" unique_id=178990131]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/gui/ui_thank_you/PanelContainer" unique_id=1398271262]
+layout_mode = 2
+
+[node name="title" type="Label" parent="CanvasLayer/gui/ui_thank_you/PanelContainer/VBoxContainer" unique_id=2086930451]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Region Cleared"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/gui/ui_thank_you/PanelContainer/VBoxContainer" unique_id=1053833228]
+layout_mode = 2
+theme_override_constants/separation = 25
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
+
+[node name="description" type="Label" parent="CanvasLayer/gui/ui_thank_you/PanelContainer/VBoxContainer" unique_id=1773948239]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Blue made it! The herd followed his path all the way to the Green Valley, and now they can finally rest... for now. The volcanoes are still rumbling.
+
+THANK YOU FOR PLAYING"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/gui/ui_thank_you/PanelContainer/VBoxContainer" unique_id=1379276473]
+layout_mode = 2
+theme_override_constants/separation = 25
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
+
+[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_thank_you/PanelContainer/VBoxContainer" unique_id=988276323]
+layout_mode = 2
+text = "Exit to Title"
+
 [connection signal="pressed" from="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2/btn_pass" to="." method="_on_btn_pass_pressed"]
 [connection signal="pressed" from="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2/btn_restart" to="." method="_on_btn_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2/btn_menu" to="." method="_on_btn_menu_pressed"]
@@ -503,3 +544,4 @@ script = ExtResource("12_dinhu")
 [connection signal="pressed" from="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer/btn_restart" to="CanvasLayer/gui" method="_on_btn_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer/btn_exit_to_title" to="CanvasLayer/gui" method="_on_btn_exit_to_title_pressed"]
 [connection signal="pressed" from="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer/btn_exit_to_editor" to="CanvasLayer/gui" method="_on_btn_exit_to_editor_pressed"]
+[connection signal="pressed" from="CanvasLayer/gui/ui_thank_you/PanelContainer/VBoxContainer/btn_exit_to_title" to="CanvasLayer/gui" method="_on_btn_exit_to_title_pressed"]

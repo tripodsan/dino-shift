@@ -17,9 +17,7 @@ var _features_cache:Dictionary[int, Feature] = {}
 func reset():
   _plates_cache.clear()
   _features_cache.clear()
-  for n:Node3D in get_children():
-    remove_child(n)
-    n.queue_free()
+  Global.clear_children(self)
 
 func get_plate(id:int)->Plate:
   return _plates_cache.get(id)
@@ -54,6 +52,11 @@ func delete_feature(id:int)->void:
 
 func get_features()->Array[Feature]:
   return _features_cache.values()
+
+func get_item_by_data(d:ItemData)->Item:
+  if d.isPlate():
+    return _plates_cache.get(d.id)
+  return _features_cache.get(d.id)
 
 func _create_plate(pos:Vector2i, d:ItemData)->Plate:
   var p:Plate = scn_plate.instantiate()

@@ -4,13 +4,15 @@ extends Node3D
 
 @onready var gui: GameGui = %gui
 
-enum STATE { PLAY, PAUSED, LEVEL_SUCCESS, LEVEL_FAILED }
+enum STATE { PLAY, PAUSED, LEVEL_SUCCESS, LEVEL_FAILED, REGION_CLEARED }
 
 var state:STATE = STATE.PLAY
 
 func _ready() -> void:
+  state = STATE.PLAY
   gui.continue_pressed.connect(show_pause_menu.bind(false))
   gui.restart_pressed.connect(restart_level)
+  gui.next_level_pressed.connect(next_level)
   gui.exit_pressed.connect(exit_game)
   gui.exit_to_editor_pressed.connect(exit_to_editor)
   world.level_completed.connect(_on_level_completed)
@@ -23,8 +25,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
     elif state == STATE.PAUSED:
       show_pause_menu(false)
 
-func show_pause_menu(show:bool)->void:
-  if show:
+func show_pause_menu(p_show:bool)->void:
+  if p_show:
     state = STATE.PAUSED
     get_tree().paused = true
     gui.show_menu(true)
@@ -36,6 +38,14 @@ func show_pause_menu(show:bool)->void:
 func restart_level():
   world.restart_level()
   show_pause_menu(false)
+
+func next_level():
+  show_pause_menu(false)
+  if not world.next_level():
+    state = STATE.REGION_CLEARED
+    get_tree().paused = true
+    gui.show_thank_you()
+
 
 func exit_game():
   GameController.show_title()
@@ -49,6 +59,8 @@ func exit_to_editor():
 func _on_level_completed()->void:
   state = STATE.LEVEL_SUCCESS
   get_tree().paused = true
+  var best:int = GameController.save_file.set_level_best(world.sim.data.level_id, world.sim.get_step_count())
+  world.sim.set_best_score(best)
   gui.show_success()
 
 func _on_level_failed(event:BoardState.Event)->void:

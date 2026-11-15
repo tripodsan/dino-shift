@@ -1,6 +1,8 @@
 extends Resource
 class_name LevelData
 
+@export var level_id:String = 'W1L1'
+
 @export var title:String = ''
 
 @export var intro:String = ''

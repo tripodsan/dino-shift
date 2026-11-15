@@ -4,14 +4,17 @@ class_name LevelSim
 
 var data:LevelData
 
+var best_score:int # todo: not happy this lives here
+
 var board_state:BoardState
 
 signal state_updated()
 
 signal level_updated()
 
-func init(data:LevelData)->void:
-  self.data = data
+func init(p_data:LevelData)->void:
+  data = p_data
+  best_score = GameController.save_file.get_level_best(data.level_id) # todo: not happy
   level_updated.emit()
   reset()
 
@@ -19,6 +22,10 @@ func reset()->void:
   board_state = BoardState.new()
   board_state.init(data)
   state_updated.emit()
+
+func set_best_score(best:int)->void:
+  best_score = best
+  level_updated.emit()
 
 class Step extends RefCounted:
   var plate_moves:Array[BoardState.Change]
@@ -42,4 +49,4 @@ func rotate_spare(dir:int)->BoardState.PathCell:
   return board_state.rotate_spare(dir)
 
 func get_step_count()->int:
-  return board_state.steps
+  return board_state.num_moves

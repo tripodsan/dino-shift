@@ -93,5 +93,5 @@ func _on_level_list_item_activated(index: int) -> void:
     _on_level_list_item_selected(index)
     _on_btn_ok_pressed()
 
-func _on_tab_bar_tab_changed(tab: int) -> void:
+func _on_tab_bar_tab_changed(_tab: int) -> void:
   init_level_list()

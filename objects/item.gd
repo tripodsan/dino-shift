@@ -24,6 +24,6 @@ func set_rot(r:int)->void:
 
 ## Set the rot to the given direction [code]r[/code] and animate it.
 ## Returns a tween if [code]rot[/code] was changed
-func set_rot_animated(r:int, tween:Tween = null)->Tween:
+func set_rot_animated(r:int, _tween:Tween = null)->Tween:
   set_rot(r)
   return null

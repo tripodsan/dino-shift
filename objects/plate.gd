@@ -42,7 +42,7 @@ func set_rot_animated(r:int, tween = null)->Tween:
     return tween
   return null
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
   if _rot_modified or _type_modified:
     _rot_modified = false
     _type_modified = false

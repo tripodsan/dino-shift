@@ -1,60 +1,71 @@
-[gd_resource type="Resource" script_class="LevelData" format=3]
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://b4yxvdbtnhssp"]
 
-[ext_resource type="Script" path="res://sim/item_data.gd" id="1_8nus2"]
-[ext_resource type="Script" path="res://sim/level_data.gd" id="2_fqekp"]
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_8nus2"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_fqekp"]
 
 [sub_resource type="Resource" id="Resource_fci77"]
 script = ExtResource("1_8nus2")
 type = 128
 id = 12
 
-[sub_resource type="Resource" id="Resource_n6cgm"]
-script = ExtResource("1_8nus2")
-type = 129
-id = 14
-
 [sub_resource type="Resource" id="Resource_cuf4r"]
 script = ExtResource("1_8nus2")
 type = 132
 id = 15
-rot = 3
+rot = 1
+
+[sub_resource type="Resource" id="Resource_n6cgm"]
+script = ExtResource("1_8nus2")
+type = 129
+id = 14
 
 [sub_resource type="Resource" id="Resource_gggmt"]
 script = ExtResource("1_8nus2")
 type = 17
 id = 1
 
+[sub_resource type="Resource" id="Resource_d4fy4"]
+script = ExtResource("1_8nus2")
+type = 3
+id = 17
+
 [sub_resource type="Resource" id="Resource_hhwf7"]
 script = ExtResource("1_8nus2")
 type = 15
 id = 2
 
-[sub_resource type="Resource" id="Resource_u6m35"]
-script = ExtResource("1_8nus2")
-type = 15
-id = 3
-
-[sub_resource type="Resource" id="Resource_p5wg6"]
-script = ExtResource("1_8nus2")
-type = 17
-id = 4
-rot = 2
-
-[sub_resource type="Resource" id="Resource_w36hs"]
-script = ExtResource("1_8nus2")
-type = 5
-id = 5
-
-[sub_resource type="Resource" id="Resource_p0y3l"]
+[sub_resource type="Resource" id="Resource_o54x5"]
 script = ExtResource("1_8nus2")
 type = 3
-id = 6
+id = 9
+rot = 3
+
+[sub_resource type="Resource" id="Resource_ojkvs"]
+script = ExtResource("1_8nus2")
+type = 7
+id = 18
+
+[sub_resource type="Resource" id="Resource_7cqxt"]
+script = ExtResource("1_8nus2")
+type = 15
+id = 21
+
+[sub_resource type="Resource" id="Resource_is3xc"]
+script = ExtResource("1_8nus2")
+type = 7
+id = 19
+rot = 2
 
 [sub_resource type="Resource" id="Resource_3wb0n"]
 script = ExtResource("1_8nus2")
 type = 3
 id = 7
-rot = 3
+rot = 1
+
+[sub_resource type="Resource" id="Resource_u6m35"]
+script = ExtResource("1_8nus2")
+type = 15
+id = 3
 
 [sub_resource type="Resource" id="Resource_6yp1l"]
 script = ExtResource("1_8nus2")
@@ -62,21 +73,11 @@ type = 3
 id = 8
 rot = 2
 
-[sub_resource type="Resource" id="Resource_o54x5"]
+[sub_resource type="Resource" id="Resource_p5wg6"]
 script = ExtResource("1_8nus2")
-type = 3
-id = 9
-rot = 1
-
-[sub_resource type="Resource" id="Resource_02cg6"]
-script = ExtResource("1_8nus2")
-type = 5
-id = 10
-
-[sub_resource type="Resource" id="Resource_06hhq"]
-script = ExtResource("1_8nus2")
-type = 5
-id = 11
+type = 17
+id = 4
+rot = 2
 
 [sub_resource type="Resource" id="Resource_qg8vl"]
 script = ExtResource("1_8nus2")
@@ -85,14 +86,18 @@ id = 16
 
 [resource]
 script = ExtResource("2_fqekp")
+level_id = "01-03"
+title = "T-Rex Menace"
+intro = "T-Rex step after you: straight if they can, else right, else left. Shift their row to put them somewhere harmless."
+par = 5
 plates = Dictionary[Vector2i, ExtResource("1_8nus2")]({
 Vector2i(0, 0): SubResource("Resource_gggmt"),
-Vector2i(1, -1): SubResource("Resource_p0y3l"),
+Vector2i(1, -1): SubResource("Resource_d4fy4"),
 Vector2i(1, 0): SubResource("Resource_hhwf7"),
 Vector2i(1, 1): SubResource("Resource_o54x5"),
-Vector2i(2, -1): SubResource("Resource_06hhq"),
-Vector2i(2, 0): SubResource("Resource_w36hs"),
-Vector2i(2, 1): SubResource("Resource_02cg6"),
+Vector2i(2, -1): SubResource("Resource_ojkvs"),
+Vector2i(2, 0): SubResource("Resource_7cqxt"),
+Vector2i(2, 1): SubResource("Resource_is3xc"),
 Vector2i(3, -1): SubResource("Resource_3wb0n"),
 Vector2i(3, 0): SubResource("Resource_u6m35"),
 Vector2i(3, 1): SubResource("Resource_6yp1l"),
@@ -104,4 +109,4 @@ Vector2i(1, -1): SubResource("Resource_cuf4r"),
 Vector2i(4, 0): SubResource("Resource_n6cgm")
 })
 spares = Array[ExtResource("1_8nus2")]([SubResource("Resource_qg8vl")])
-max_id = 16
+max_id = 21

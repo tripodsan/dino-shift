@@ -48,7 +48,7 @@ func set_rot_animated(r:int, tween:Tween = null)->Tween:
     return tween
   return null
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
   if _rot_modified and visual:
     _rot_modified = false
     visual.rotation_degrees.y = -rot * 90

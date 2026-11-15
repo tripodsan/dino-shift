@@ -1,8 +1,6 @@
 extends Node3D
 class_name Level
 
-@export var default_data:LevelData
-
 @onready var board: Board = $plates
 @onready var terrain: Node3D = $terrain
 @onready var arrows: Node3D = $arrows
@@ -22,6 +20,11 @@ func init(sim:LevelSim) -> void:
   build_terrain()
   update_move_indicators()
   _notify_spare_change()
+
+func clear()->void:
+  Global.clear_children(terrain)
+  Global.clear_children(arrows)
+  board.reset()
 
 func reset()->void:
   _sim.reset()
@@ -229,23 +232,25 @@ func _on_arrow_hover_enter(arrow:Arrow)->void:
   selected_arrow = arrow
   if _tween and _tween.is_running(): return
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
-  sp.position = Vector3i(arrow.position.x, 0, arrow.position.z)
+  sp.position = Vector3(arrow.position.x, 0, arrow.position.z)
   sp.visible = true
 
-func _on_arrow_hover_exit(arrow:Arrow)->void:
+func _on_arrow_hover_exit(_arrow:Arrow)->void:
   selected_arrow = null
   if _tween and _tween.is_running(): return
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
   sp.visible = false
 
 func _on_arrow_clicked(arrow:Arrow)->void:
+  @warning_ignore('narrowing_conversion')
   perform_move(Vector2i(arrow.position.x, arrow.position.z), false)
 
 func _on_plate_hover_enter(plate:Plate)->void:
+  @warning_ignore('narrowing_conversion')
   var pos:Vector2i = Vector2i(plate.position.x, plate.position.z)
   prints(_sim.board_state.cells.get(pos))
 
-func _on_plate_hover_exit(plate:Plate)->void:
+func _on_plate_hover_exit(_plate:Plate)->void:
   pass
 
 func _notify_spare_change()->void:

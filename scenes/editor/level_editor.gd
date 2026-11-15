@@ -148,8 +148,7 @@ func _on_rotate(dir:int)->void:
   if d:
     d.rot = posmod(d.rot + dir, 4)
     _mark_modified()
-    var item:Item = board.get_plate(d.id) if d.isPlate() else board.get_feature(d.id)
-    item.set_rot_animated(d.rot)
+    board.get_item_by_data(d).set_rot_animated(d.rot)
   elif cursor_node:
     cursor_meta.rot = posmod(cursor_meta.rot + dir, 4)
     cursor_node.set_rot_animated(cursor_meta.rot)
@@ -193,6 +192,12 @@ func _on_load_level_selected(path:String)->void:
   unpause()
   if not path: return
   level_data = ResourceLoader.load(path)
+  if not level_data:
+    pause()
+    await dlg_alert.open('Level file corrupted.').closed
+    unpause()
+    return
+
   _init_board()
   _mark_modified(false)
 
@@ -201,9 +206,9 @@ func _on_save_level_selected(path:String)->void:
   if not path: return
   var dir:String = path.get_base_dir()
   if not DirAccess.dir_exists_absolute(dir):
-    var err = DirAccess.make_dir_absolute(dir)
-    if err:
-      printerr('Error creating ', dir, ': ', error_string(err))
+    var e0 = DirAccess.make_dir_absolute(dir)
+    if e0:
+      printerr('Error creating ', dir, ': ', error_string(e0))
   var err:Error = ResourceSaver.save(level_data, path)
   if err:
     printerr('Error saving ', path, ': ', error_string(err))
@@ -253,7 +258,7 @@ func _on_btn_exit_pressed() -> void:
   GameController.show_title()
 
 func _on_edit_par_value_changed(value: float) -> void:
-  level_data.par = value
+  level_data.par = int(value)
   _mark_modified()
 
 func _on_edit_title_text_changed(new_text: String) -> void:
