@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dfwbq6wc2me1d"]
+
+[ext_resource type="PackedScene" uid="uid://by8xpw07bpf6" path="res://models/geysir.glb" id="1_egekf"]
+[ext_resource type="Script" uid="uid://bj4hs18oawcpd" path="res://objects/geysir.gd" id="2_7knj2"]
+
+[node name="geysir" type="Node3D" unique_id=2003207820]
+script = ExtResource("2_7knj2")
+
+[node name="visual" parent="." unique_id=157088308 instance=ExtResource("1_egekf")]
+
+[editable path="visual"]

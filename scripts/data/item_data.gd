@@ -23,7 +23,8 @@ enum TYPE {
   VOLCANO = 130,
   METEOR = 131,
   TREX = 132,
-  RAPTOR = 133
+  RAPTOR = 133,
+  GEYSIR = 134
 }
 
 @export var type:TYPE = TYPE.NONE

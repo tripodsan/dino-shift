@@ -4,6 +4,7 @@
 [ext_resource type="MeshLibrary" uid="uid://bsoipkqdcbu5v" path="res://objects/plates_library.res" id="2_51lka"]
 [ext_resource type="Material" uid="uid://dccnngcn21ai0" path="res://objects/dino_skin.material" id="3_m1j1u"]
 [ext_resource type="Material" uid="uid://bunxg0xsccq42" path="res://objects/trex_skin.material" id="4_51lka"]
+[ext_resource type="PackedScene" uid="uid://by8xpw07bpf6" path="res://models/geysir.glb" id="5_51lka"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hqkmm"]
 material = ExtResource("3_m1j1u")
@@ -44,3 +45,7 @@ mesh = SubResource("CylinderMesh_xr7pa")
 [node name="exit" type="MeshInstance3D" parent="scene_items" unique_id=294975906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08817744, 0, 1.1347147)
 mesh = SubResource("CylinderMesh_3ivag")
+
+[node name="geysir2" parent="scene_items" unique_id=157088308 instance=ExtResource("5_51lka")]
+
+[editable path="scene_items/geysir2"]

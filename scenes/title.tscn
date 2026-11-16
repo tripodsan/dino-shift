@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://yvxrpxxo5uup" path="res://fonts/Kablammo-Regular-VariableFont_MORF.ttf" id="1_wosw1"]
 [ext_resource type="Script" uid="uid://bwx7pycv5b7ba" path="res://scripts/title_animation.gd" id="2_p6dhs"]
 [ext_resource type="Script" uid="uid://dc3ihh2lwe1d0" path="res://scenes/title.gd" id="2_pyl7j"]
+[ext_resource type="Texture2D" uid="uid://6oraxbfc5r31" path="res://assets/dino-shift.png" id="3_4rr2b"]
 [ext_resource type="FontFile" uid="uid://do8d31vkgil67" path="res://fonts/Fredoka-Regular.ttf" id="5_b3w7a"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hqkmm"]
@@ -53,7 +54,16 @@ layout_mode = 2
 theme_override_constants/separation = 57
 theme_override_styles/separator = SubResource("StyleBoxEmpty_hqkmm")
 
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=583097779]
+custom_maximum_size = Vector2(1200, 303.18)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_4rr2b")
+stretch_mode = 4
+
 [node name="title" type="Label" parent="VBoxContainer" unique_id=314864552]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.970843, 0.73151785, 0.1989496, 1)
@@ -69,6 +79,7 @@ vertical_alignment = 1
 script = ExtResource("2_p6dhs")
 
 [node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=167101631]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 60
 theme_override_styles/separator = SubResource("StyleBoxEmpty_hqkmm")

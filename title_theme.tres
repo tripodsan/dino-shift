@@ -47,6 +47,9 @@ corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 corner_detail = 5
+shadow_color = Color(0, 0, 0, 0.14117648)
+shadow_size = 10
+shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6m7ux"]
 content_margin_left = 20.0
@@ -59,6 +62,9 @@ corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 corner_detail = 5
+shadow_color = Color(0, 0, 0, 0.14117648)
+shadow_size = 10
+shadow_offset = Vector2(-5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f2tid"]
 content_margin_left = 20.0

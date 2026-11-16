@@ -1,10 +1,6 @@
 extends Node3D
 class_name LevelEditor
 
-var scn_plate = preload('res://objects/plate.tscn')
-var scn_nest := preload('res://objects/nest.tscn')
-var scn_dino := preload('res://objects/dino.tscn')
-
 @export var item_list:MeshLibraryList
 @export var camera:Camera3D
 @onready var cursor: MeshInstance3D = $cursor
@@ -162,19 +158,11 @@ func _on_item_list_item_selected(index: int) -> void:
   cursor_meta = meta
   if not cursor_node:
     if cursor_meta.isFeature():
-      if cursor_meta.type == ItemData.TYPE.EXIT:
-        cursor_node = scn_nest.instantiate()
-      elif cursor_meta.type == ItemData.TYPE.SPAWN || cursor_meta.type == ItemData.TYPE.TREX:
-        cursor_node = scn_dino.instantiate()
-      else:
-        assert(false)
-      cursor_node.type = cursor_meta.type
-      cursor_node.rot = cursor_meta.rot
+      cursor_node = board.create_feature_node(cursor_pos, cursor_meta)
+      cursor_node.hide()
       _enter_feature_mode()
     else:
-      cursor_node = scn_plate.instantiate()
-      cursor_node.type = cursor_meta.type
-      cursor_node.rot = cursor_meta.rot
+      cursor_node = board.create_plate_node(cursor_pos, cursor_meta)
       cursor_node.hide()
       _enter_plate_mode()
     add_child(cursor_node)

@@ -2,8 +2,16 @@ extends Node3D
 class_name Board
 
 var scn_plate := preload('res://objects/plate.tscn')
-var scn_nest := preload('res://objects/nest.tscn')
-var scn_dino := preload('res://objects/dino.tscn')
+
+var ITEM_SCENES:Dictionary[ItemData.TYPE, PackedScene] = {
+  ItemData.TYPE.SPAWN: preload('res://objects/dino.tscn'),
+  ItemData.TYPE.EXIT:  preload('res://objects/nest.tscn'),
+  #ItemData.TYPE.VOLCANO,
+  #ItemData.TYPE.METEOR
+  ItemData.TYPE.TREX:  preload('res://objects/dino.tscn'),
+  #ItemData.TYPE.RAPTOR
+  ItemData.TYPE.GEYSIR: preload('res://objects/geysir.tscn')
+}
 
 var _bb_min:Vector2i
 var _bb_max:Vector2i
@@ -58,7 +66,7 @@ func get_item_by_data(d:ItemData)->Item:
     return _plates_cache.get(d.id)
   return _features_cache.get(d.id)
 
-func _create_plate(pos:Vector2i, d:ItemData)->Plate:
+func create_plate_node(pos:Vector2i, d:ItemData)->Plate:
   var p:Plate = scn_plate.instantiate()
   p.position = Vector3(pos.x, 0, pos.y)
   p.rot = d.rot
@@ -66,36 +74,34 @@ func _create_plate(pos:Vector2i, d:ItemData)->Plate:
   p.id = d.id
   return p
 
+func create_feature_node(pos:Vector2i, d:ItemData)->Feature:
+  var f:Feature = ITEM_SCENES[d.type].instantiate()
+  f.position = Vector3(pos.x, 0, pos.y)
+  f.rot = d.rot
+  f.type = d.type
+  f.id = d.id
+  return f
+
 func load_level(data:LevelData)->void:
   _bb_min = Vector2i(INT32_MAX, INT32_MAX)
   _bb_max = Vector2i(INT32_MIN, INT32_MIN)
   for pos:Vector2i in data.plates:
-    var pd:ItemData = data.plates[pos]
+    var d:ItemData = data.plates[pos]
     _bb_min = _bb_min.min(pos)
     _bb_max = _bb_max.max(pos)
-    var p := _create_plate(pos, pd)
+    var p := create_plate_node(pos, d)
     add_child(p)
     p.enable_hover(true)
-    assert(not _plates_cache.has(pd.id))
-    _plates_cache[pd.id] = p
+    assert(not _plates_cache.has(d.id))
+    _plates_cache[d.id] = p
   for pos:Vector2i in data.features:
-    var pd:ItemData = data.features[pos]
-    if pd.type == ItemData.TYPE.EXIT:
-      var n := scn_nest.instantiate()
-      n.position = Vector3(pos.x, 0, pos.y)
-      _features_cache[pd.id] = n
-      add_child(n)
-    elif pd.type == ItemData.TYPE.SPAWN || pd.type == ItemData.TYPE.TREX:
-      var d:Dino = scn_dino.instantiate()
-      d.type = pd.type
-      d.rot = pd.rot
-      d.id = pd.id
-      d.position = Vector3(pos.x, 0, pos.y)
-      _features_cache[pd.id] = d
-      add_child(d)
+    var d:ItemData = data.features[pos]
+    var f:= create_feature_node(pos, d)
+    _features_cache[d.id] = f
+    add_child(f)
 
   for pd:ItemData in data.spares:
-    var p:Plate = _create_plate(Vector2i.ZERO, pd)
+    var p:Plate = create_plate_node(Vector2i.ZERO, pd)
     add_child(p)
     p.visible = false
     assert(not _plates_cache.has(pd.id))
