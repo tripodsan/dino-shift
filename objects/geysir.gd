@@ -15,8 +15,8 @@ var turns_left := 0
 var glow := 0.0
 var _hidden := false
 
-var _steam: CPUParticles3D
-var _plume: CPUParticles3D
+@onready var _steam: CPUParticles3D = $steam
+@onready var _plume: CPUParticles3D = $plume
 var _tween: Tween
 
 func _ready():
@@ -27,8 +27,8 @@ func _ready():
   turns_left = turns_total
   #_attach_crack_pass()
   #crack_material.set_shader_parameter("geyser_pos", global_position)
-  _steam = _make_puffs(24, false)
-  _plume = _make_puffs(48, true)
+  #_steam = _make_puffs(24, false)
+  #_plume = _make_puffs(48, true)
   _setup_plume(_plume)
   add_child(_steam)
   add_child(_plume)
