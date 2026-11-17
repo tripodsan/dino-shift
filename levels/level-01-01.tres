@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cf3pky1lr1xxw"]
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://biyl4kmktq5u"]
 
 [ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_657pd"]
 [ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_tg6hp"]
@@ -7,6 +7,11 @@
 script = ExtResource("1_657pd")
 type = 128
 id = 12
+
+[sub_resource type="Resource" id="Resource_uy3xd"]
+script = ExtResource("1_657pd")
+type = 134
+id = 24
 
 [sub_resource type="Resource" id="Resource_tg6hp"]
 script = ExtResource("1_657pd")
@@ -73,7 +78,8 @@ Vector2i(4, -1): SubResource("Resource_mqek0")
 })
 features = Dictionary[Vector2i, ExtResource("1_657pd")]({
 Vector2i(0, -1): SubResource("Resource_657pd"),
+Vector2i(2, -1): SubResource("Resource_uy3xd"),
 Vector2i(4, -1): SubResource("Resource_tg6hp")
 })
 spares = Array[ExtResource("1_657pd")]([SubResource("Resource_q438e")])
-max_id = 23
+max_id = 24
