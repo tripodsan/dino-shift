@@ -29,6 +29,7 @@ sky = SubResource("Sky_wp0oj")
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.12
+glow_enabled = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_0uvjf"]
 noise_type = 3
@@ -343,7 +344,6 @@ text = "Back to Editor"
 script = ExtResource("12_dinhu")
 
 [node name="ui_failed" type="CenterContainer" parent="CanvasLayer/gui" unique_id=846668703]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -398,6 +398,14 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 text = "Blue got a bit too toasty."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="lab_failed_geysir" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=645950297]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Blue boiled in the geysir."
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -485,6 +493,7 @@ text = "Back to Editor"
 script = ExtResource("12_dinhu")
 
 [node name="ui_thank_you" type="CenterContainer" parent="CanvasLayer/gui" unique_id=1901697260]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

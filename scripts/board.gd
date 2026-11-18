@@ -13,6 +13,8 @@ var ITEM_SCENES:Dictionary[ItemData.TYPE, PackedScene] = {
   ItemData.TYPE.GEYSIR: preload('res://objects/geysir.tscn')
 }
 
+@export var level_editor_mode:bool = false
+
 var _bb_min:Vector2i
 var _bb_max:Vector2i
 
@@ -80,6 +82,7 @@ func create_feature_node(pos:Vector2i, d:ItemData)->Feature:
   f.rot = d.rot
   f.type = d.type
   f.id = d.id
+  f.editor_mode = level_editor_mode
   return f
 
 func load_level(data:LevelData)->void:
@@ -99,6 +102,10 @@ func load_level(data:LevelData)->void:
     var f:= create_feature_node(pos, d)
     _features_cache[d.id] = f
     add_child(f)
+    if d.type == ItemData.TYPE.GEYSIR:
+      var pd:ItemData = data.plates.get(pos)
+      if pd:
+        _plates_cache.get(pd.id).set_cracked(true)
 
   for pd:ItemData in data.spares:
     var p:Plate = create_plate_node(Vector2i.ZERO, pd)

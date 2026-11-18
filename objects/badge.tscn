@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dph3o53j2h88x"]
+
+[ext_resource type="Script" uid="uid://bpr5sjwhpdn0h" path="res://objects/badge.gd" id="1_ygu5q"]
+[ext_resource type="Shader" uid="uid://qhqfyhju8t5d" path="res://shader/badge.gdshader" id="2_0ric2"]
+[ext_resource type="FontFile" uid="uid://bb82umv6wi4vn" path="res://fonts/Gluten-ExtraBold.ttf" id="3_1d2jd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ygu5q"]
+render_priority = 1
+shader = ExtResource("2_0ric2")
+shader_parameter/fill = Color(0.1607902, 0.10332046, 0.09831663, 0.88235295)
+shader_parameter/border = Color(0.93395704, 0.6876507, 0.4736824, 1)
+shader_parameter/border_width = 0.14
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tyae8"]
+render_priority = 0
+shader = ExtResource("2_0ric2")
+shader_parameter/fill = Color(0.09, 0.07, 0.06, 0.9)
+shader_parameter/border = Color(1, 0.54, 0.24, 1)
+shader_parameter/border_width = 0.14
+
+[sub_resource type="QuadMesh" id="QuadMesh_hqkmm"]
+material = SubResource("ShaderMaterial_tyae8")
+size = Vector2(0.25, 0.25)
+
+[node name="badge" type="Node3D" unique_id=718648195]
+script = ExtResource("1_ygu5q")
+fill_normal = Color(0.1607902, 0.10332046, 0.09831663, 0.88235295)
+fill_urgent = Color(0.92, 0.26066664, 0, 0.9137255)
+border_normal = Color(0.93395704, 0.6876507, 0.4736824, 1)
+border_urgent = Color(0.63044655, 0.05430548, 0.08296207, 1)
+number_urgent = Color(0.26393583, 0.013257053, 0.021438988, 1)
+count = 2
+
+[node name="disc" type="MeshInstance3D" parent="." unique_id=1101731647]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_ygu5q")
+mesh = SubResource("QuadMesh_hqkmm")
+
+[node name="number" type="Label3D" parent="." unique_id=2009214859]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.018127441, 0)
+billboard = 1
+no_depth_test = true
+render_priority = 2
+outline_render_priority = 3
+modulate = Color(0.94509804, 0.89411765, 0.78431374, 1)
+text = "2"
+font = ExtResource("3_1d2jd")
+font_size = 60
+outline_size = 3

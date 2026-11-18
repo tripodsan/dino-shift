@@ -6,6 +6,7 @@ class_name UIFailed
 @onready var lab_failed_meteor: Label = %lab_failed_meteor
 @onready var lab_failed_vulcano: Label = %lab_failed_vulcano
 @onready var lab_failed_raptor: Label = %lab_failed_raptor
+@onready var lab_failed_geysir: Label = %lab_failed_geysir
 
 @onready var btn_exit_to_title: Button = $PanelContainer/VBoxContainer/btn_exit_to_title
 @onready var btn_exit_to_editor: Button = $PanelContainer/VBoxContainer/btn_exit_to_editor
@@ -16,6 +17,7 @@ class_name UIFailed
   BoardState.Event.FAIL_METEOR: lab_failed_meteor,
   BoardState.Event.FAIL_VULCANO: lab_failed_vulcano,
   BoardState.Event.FAIL_RAPTOR: lab_failed_raptor,
+  BoardState.Event.FAIL_GEYSIR: lab_failed_geysir,
 }
 
 func set_fail_reason(evt:BoardState.Event):

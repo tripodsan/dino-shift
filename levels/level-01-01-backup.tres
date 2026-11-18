@@ -5,12 +5,12 @@
 
 [sub_resource type="Resource" id="Resource_657pd"]
 script = ExtResource("1_36uvw")
-type = 128
+type = 4096
 id = 12
 
 [sub_resource type="Resource" id="Resource_tg6hp"]
 script = ExtResource("1_36uvw")
-type = 129
+type = 4097
 id = 13
 
 [sub_resource type="Resource" id="Resource_18trp"]

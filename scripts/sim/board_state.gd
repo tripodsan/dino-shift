@@ -5,13 +5,14 @@ enum ChangeType { MOVE, ADD, DELETE, SUBDUCT }
 
 enum PawnType { DINO, TREX }
 
-enum Event { NONE = 0, WIN, FAIL_TREX, FAIL_LAVA, FAIL_METEOR, FAIL_VULCANO, FAIL_RAPTOR }
+enum FeatureType { GEYSIR }
+
+enum Event { NONE = 0, WIN, FAIL_TREX, FAIL_LAVA, FAIL_METEOR, FAIL_VULCANO, FAIL_RAPTOR, FAIL_GEYSIR }
 
 class PathCell extends RefCounted:
   var id:int
   var mask:int
   var fixed:bool
-
   func _init(p_id:int, p_mask:int, p_fixed:bool):
     id = p_id
     mask = p_mask
@@ -19,6 +20,17 @@ class PathCell extends RefCounted:
 
   func _to_string() -> String:
     return '[%d](m:%s, f:%s)' % [id, Global.format_mask(mask), fixed]
+
+class Feat extends RefCounted:
+  var type:FeatureType
+  var id:int
+  var turns_total:int = 3
+  var turns_left:int = 3
+  var triggered:bool = false
+
+  func _init(p_id:int, p_type:FeatureType):
+    id = p_id
+    type = p_type
 
 class Pawn extends RefCounted:
   var type:PawnType
@@ -58,8 +70,11 @@ var num_moves = 0
 # [position, cell]
 var cells:Dictionary[Vector2i, PathCell]
 
-# [position, direction]
+# [position, pawn]
 var pawns:Dictionary[Vector2i, Pawn]
+
+# [position, feature]
+var features:Dictionary[Vector2i, Feat]
 
 # allowed input directions [pos, direction]
 var inputs:Dictionary[Vector2i, int] = {}
@@ -94,9 +109,15 @@ func _init_board(data:LevelData)->void:
       pawns[pos] = Pawn.new(d.id, PawnType.TREX, d.rot)
     elif d.type == ItemData.TYPE.EXIT:
       goal = pos
+    elif d.type == ItemData.TYPE.GEYSIR:
+      features[pos] = Feat.new(d.id, FeatureType.GEYSIR)
 
   for d:ItemData in data.spares:
     spares.append(PathCell.new(d.id, _get_mask(d), false))
+
+func get_geysir(pos:Vector2i)->Feat:
+  var f:Feat = features.get(pos)
+  return f if f and f.type == FeatureType.GEYSIR else null
 
 func _init_inputs()->void:
   for pos:Vector2i in cells:
@@ -121,6 +142,7 @@ func duplicate()->BoardState:
   out.inputs = inputs # todo, incase we allow modifying inputs
   out.stops = stops
   out.goal = goal
+  out.features = features.duplicate()
   out.num_moves = num_moves + 1
   return out
 
@@ -251,4 +273,23 @@ func move_pawns(out:BoardState)->Array[Change]:
           return steps
         out.pawns.erase(pos)
         out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)
+  return steps
+
+func tick_environment(out:BoardState)->Array[Change]:
+  var steps:Array[Change] = []
+  for pos:Vector2i in features:
+    var f:Feat = features[pos]
+    if f.type == FeatureType.GEYSIR:
+      f.triggered = false
+      f.turns_left -= 1
+      if f.turns_left == 0:
+        f.turns_left = f.turns_total
+        f.triggered = true
+        var p:Pawn = out.pawns.get(pos)
+        if p and p.type == PawnType.TREX:
+          # todo: cook t-rex
+          pass
+        elif p and p.type == PawnType.DINO:
+          out.final_event = Event.FAIL_GEYSIR
+
   return steps

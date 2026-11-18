@@ -17,7 +17,22 @@ class_name Plate
   ItemData.TYPE.ROCK_0101 : $'body/plates/rock_0101',
   ItemData.TYPE.ROCK_0111 : $'body/plates/rock_0111',
   ItemData.TYPE.ROCK_1111 : $'body/plates/rock_1111',
+  #ItemData.TYPE.PLATE_0000_CRACKED: $'body/plates/plate_0000_cracked',
+  #ItemData.TYPE.PLATE_0001_CRACKED: $'body/plates/plate_0001_cracked',
+  #ItemData.TYPE.PLATE_0011_CRACKED: $'body/plates/plate_0011_cracked',
+  ItemData.TYPE.PLATE_0101_CRACKED: $'body/plates/plate_0101_cracked',
+  #ItemData.TYPE.PLATE_0111_CRACKED: $'body/plates/plate_0111_cracked',
+  ItemData.TYPE.PLATE_1111_CRACKED: $'body/plates/plate_1111_cracked',
+  #ItemData.TYPE.ROCK_0000_CRACKED : $'body/plates/rock_0000_cracked',
+  #ItemData.TYPE.ROCK_0001_CRACKED : $'body/plates/rock_0001_cracked',
+  #ItemData.TYPE.ROCK_0011_CRACKED : $'body/plates/rock_0011_cracked',
+  #ItemData.TYPE.ROCK_0101_CRACKED : $'body/plates/rock_0101_cracked',
+  #ItemData.TYPE.ROCK_0111_CRACKED : $'body/plates/rock_0111_cracked',
+  ItemData.TYPE.ROCK_1111_CRACKED : $'body/plates/rock_1111_cracked',
 }
+
+# ShaderMaterial using plate_cracks.gdshader
+@export var crack_material: ShaderMaterial
 
 signal hover_enter()
 signal hover_exit()
@@ -26,10 +41,12 @@ var _visible_node:Node3D = null
 
 func _ready() -> void:
   collision.disabled = true
-  for n:Node3D in $body/plates.get_children():
+  for n:MeshInstance3D in $body/plates.get_children():
     n.visible= false
     n.position = Vector3(0, -0.25, 0)
     n.scale = Vector3(0.95, 1.0, 0.95)
+    if n.name.ends_with('_cracked'):
+      n.material_overlay = crack_material
   _update_visual()
 
 func set_rot_animated(r:int, tween = null)->Tween:
@@ -41,6 +58,12 @@ func set_rot_animated(r:int, tween = null)->Tween:
     Global.animate_rot_y(tween, _visible_node, rot)
     return tween
   return null
+
+func set_cracked(cracked:bool)->void:
+  if cracked:
+    type = (type | ItemData.MASK_CRACKED) as ItemData.TYPE
+  else:
+    type = (type & ~ItemData.MASK_CRACKED) as ItemData.TYPE
 
 func _process(_delta: float) -> void:
   if _rot_modified or _type_modified:

@@ -30,6 +30,7 @@ func set_best_score(best:int)->void:
 class Step extends RefCounted:
   var plate_moves:Array[BoardState.Change]
   var pawn_moves:Array[BoardState.Change]
+  var env_moves:Array[BoardState.Change]
   var prev_state:BoardState
   var state:BoardState
 
@@ -40,7 +41,7 @@ func simulate(pos:Vector2i, skip_plates:bool)->Step:
   if not skip_plates:
     step.plate_moves = board_state.shift_plates(step.state, pos)
   step.pawn_moves = board_state.move_pawns(step.state)
-  # todo: tick environment
+  step.env_moves = board_state.tick_environment(step.state)
   board_state = step.state
   state_updated.emit()
   return step
@@ -50,3 +51,6 @@ func rotate_spare(dir:int)->BoardState.PathCell:
 
 func get_step_count()->int:
   return board_state.num_moves
+
+func get_geysir(pos:Vector2i)->BoardState.Feat:
+  return board_state.get_geysir(pos)

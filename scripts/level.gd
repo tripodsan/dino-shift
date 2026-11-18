@@ -39,7 +39,7 @@ func perform_move(pos:Vector2i, skip_plates:bool)->void:
   var step:LevelSim.Step = _sim.simulate(pos, skip_plates)
   _apply_plate_changes(step)
   _apply_pawn_steps(step)
-  # _apply enironment
+  _apply_environment(step)
 
 const MOVE_SPEED := 0.25
 
@@ -57,7 +57,10 @@ func _apply_plate_changes(step:LevelSim.Step)->void:
   for c:BoardState.Change in changes:
     if c.type == BoardState.ChangeType.MOVE:
       var p:Plate = board.get_plate(c.cell.id)
+      p.set_cracked(false)
       _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+      if _sim.get_geysir(c.pos):
+        _tween.parallel().tween_callback(func (): p.set_cracked(true)).set_delay(MOVE_SPEED)
       if c.rider:
         if c.rider_hop:
           _tween_add_rider_hop(c.rider)
@@ -210,6 +213,18 @@ func update_move_indicators()->void:
   for ps:BoardState.Change in steps:
     var d:Dino = board.get_feature(ps.rider.id)
     d.set_indicator(ps.dir)
+
+func _apply_environment(step:LevelSim.Step)->void:
+  assert(_tween)
+  for pos:Vector2i in step.state.features:
+    var f:BoardState.Feat = step.state.features[pos]
+    if f.type == BoardState.FeatureType.GEYSIR:
+      var g:Geysir = board.get_feature(f.id)
+      if f.triggered:
+        _tween.tween_callback(func (): g.turns_left = 0)
+        _tween.parallel().tween_callback(func (): g.turns_left = g.turns_total).set_delay(1.5)
+      else:
+        _tween.tween_callback(func (): g.turns_left = f.turns_left)
 
 # --------------------------------
 # arrows
