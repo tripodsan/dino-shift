@@ -17,7 +17,9 @@ signal erupted(cell: Vector3i)
 
 @onready var _steam: CPUParticles3D = $steam
 @onready var _plume: CPUParticles3D = $plume
+
 var _tween: Tween
+var _steam_pressure:float = 0
 
 func _ready():
   if editor_mode:
@@ -27,16 +29,23 @@ func _ready():
     return
 
   turns_left = turns_total
-  _update_visual()
+  _update_visual(true)
 
-func _update_visual():
+func _update_visual(quiet:bool = false):
   if not badge: return
   badge.count = turns_left
   if editor_mode: return
   if turns_left == 0:
     erupt()
   else:
-    update_steam(1.0 - float(turns_left) / float(turns_total))
+    var prev:float = _steam_pressure
+    _steam_pressure = 1.0 - float(turns_left) / float(turns_total)
+    if _tween: _tween.kill()
+    if not quiet:
+      _tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+      _tween.tween_method(update_steam, prev, _steam_pressure, 0.5)
+    else:
+      update_steam(_steam_pressure)
 
 func erupt() -> void:
   _plume.restart()

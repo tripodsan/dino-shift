@@ -222,7 +222,7 @@ func _apply_environment(step:LevelSim.Step)->void:
       var g:Geysir = board.get_feature(f.id)
       if f.triggered:
         _tween.tween_callback(func (): g.turns_left = 0)
-        _tween.parallel().tween_callback(func (): g.turns_left = g.turns_total).set_delay(1.5)
+        _tween.parallel().tween_callback(func (): g.turns_left = g.turns_total).set_delay(0.75)
       else:
         _tween.tween_callback(func (): g.turns_left = f.turns_left)
 
