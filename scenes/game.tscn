@@ -345,11 +345,14 @@ script = ExtResource("12_dinhu")
 
 [node name="ui_failed" type="CenterContainer" parent="CanvasLayer/gui" unique_id=846668703]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -194.0
+offset_top = 16.0
+offset_right = 194.0
+offset_bottom = 561.0
 grow_horizontal = 2
-grow_vertical = 2
 script = ExtResource("10_vtaks")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/gui/ui_failed" unique_id=1275474621]
@@ -405,7 +408,7 @@ autowrap_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-text = "Blue boiled in the geyser."
+text = "Blue was steamed by the geyser."
 horizontal_alignment = 1
 autowrap_mode = 2
 

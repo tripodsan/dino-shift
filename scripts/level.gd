@@ -227,7 +227,8 @@ func _apply_environment(step:LevelSim.Step)->void:
       var g:Geysir = board.get_feature(f.id)
       if c.type == BoardState.ChangeType.ERRUPT:
         env_tween.parallel().tween_callback(func (): g.turns_left = 0)
-        env_tween.parallel().tween_callback(func (): g.turns_left = g.turns_total).set_delay(1.25)
+        if not step.state.final_event:
+          env_tween.parallel().tween_callback(func (): g.turns_left = g.turns_total).set_delay(1.25)
         if c.rider:
           var d:Dino = board.get_feature(c.rider.id)
           env_tween.parallel().tween_property(d, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative().set_delay(0.2)
