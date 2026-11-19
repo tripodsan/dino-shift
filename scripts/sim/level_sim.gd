@@ -52,5 +52,5 @@ func rotate_spare(dir:int)->BoardState.PathCell:
 func get_step_count()->int:
   return board_state.num_moves
 
-func get_geysir(pos:Vector2i)->BoardState.Feat:
-  return board_state.get_geysir(pos)
+func get_geyser(pos:Vector2i)->BoardState.Feat:
+  return board_state.get_geyser(pos)

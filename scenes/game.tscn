@@ -401,11 +401,11 @@ text = "Blue got a bit too toasty."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="lab_failed_geysir" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=645950297]
+[node name="lab_failed_geyser" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=645950297]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-text = "Blue boiled in the geysir."
+text = "Blue boiled in the geyser."
 horizontal_alignment = 1
 autowrap_mode = 2
 

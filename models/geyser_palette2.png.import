@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfrc6glcyqaob"
-path.s3tc="res://.godot/imported/geysir_palette2.png-6e4c035d385b638390773a6e27ab7486.s3tc.ctex"
-path.etc2="res://.godot/imported/geysir_palette2.png-6e4c035d385b638390773a6e27ab7486.etc2.ctex"
+uid="uid://b00t6b43sqsr8"
+path.s3tc="res://.godot/imported/geyser_palette2.png-dc2b1eeeb5e3524c7b25110d24080f03.s3tc.ctex"
+path.etc2="res://.godot/imported/geyser_palette2.png-dc2b1eeeb5e3524c7b25110d24080f03.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -15,8 +15,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://models/geysir_palette2.png"
-dest_files=["res://.godot/imported/geysir_palette2.png-6e4c035d385b638390773a6e27ab7486.s3tc.ctex", "res://.godot/imported/geysir_palette2.png-6e4c035d385b638390773a6e27ab7486.etc2.ctex"]
+source_file="res://models/geyser_palette2.png"
+dest_files=["res://.godot/imported/geyser_palette2.png-dc2b1eeeb5e3524c7b25110d24080f03.s3tc.ctex", "res://.godot/imported/geyser_palette2.png-dc2b1eeeb5e3524c7b25110d24080f03.etc2.ctex"]
 
 [params]
 

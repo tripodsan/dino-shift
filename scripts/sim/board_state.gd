@@ -1,13 +1,13 @@
 extends RefCounted
 class_name BoardState
 
-enum ChangeType { MOVE, ADD, DELETE, SUBDUCT }
+enum ChangeType { MOVE, ADD, DELETE, SUBDUCT, TICK, ERRUPT }
 
 enum PawnType { DINO, TREX }
 
-enum FeatureType { GEYSIR }
+enum FeatureType { GEYSER }
 
-enum Event { NONE = 0, WIN, FAIL_TREX, FAIL_LAVA, FAIL_METEOR, FAIL_VULCANO, FAIL_RAPTOR, FAIL_GEYSIR }
+enum Event { NONE = 0, WIN, FAIL_TREX, FAIL_LAVA, FAIL_METEOR, FAIL_VULCANO, FAIL_RAPTOR, FAIL_GEYSER }
 
 class PathCell extends RefCounted:
   var id:int
@@ -26,7 +26,6 @@ class Feat extends RefCounted:
   var id:int
   var turns_total:int = 3
   var turns_left:int = 3
-  var triggered:bool = false
 
   func _init(p_id:int, p_type:FeatureType):
     id = p_id
@@ -45,6 +44,7 @@ class Pawn extends RefCounted:
 class Change extends RefCounted:
   var type:ChangeType
   var cell:PathCell
+  var feat:Feat
   var rider:Pawn
   var rider_hop:int
   # new position
@@ -109,15 +109,15 @@ func _init_board(data:LevelData)->void:
       pawns[pos] = Pawn.new(d.id, PawnType.TREX, d.rot)
     elif d.type == ItemData.TYPE.EXIT:
       goal = pos
-    elif d.type == ItemData.TYPE.GEYSIR:
-      features[pos] = Feat.new(d.id, FeatureType.GEYSIR)
+    elif d.type == ItemData.TYPE.GEYSER:
+      features[pos] = Feat.new(d.id, FeatureType.GEYSER)
 
   for d:ItemData in data.spares:
     spares.append(PathCell.new(d.id, _get_mask(d), false))
 
-func get_geysir(pos:Vector2i)->Feat:
+func get_geyser(pos:Vector2i)->Feat:
   var f:Feat = features.get(pos)
-  return f if f and f.type == FeatureType.GEYSIR else null
+  return f if f and f.type == FeatureType.GEYSER else null
 
 func _init_inputs()->void:
   for pos:Vector2i in cells:
@@ -279,17 +279,18 @@ func tick_environment(out:BoardState)->Array[Change]:
   var steps:Array[Change] = []
   for pos:Vector2i in features:
     var f:Feat = features[pos]
-    if f.type == FeatureType.GEYSIR:
-      f.triggered = false
+    if f.type == FeatureType.GEYSER:
+      var c:Change = Change.new(ChangeType.TICK, pos, f.id, null, null)
+      c.feat = f
+      steps.append(c)
       f.turns_left -= 1
       if f.turns_left == 0:
         f.turns_left = f.turns_total
-        f.triggered = true
-        var p:Pawn = out.pawns.get(pos)
-        if p and p.type == PawnType.TREX:
-          # todo: cook t-rex
-          pass
-        elif p and p.type == PawnType.DINO:
-          out.final_event = Event.FAIL_GEYSIR
+        c.type = ChangeType.ERRUPT
+        c.rider = out.pawns.get(pos)
+        if c.rider:
+          out.pawns.erase(pos)
+          if c.rider.type == PawnType.DINO:
+            out.final_event = Event.FAIL_GEYSER
 
   return steps

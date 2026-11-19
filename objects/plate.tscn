@@ -23,6 +23,7 @@ monitoring = false
 monitorable = false
 script = ExtResource("1_t7dlw")
 crack_material = SubResource("ShaderMaterial_fi3ro")
+is_spare_plate = null
 type = 47
 
 [node name="body" type="Node3D" parent="." unique_id=1844735142]
@@ -30,64 +31,107 @@ type = 47
 [node name="plates" parent="body" unique_id=1251476120 instance=ExtResource("4_hb2ih")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="plate_0000" parent="body/plates" index="0" unique_id=1365039285]
+[node name="plate_0000" parent="body/plates" index="0" unique_id=2119534634]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
 
-[node name="plate_0001" parent="body/plates" index="1" unique_id=1537996649]
+[node name="plate_0000_cracked" parent="body/plates" index="1" unique_id=693052356]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, -0.25, 0)
+
+[node name="plate_0001" parent="body/plates" index="2" unique_id=479515340]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
 
-[node name="plate_0011" parent="body/plates" index="2" unique_id=1723710337]
+[node name="plate_0001_cracked" parent="body/plates" index="3" unique_id=1527635326]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+material_overlay = SubResource("ShaderMaterial_fi3ro")
+
+[node name="plate_0011" parent="body/plates" index="4" unique_id=676060308]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
 
-[node name="plate_0101" parent="body/plates" index="3" unique_id=2017801286]
+[node name="plate_0011_cracked" parent="body/plates" index="5" unique_id=2092907866]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+material_overlay = SubResource("ShaderMaterial_fi3ro")
+
+[node name="plate_0101" parent="body/plates" index="6" unique_id=1881914238]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
 
-[node name="plate_0101_cracked" parent="body/plates" index="4" unique_id=1366095971]
+[node name="plate_0101_cracked" parent="body/plates" index="7" unique_id=1537852344]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
 material_overlay = SubResource("ShaderMaterial_fi3ro")
 
-[node name="plate_0111" parent="body/plates" index="5" unique_id=739611938]
+[node name="plate_0111" parent="body/plates" index="8" unique_id=291623142]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
 
-[node name="plate_1111" parent="body/plates" index="6" unique_id=1508855470]
-transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
+[node name="plate_0111_cracked" parent="body/plates" index="9" unique_id=23766515]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
 visible = false
-
-[node name="plate_1111_cracked" parent="body/plates" index="7" unique_id=163954430]
-transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 material_overlay = SubResource("ShaderMaterial_fi3ro")
 
-[node name="rock_0000" parent="body/plates" index="8" unique_id=97045834]
+[node name="plate_1111" parent="body/plates" index="10" unique_id=752515400]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
 
-[node name="rock_0001" parent="body/plates" index="9" unique_id=171715448]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+[node name="plate_1111_cracked" parent="body/plates" index="11" unique_id=927277699]
+transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
+material_overlay = SubResource("ShaderMaterial_fi3ro")
 
-[node name="rock_0011" parent="body/plates" index="10" unique_id=1521381244]
-transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
-visible = false
-
-[node name="rock_0101" parent="body/plates" index="11" unique_id=1987792850]
+[node name="rock_0000" parent="body/plates" index="12" unique_id=1973826410]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
 
-[node name="rock_0111" parent="body/plates" index="12" unique_id=477943244]
+[node name="rock_0000_cracked" parent="body/plates" index="13" unique_id=142068436]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, -0.25, 0)
+visible = false
+
+[node name="rock_0001" parent="body/plates" index="14" unique_id=833482999]
 transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
 visible = false
 
-[node name="rock_1111" parent="body/plates" index="13" unique_id=694658201]
+[node name="rock_0001_cracked" parent="body/plates" index="15" unique_id=1788223287]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+material_overlay = SubResource("ShaderMaterial_fi3ro")
+
+[node name="rock_0011" parent="body/plates" index="16" unique_id=914448850]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="rock_0011_cracked" parent="body/plates" index="17" unique_id=872786708]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+material_overlay = SubResource("ShaderMaterial_fi3ro")
+
+[node name="rock_0101" parent="body/plates" index="18" unique_id=2043798700]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
 
-[node name="rock_1111_cracked" parent="body/plates" index="14" unique_id=896438284]
+[node name="rock_0101_cracked" parent="body/plates" index="19" unique_id=958112526]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+material_overlay = SubResource("ShaderMaterial_fi3ro")
+
+[node name="rock_0111" parent="body/plates" index="20" unique_id=1927142988]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+
+[node name="rock_0111_cracked" parent="body/plates" index="21" unique_id=34791954]
+transform = Transform3D(-4.152582e-08, 0, -0.95, 0, 1, 0, 0.95, 0, -4.152582e-08, 0, -0.25, 0)
+visible = false
+material_overlay = SubResource("ShaderMaterial_fi3ro")
+
+[node name="rock_1111" parent="body/plates" index="22" unique_id=82287638]
+transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
+visible = false
+
+[node name="rock_1111_cracked" parent="body/plates" index="23" unique_id=1391743535]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
 visible = false
 material_overlay = SubResource("ShaderMaterial_fi3ro")

@@ -23,7 +23,7 @@ func get_next_level()->LevelData:
       # never sovled
       return lvl
   # no more levels... return first one
-  return WORLD_01.levels[0]
+  return WORLD_01.levels[4]
 
 
 func start_game():

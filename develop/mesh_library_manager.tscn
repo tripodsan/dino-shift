@@ -4,7 +4,7 @@
 [ext_resource type="MeshLibrary" uid="uid://bsoipkqdcbu5v" path="res://objects/plates_library.res" id="2_51lka"]
 [ext_resource type="Material" uid="uid://dccnngcn21ai0" path="res://objects/dino_skin.material" id="3_m1j1u"]
 [ext_resource type="Material" uid="uid://bunxg0xsccq42" path="res://objects/trex_skin.material" id="4_51lka"]
-[ext_resource type="PackedScene" uid="uid://by8xpw07bpf6" path="res://models/geysir.glb" id="5_51lka"]
+[ext_resource type="PackedScene" uid="uid://by8xpw07bpf6" path="res://models/geyser.glb" id="5_51lka"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hqkmm"]
 material = ExtResource("3_m1j1u")

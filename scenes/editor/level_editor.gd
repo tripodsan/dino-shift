@@ -24,7 +24,9 @@ var next_level_data_id:int = 0
 
 var ground := Plane(Vector3.UP, 0)
 
+# lookup table for the current mode
 var level_lut:Dictionary[Vector2i, ItemData]
+
 var cursor_meta:ItemData
 var cursor_node:Item
 var cursor_pos:Vector2i
@@ -69,8 +71,7 @@ func _unhandled_input(event: InputEvent) -> void:
     cursor.hide()
     var pos:Vector3i = hit.snappedf(1.0)
     cursor_pos = Vector2i(pos.x, pos.z)
-    var d:ItemData = level_lut.get(cursor_pos)
-    if d:
+    if level_lut.has(cursor_pos):
       cursor.show()
       cursor.position = pos
     elif cursor_node:
@@ -97,6 +98,10 @@ func _unhandled_input(event: InputEvent) -> void:
     else:
       board.add_feature(d.id, cursor_node)
       level_lut[cursor_pos] = d
+    cursor_node.show()
+    cursor_node.position = Vector3(cursor_pos.x, 0, cursor_pos.y)
+    cursor.show()
+    cursor.position = Vector3(cursor_pos.x, 0, cursor_pos.y)
 
     _mark_modified()
     level_data.max_id = next_level_data_id

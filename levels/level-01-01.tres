@@ -1,81 +1,69 @@
-[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://koa6nhe1hc6s"]
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://dm3xy6dv6l7mn"]
 
-[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_657pd"]
-[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_tg6hp"]
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_36uvw"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_1boq8"]
 
-[sub_resource type="Resource" id="Resource_t1s1w"]
-script = ExtResource("1_657pd")
+[sub_resource type="Resource" id="Resource_657pd"]
+script = ExtResource("1_36uvw")
 type = 4096
-id = 29
-
-[sub_resource type="Resource" id="Resource_uy3xd"]
-script = ExtResource("1_657pd")
-type = 4102
-id = 24
+id = 12
 
 [sub_resource type="Resource" id="Resource_tg6hp"]
-script = ExtResource("1_657pd")
+script = ExtResource("1_36uvw")
 type = 4097
 id = 13
 
-[sub_resource type="Resource" id="Resource_dmwat"]
-script = ExtResource("1_657pd")
+[sub_resource type="Resource" id="Resource_18trp"]
+script = ExtResource("1_36uvw")
 type = 17
-id = 25
-
-[sub_resource type="Resource" id="Resource_443ad"]
-script = ExtResource("1_657pd")
-type = 21
-id = 28
 
 [sub_resource type="Resource" id="Resource_pqq28"]
-script = ExtResource("1_657pd")
+script = ExtResource("1_36uvw")
 type = 21
 id = 22
 
 [sub_resource type="Resource" id="Resource_s1s0i"]
-script = ExtResource("1_657pd")
+script = ExtResource("1_36uvw")
 type = 5
 id = 18
 rot = 3
 
 [sub_resource type="Resource" id="Resource_jns00"]
-script = ExtResource("1_657pd")
+script = ExtResource("1_36uvw")
 type = 5
 id = 4
 rot = 3
 
 [sub_resource type="Resource" id="Resource_xhhct"]
-script = ExtResource("1_657pd")
+script = ExtResource("1_36uvw")
 type = 5
 id = 19
 rot = 3
 
 [sub_resource type="Resource" id="Resource_2p2cn"]
-script = ExtResource("1_657pd")
+script = ExtResource("1_36uvw")
 type = 21
 id = 21
 
 [sub_resource type="Resource" id="Resource_mqek0"]
-script = ExtResource("1_657pd")
+script = ExtResource("1_36uvw")
 type = 17
 id = 10
 rot = 2
 
-[sub_resource type="Resource" id="Resource_qrc3n"]
-script = ExtResource("1_657pd")
-type = 15
-id = 30
+[sub_resource type="Resource" id="Resource_q438e"]
+script = ExtResource("1_36uvw")
+type = 7
+id = 23
 
 [resource]
-script = ExtResource("2_tg6hp")
+script = ExtResource("2_1boq8")
 level_id = "01-01"
 title = "First Steps"
 intro = "Each turn you can shift the plates or pass. The Dinos will always take a step if they can."
 par = 4
-plates = Dictionary[Vector2i, ExtResource("1_657pd")]({
-Vector2i(-1, -1): SubResource("Resource_dmwat"),
-Vector2i(0, -1): SubResource("Resource_443ad"),
+plates = Dictionary[Vector2i, ExtResource("1_36uvw")]({
+Vector2i(0, -1): SubResource("Resource_18trp"),
 Vector2i(1, -1): SubResource("Resource_pqq28"),
 Vector2i(2, -2): SubResource("Resource_s1s0i"),
 Vector2i(2, -1): SubResource("Resource_jns00"),
@@ -83,10 +71,9 @@ Vector2i(2, 0): SubResource("Resource_xhhct"),
 Vector2i(3, -1): SubResource("Resource_2p2cn"),
 Vector2i(4, -1): SubResource("Resource_mqek0")
 })
-features = Dictionary[Vector2i, ExtResource("1_657pd")]({
-Vector2i(-1, -1): SubResource("Resource_t1s1w"),
-Vector2i(2, -1): SubResource("Resource_uy3xd"),
+features = Dictionary[Vector2i, ExtResource("1_36uvw")]({
+Vector2i(0, -1): SubResource("Resource_657pd"),
 Vector2i(4, -1): SubResource("Resource_tg6hp")
 })
-spares = Array[ExtResource("1_657pd")]([SubResource("Resource_qrc3n")])
-max_id = 30
+spares = Array[ExtResource("1_36uvw")]([SubResource("Resource_q438e")])
+max_id = 23

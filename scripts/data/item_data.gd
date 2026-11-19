@@ -41,7 +41,7 @@ enum TYPE {
   METEOR =  FEATURE_OFFSET + 3,
   TREX =    FEATURE_OFFSET + 4,
   RAPTOR =  FEATURE_OFFSET + 5,
-  GEYSIR =  FEATURE_OFFSET + 6
+  GEYSER =  FEATURE_OFFSET + 6
 }
 
 @export var type:TYPE = TYPE.NONE
@@ -54,7 +54,7 @@ func isFeature()->bool:
   return type >= TYPE.SPAWN
 
 func isPlate()->bool:
-  return type >= TYPE.PLATE_0000 and type < TYPE.ROCK_1111
+  return type >= TYPE.PLATE_0000 and type <= TYPE.ROCK_1111
 
 func isFixed()->bool:
   return type >= TYPE.ROCK_0000 and type <= TYPE.ROCK_1111

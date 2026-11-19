@@ -10,7 +10,7 @@ var ITEM_SCENES:Dictionary[ItemData.TYPE, PackedScene] = {
   #ItemData.TYPE.METEOR
   ItemData.TYPE.TREX:  preload('res://objects/dino.tscn'),
   #ItemData.TYPE.RAPTOR
-  ItemData.TYPE.GEYSIR: preload('res://objects/geysir.tscn')
+  ItemData.TYPE.GEYSER: preload('res://objects/geyser.tscn')
 }
 
 @export var level_editor_mode:bool = false
@@ -102,7 +102,7 @@ func load_level(data:LevelData)->void:
     var f:= create_feature_node(pos, d)
     _features_cache[d.id] = f
     add_child(f)
-    if d.type == ItemData.TYPE.GEYSIR:
+    if d.type == ItemData.TYPE.GEYSER:
       var pd:ItemData = data.plates.get(pos)
       if pd:
         _plates_cache.get(pd.id).set_cracked(true)

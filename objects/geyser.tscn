@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dfwbq6wc2me1d"]
 
-[ext_resource type="PackedScene" uid="uid://by8xpw07bpf6" path="res://models/geysir.glb" id="1_egekf"]
-[ext_resource type="Script" uid="uid://bj4hs18oawcpd" path="res://objects/geysir.gd" id="2_7knj2"]
-[ext_resource type="PackedScene" uid="uid://dph3o53j2h88x" path="res://objects/badge.tscn" id="3_872ph"]
+[ext_resource type="Script" uid="uid://bj4hs18oawcpd" path="res://objects/geyser.gd" id="1_tpccg"]
+[ext_resource type="PackedScene" uid="uid://dph3o53j2h88x" path="res://objects/badge.tscn" id="2_u8bvo"]
+[ext_resource type="PackedScene" uid="uid://by8xpw07bpf6" path="res://models/geyser.glb" id="3_lw5v0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vwm3k"]
 vertex_color_use_as_albedo = true
@@ -41,17 +41,17 @@ colors = PackedColorArray(1, 1, 0.9, 1, 0.85, 0.85, 0.85, 1)
 
 [node name="geysir" type="Node3D" unique_id=2003207820]
 process_mode = 3
-script = ExtResource("2_7knj2")
+script = ExtResource("1_tpccg")
 turns_total = 3
 turns_left = 3
 
-[node name="badge" parent="." unique_id=718648195 instance=ExtResource("3_872ph")]
+[node name="badge" parent="." unique_id=718648195 instance=ExtResource("2_u8bvo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, 0.125, -0.275)
 count = 3
 
-[node name="visual" parent="." unique_id=157088308 instance=ExtResource("1_egekf")]
+[node name="visual" parent="." unique_id=157088308 instance=ExtResource("3_lw5v0")]
 
-[node name="geysir" parent="visual" index="0" unique_id=1251742035]
+[node name="geyser" parent="visual" index="0" unique_id=1154824030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 visible = false
 
@@ -80,11 +80,11 @@ color_ramp = SubResource("Gradient_h8cje")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 cast_shadow = 0
 emitting = false
-amount = 50
+amount = 70
 lifetime = 1.5
 one_shot = true
-explosiveness = 0.65
-randomness = 0.03
+explosiveness = 0.72
+randomness = 0.05
 mesh = SubResource("SphereMesh_872ph")
 emission_shape = 3
 emission_box_extents = Vector3(0.12, 0, 0.12)
@@ -92,9 +92,9 @@ direction = Vector3(0, 1, 0)
 spread = 7.0
 gravity = Vector3(0, -2.5, 0)
 initial_velocity_min = 2.0
-initial_velocity_max = 5.0
+initial_velocity_max = 4.0
 damping_min = 1.0
-damping_max = 4.0
+damping_max = 3.0
 scale_amount_min = 0.0
 scale_amount_max = 2.6
 scale_amount_curve = SubResource("Curve_fi3ro")

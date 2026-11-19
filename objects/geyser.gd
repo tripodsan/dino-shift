@@ -2,7 +2,7 @@
 extends Feature
 class_name Geysir
 
-@onready var geysir: MeshInstance3D = $visual/geysir
+@onready var geyser: MeshInstance3D = $visual/geyser
 @onready var badge: NumberBadge = $badge
 signal erupted(cell: Vector3i)
 
@@ -10,6 +10,7 @@ signal erupted(cell: Vector3i)
   set(value):
     turns_total = value
     _update_visual()
+
 @export var turns_left := 5:
   set(value):
     turns_left = value
@@ -22,8 +23,9 @@ var _tween: Tween
 var _steam_pressure:float = 0
 
 func _ready():
+  geyser.hide()
   if editor_mode:
-    geysir.show()
+    geyser.show()
     _steam.queue_free()
     _plume.queue_free()
     return

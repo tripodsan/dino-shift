@@ -51,15 +51,14 @@ func _apply_plate_changes(step:LevelSim.Step)->void:
   hide_move_indicators()
   var rider_sink:Dino = null
   assert(not _tween)
-  _tween = create_tween() \
-    .set_ease(Tween.EASE_IN_OUT)
+  _tween = create_tween().set_ease(Tween.EASE_IN_OUT)
   _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
   for c:BoardState.Change in changes:
     if c.type == BoardState.ChangeType.MOVE:
       var p:Plate = board.get_plate(c.cell.id)
       p.set_cracked(false)
       _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
-      if _sim.get_geysir(c.pos):
+      if _sim.get_geyser(c.pos):
         _tween.parallel().tween_callback(func (): p.set_cracked(true)).set_delay(MOVE_SPEED)
       if c.rider:
         if c.rider_hop:
@@ -215,16 +214,34 @@ func update_move_indicators()->void:
     d.set_indicator(ps.dir)
 
 func _apply_environment(step:LevelSim.Step)->void:
-  assert(_tween)
-  for pos:Vector2i in step.state.features:
-    var f:BoardState.Feat = step.state.features[pos]
-    if f.type == BoardState.FeatureType.GEYSIR:
+  if not _tween:
+    _tween = create_tween().set_ease(Tween.EASE_IN_OUT)
+    _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
+
+  var env_tween:Tween = null
+  for c:BoardState.Change in step.env_moves:
+    if not env_tween:
+      env_tween = create_tween()
+    var f:BoardState.Feat = c.feat
+    if f.type == BoardState.FeatureType.GEYSER:
       var g:Geysir = board.get_feature(f.id)
-      if f.triggered:
-        _tween.tween_callback(func (): g.turns_left = 0)
-        _tween.parallel().tween_callback(func (): g.turns_left = g.turns_total).set_delay(0.75)
+      if c.type == BoardState.ChangeType.ERRUPT:
+        env_tween.parallel().tween_callback(func (): g.turns_left = 0)
+        env_tween.parallel().tween_callback(func (): g.turns_left = g.turns_total).set_delay(1.25)
+        if c.rider:
+          var d:Dino = board.get_feature(c.rider.id)
+          env_tween.parallel().tween_property(d, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative().set_delay(0.2)
+          env_tween.parallel().tween_property(d, 'scale', Vector3(0.4, 0.4, 0.4), MOVE_SPEED * 3).set_delay(0.2)
+          env_tween.parallel().tween_callback(func (): d.hide()).set_delay(MOVE_SPEED * 3 + 0.2)
+          if step.state.final_event:
+            env_tween.tween_interval(0.2)
       else:
-        _tween.tween_callback(func (): g.turns_left = f.turns_left)
+        env_tween.parallel().tween_callback(func (): g.turns_left = f.turns_left)
+  if env_tween:
+    _tween.tween_subtween(env_tween)
+
+
+
 
 # --------------------------------
 # arrows
@@ -247,6 +264,7 @@ func _on_arrow_hover_enter(arrow:Arrow)->void:
   selected_arrow = arrow
   if _tween and _tween.is_running(): return
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
+
   sp.position = Vector3(arrow.position.x, 0, arrow.position.z)
   sp.visible = true
 
