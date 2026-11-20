@@ -6,7 +6,7 @@ var scn_plate := preload('res://objects/plate.tscn')
 var ITEM_SCENES:Dictionary[ItemData.TYPE, PackedScene] = {
   ItemData.TYPE.SPAWN: preload('res://objects/dino.tscn'),
   ItemData.TYPE.EXIT:  preload('res://objects/nest.tscn'),
-  #ItemData.TYPE.VOLCANO,
+  ItemData.TYPE.VOLCANO:  preload('res://objects/volcano.tscn'),
   #ItemData.TYPE.METEOR
   ItemData.TYPE.TREX:  preload('res://objects/dino.tscn'),
   #ItemData.TYPE.RAPTOR

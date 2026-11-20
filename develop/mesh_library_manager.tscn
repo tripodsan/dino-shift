@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://dccnngcn21ai0" path="res://objects/dino_skin.material" id="3_m1j1u"]
 [ext_resource type="Material" uid="uid://bunxg0xsccq42" path="res://objects/trex_skin.material" id="4_51lka"]
 [ext_resource type="PackedScene" uid="uid://by8xpw07bpf6" path="res://models/geyser.glb" id="5_51lka"]
+[ext_resource type="PackedScene" uid="uid://d0a60vhqiuans" path="res://models/vulcano.glb" id="6_xr7pa"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hqkmm"]
 material = ExtResource("3_m1j1u")
@@ -48,4 +49,11 @@ mesh = SubResource("CylinderMesh_3ivag")
 
 [node name="geysir2" parent="scene_items" unique_id=157088308 instance=ExtResource("5_51lka")]
 
+[node name="vulcano" parent="." unique_id=932678889 instance=ExtResource("6_xr7pa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44092464, 0, 2.4323382)
+
+[node name="lava_plate" parent="vulcano" index="0" unique_id=974382975]
+visible = false
+
 [editable path="scene_items/geysir2"]
+[editable path="vulcano"]

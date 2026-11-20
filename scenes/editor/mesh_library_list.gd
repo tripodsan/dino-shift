@@ -21,7 +21,8 @@ var item_titles = {
   'spawn': 'Start',
   'trex': 'T-Rex',
   'exit': 'Exit',
-  'geyser': 'Geyser'
+  'geyser': 'Geyser',
+  'volcano': 'Volcano'
 }
 
 var metadata:Array[ItemData] = []

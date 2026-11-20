@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://d0ubo77h81h3p"]
+
+[ext_resource type="PackedScene" uid="uid://d0a60vhqiuans" path="res://models/vulcano.glb" id="1_4ih1g"]
+[ext_resource type="Script" uid="uid://dc2dypp6c8uwu" path="res://objects/volcano.gd" id="1_22ag7"]
+[ext_resource type="PackedScene" uid="uid://bhh0t6yoaeo4t" path="res://objects/plate.tscn" id="2_22ag7"]
+[ext_resource type="Material" uid="uid://bspgtlanrvdyu" path="res://objects/vulcano_caldera.material" id="2_qdyp4"]
+[ext_resource type="Material" uid="uid://dist7sdj0r43w" path="res://objects/lava_plate.material" id="3_qdyp4"]
+[ext_resource type="PackedScene" uid="uid://dph3o53j2h88x" path="res://objects/badge.tscn" id="4_eergr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qdyp4"]
+transparency = 1
+shading_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.5014065, 0.50140655, 0.50140643, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_s6rer"]
+material = SubResource("StandardMaterial3D_qdyp4")
+radius = 0.08
+height = 0.16
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="Curve_3ivag"]
+_limits = [0.4, 1.3, 0.0, 1.0]
+_data = [Vector2(0, 0.6444317), 0.0, 0.0, 0, 0, Vector2(1, 1.3), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_pttnk"]
+colors = PackedColorArray(1, 1, 1, 0.8901961, 0.52, 0.52, 0.52, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ivag"]
+shading_mode = 2
+albedo_color = Color(0.9454238, 0.5966519, 0.22076905, 1)
+emission_enabled = true
+emission = Color(0.9351382, 0.49501008, 0.14042386, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_tyae8"]
+material = SubResource("StandardMaterial3D_3ivag")
+radius = 0.05
+height = 0.1
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="Curve_pttnk"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.99999, 0.57259953), 0.0, 0.0, 0, 0, Vector2(1, 0.5960188), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyae8"]
+transparency = 1
+shading_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.19793725, 0.19793725, 0.19793719, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_qdyp4"]
+material = SubResource("StandardMaterial3D_tyae8")
+radius = 0.08
+height = 0.16
+radial_segments = 6
+rings = 3
+
+[node name="volcano" type="Node3D" unique_id=1874810459]
+script = ExtResource("1_22ag7")
+caldera_mat = ExtResource("2_qdyp4")
+plate_mat = ExtResource("3_qdyp4")
+rot = 1
+
+[node name="badge" parent="." unique_id=718648195 instance=ExtResource("4_eergr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11230469, 0.5644531, -0.47753906)
+
+[node name="visual" type="Node3D" parent="." unique_id=1842427702]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="vulcano" parent="visual" unique_id=903822643 instance=ExtResource("1_4ih1g")]
+
+[node name="lava_plate" parent="visual/vulcano" index="0" unique_id=974382975]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 1, -0.027, 0)
+surface_material_override/1 = ExtResource("3_qdyp4")
+
+[node name="volcano" parent="visual/vulcano" index="1" unique_id=1341341816]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+surface_material_override/1 = ExtResource("2_qdyp4")
+
+[node name="debug" type="Node3D" parent="visual" unique_id=777574828]
+
+[node name="plate" parent="visual/debug" unique_id=1263424093 instance=ExtResource("2_22ag7")]
+type = 16
+
+[node name="plate2" parent="visual/debug" unique_id=1331494891 instance=ExtResource("2_22ag7")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 1, 0, 0)
+type = 5
+
+[node name="smoke" type="CPUParticles3D" parent="visual" unique_id=104454693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56451416, 0)
+amount = 20
+lifetime = 2.5
+preprocess = 2.0
+mesh = SubResource("SphereMesh_s6rer")
+emission_shape = 3
+emission_box_extents = Vector3(0.15, 0, 0.15)
+direction = Vector3(0, 1, 0)
+spread = 12.0
+gravity = Vector3(0.15, 0.2, 0)
+initial_velocity_min = 0.25
+initial_velocity_max = 0.5
+scale_amount_curve = SubResource("Curve_3ivag")
+color_ramp = SubResource("Gradient_pttnk")
+
+[node name="lava_bomb" type="CPUParticles3D" parent="visual" unique_id=147736076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5216522, 0)
+amount = 30
+lifetime = 0.77
+explosiveness = 0.93
+mesh = SubResource("SphereMesh_tyae8")
+direction = Vector3(0.29, 0.55, 0)
+spread = 18.0
+initial_velocity_min = 3.2
+initial_velocity_max = 3.6
+scale_amount_curve = SubResource("Curve_pttnk")
+
+[node name="ash_cloud" type="CPUParticles3D" parent="visual" unique_id=555359021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56451416, 0)
+lifetime = 0.77
+preprocess = 2.0
+explosiveness = 0.9
+mesh = SubResource("SphereMesh_qdyp4")
+emission_shape = 3
+emission_box_extents = Vector3(0.15, 0, 0.15)
+direction = Vector3(0, 1, 0)
+spread = 35.0
+gravity = Vector3(0.15, 0.2, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 1.5
+scale_amount_curve = SubResource("Curve_3ivag")
+color_ramp = SubResource("Gradient_pttnk")
+
+[editable path="visual/vulcano"]
