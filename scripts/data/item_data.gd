@@ -50,28 +50,37 @@ enum TYPE {
 
 @export var rot:int = 0
 
-func isFeature()->bool:
+@export var props:Dictionary
+
+func is_feature()->bool:
   return type >= TYPE.SPAWN
 
-func isPlate()->bool:
+func is_plate()->bool:
   return type >= TYPE.PLATE_0000 and type <= TYPE.ROCK_1111
 
-func isFixed()->bool:
+func is_fixed()->bool:
   return type >= TYPE.ROCK_0000 and type <= TYPE.ROCK_1111
 
-func getPathMask()->int:
+func get_prop(name:StringName, default:Variant)->Variant:
+  return props.get(name, default) if props else default
+
+func get_path_mask()->int:
   return type & 0x000f
 
 func to_json()->Dictionary:
-  return {
+  var ret = {
     't': type,
     'i': id,
     'r': rot
   }
+  if props:
+    ret.p = props
+  return ret
 
 static func from_json(obj:Dictionary)->ItemData:
   var ret:ItemData = ItemData.new()
   ret.type = obj['t']
   ret.id = obj['i']
   ret.rot = obj['r']
+  ret.props = obj.get('p', null)
   return ret

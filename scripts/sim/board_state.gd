@@ -1,40 +1,54 @@
 extends RefCounted
 class_name BoardState
 
-enum ChangeType { MOVE, ADD, DELETE, SUBDUCT, TICK, ERRUPT }
+enum ChangeType {
+  MOVE,
+  ADD,    # add spare plate
+  DELETE, # move to spare plate
+  CREATE, # create a new plate (volcano)
+  ERASE,  # erase a plate (volcano)
+  SUBDUCT, TICK, ERUPT }
 
 enum PawnType { DINO, TREX }
-
-enum FeatureType { GEYSER }
 
 enum Event { NONE = 0, WIN, FAIL_TREX, FAIL_LAVA, FAIL_METEOR, FAIL_VULCANO, FAIL_RAPTOR, FAIL_GEYSER }
 
 class PathCell extends RefCounted:
   var id:int
+  var data:ItemData
   var mask:int
   var fixed:bool
-  func _init(p_id:int, p_mask:int, p_fixed:bool):
-    id = p_id
-    mask = p_mask
-    fixed = p_fixed
+
+  func _init(p_data:ItemData):
+    data = p_data
+    id = p_data.id
+    mask = Global.rotate_mask(p_data.get_path_mask(), p_data.rot)
+    fixed = p_data.is_fixed()
 
   func _to_string() -> String:
-    return '[%d](m:%s, f:%s)' % [id, Global.format_mask(mask), fixed]
+    return '[%d](m:%s, f:%s)' % [data.id, Global.format_mask(mask), fixed]
 
 class Feat extends RefCounted:
-  var type:FeatureType
+  var type:ItemData.TYPE
   var id:int
+  var dir:int
   var turns_total:int = 3
   var turns_left:int = 3
+  var num_erupted:int = 0
+  var deadly:bool = false
 
-  func _init(p_id:int, p_type:FeatureType):
-    id = p_id
-    type = p_type
+  func _init(d:ItemData):
+    id = d.id
+    type = d.type
+    dir = d.rot
+    turns_total = d.get_prop(&'tt', 3)
+    turns_left = d.get_prop(&'tl', turns_total)
 
 class Pawn extends RefCounted:
   var type:PawnType
   var id:int
   var dir:int
+  var dead:bool
 
   func _init(p_id:int, p_type:PawnType, p_dir:int):
     id = p_id
@@ -67,6 +81,9 @@ class Change extends RefCounted:
 # step counter
 var num_moves = 0
 
+# next id for new plates
+var next_item_id:int = 0
+
 # [position, cell]
 var cells:Dictionary[Vector2i, PathCell]
 
@@ -93,13 +110,11 @@ func init(data:LevelData)->void:
   _init_board(data)
   _init_inputs()
 
-func _get_mask(d:ItemData)->int:
-  return Global.rotate_mask(d.getPathMask(), d.rot)
-
 func _init_board(data:LevelData)->void:
+  next_item_id = data.max_id + 1
   for pos:Vector2i in data.plates:
     var d:ItemData = data.plates[pos]
-    cells[pos] = PathCell.new(d.id, _get_mask(d), d.isFixed())
+    cells[pos] = PathCell.new(d)
 
   for pos:Vector2i in data.features:
     var d:ItemData = data.features[pos]
@@ -110,14 +125,17 @@ func _init_board(data:LevelData)->void:
     elif d.type == ItemData.TYPE.EXIT:
       goal = pos
     elif d.type == ItemData.TYPE.GEYSER:
-      features[pos] = Feat.new(d.id, FeatureType.GEYSER)
+      features[pos] = Feat.new(d)
+    elif d.type == ItemData.TYPE.VOLCANO:
+      # place the feature at the target plate's location
+      features[pos + Global.DIRS[d.rot]] = Feat.new(d)
 
   for d:ItemData in data.spares:
-    spares.append(PathCell.new(d.id, _get_mask(d), false))
+    spares.append(PathCell.new(d))
 
 func get_geyser(pos:Vector2i)->Feat:
   var f:Feat = features.get(pos)
-  return f if f and f.type == FeatureType.GEYSER else null
+  return f if f and f.type == ItemData.TYPE.GEYSER else null
 
 func _init_inputs()->void:
   for pos:Vector2i in cells:
@@ -131,6 +149,20 @@ func _init_inputs()->void:
         while cells.has(stop) and not cells.get(stop).fixed:
           stop -= d
         stops[p] = stop
+  # add outputs for volcanos
+  for pos:Vector2i in features:
+    var f:Feat = features[pos]
+    if f.type == ItemData.TYPE.VOLCANO:
+      var d:Vector2i = Global.DIRS[f.dir]
+      var stop:Vector2i = pos
+      while cells.has(stop) and not cells.get(stop).fixed:
+        stop += d
+      # the virtual input is from under the volcano
+      inputs[pos - d] = f.dir
+      stops[pos - d] = stop
+      # remove potential plate below vulcano
+      cells.erase(pos - d)
+
   inputs.make_read_only()
   stops.make_read_only()
 
@@ -142,19 +174,21 @@ func duplicate()->BoardState:
   out.inputs = inputs # todo, incase we allow modifying inputs
   out.stops = stops
   out.goal = goal
-  out.features = features.duplicate()
+  out.features = features.duplicate() # todo: properly duplicate features
   out.num_moves = num_moves + 1
+  out.next_item_id = next_item_id
   return out
 
 func rotate_spare(d:int)->PathCell:
   var c:PathCell = spares[0]
   var m:int = c.mask
-  spares[0] = PathCell.new(c.id, Global.rotate_mask(c.mask, d), c.fixed)
+  c.mask = Global.rotate_mask(c.mask, d)
   prints('rotate spare %d: %s -> %s' % [d, Global.format_mask(m), Global.format_mask(c.mask)])
   return spares[0]
 
 # shifts the plates and generates a new board state
-func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
+# if new_plate is set, it doesn't use the spares
+func shift_plates(out:BoardState, pos:Vector2i, new_plate:PathCell = null)->Array[Change]:
   # assume all inputs are already correctly calculated so every input is valid
   var changes:Array[Change] = []
   var d:int = inputs[pos]
@@ -164,15 +198,20 @@ func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
   var saved_by_hop:Change = null
   while p != pos:
     var prev := p - dir
-    var prev_cell:PathCell = cells.get(prev)
-    var prev_rider:Pawn = pawns.get(prev)
+    var prev_cell:PathCell = out.cells.get(prev)
+    var prev_rider:Pawn = out.pawns.get(prev)
     out.pawns.erase(prev)
     if prev_cell == null:
-      prev_cell = out.spares.pop_front()
-      changes.append(Change.new(ChangeType.ADD, p, d, prev_cell, null))
+      if new_plate:
+        prev_cell = new_plate
+        changes.append(Change.new(ChangeType.ADD, p, d, prev_cell, null))     # remember that order is reversed
+        changes.append(Change.new(ChangeType.CREATE, p, d, prev_cell, null))
+      else:
+        prev_cell = out.spares.pop_front()
+        changes.append(Change.new(ChangeType.ADD, p, d, prev_cell, null))
       out.cells[p] = prev_cell
     else:
-      var cell:PathCell = cells.get(p)
+      var cell:PathCell = out.cells.get(p)
       if cell and not cell.fixed:
         changes.append(Change.new(ChangeType.MOVE, p, d, prev_cell, prev_rider))
         out.cells[p] = prev_cell
@@ -189,14 +228,20 @@ func shift_plates(out:BoardState, pos:Vector2i)->Array[Change]:
           else:
             out.pawns[p] = prev_rider
       elif cell:
+        if new_plate:
+          changes.append(Change.new(ChangeType.ERASE, p, d, prev_cell, null))
+        else:
+          out.spares.append(prev_cell)
         changes.append(Change.new(ChangeType.SUBDUCT, p, d, prev_cell, prev_rider))
-        out.spares.append(prev_cell)
         if prev_rider:
           changes[-1].rider_hop = 1
           out.pawns[prev] = prev_rider
       else:
+        if new_plate:
+          changes.append(Change.new(ChangeType.ERASE, p, d, prev_cell, null))
+        else:
+          out.spares.append(prev_cell)
         changes.append(Change.new(ChangeType.DELETE, p, d, prev_cell, prev_rider))
-        out.spares.append(prev_cell)
         if prev_rider:
           if prev_rider.type == PawnType.DINO:
             out.final_event = Event.FAIL_LAVA
@@ -227,6 +272,11 @@ func _get_pawn_step(pos:Vector2i, p:Pawn)->Change:
       # only allow id pawn is TREX and other is DINO
       if not (np.type == PawnType.DINO and p.type == PawnType.TREX):
         continue
+    # check id the next cell is deadly
+    var f:Feat = features.get(new_pos)
+    if f and f.deadly and p.type == PawnType.TREX:
+      continue
+
     # check if this cell has an exit in this direction
     var c:PathCell = cells[pos]
     if c.mask & Global.PATH_MASK[dir] == 0:
@@ -257,6 +307,11 @@ func move_pawns(out:BoardState)->Array[Change]:
         if out.pawns.has(ps.pos):
           out.final_event = Event.FAIL_TREX
           return steps
+        var f:Feat = out.features.get(ps.pos)
+        if f and f.deadly:
+          p.dead = true
+          out.final_event = Event.FAIL_VULCANO
+          return steps
         out.pawns.erase(pos)
         out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)
         if ps.pos == goal:
@@ -279,18 +334,47 @@ func tick_environment(out:BoardState)->Array[Change]:
   var steps:Array[Change] = []
   for pos:Vector2i in features:
     var f:Feat = features[pos]
-    if f.type == FeatureType.GEYSER:
+    if f.type == ItemData.TYPE.GEYSER:
       var c:Change = Change.new(ChangeType.TICK, pos, f.id, null, null)
       c.feat = f
       steps.append(c)
       f.turns_left -= 1
       if f.turns_left == 0:
         f.turns_left = f.turns_total
-        c.type = ChangeType.ERRUPT
+        c.type = ChangeType.ERUPT
         c.rider = out.pawns.get(pos)
         if c.rider:
           out.pawns.erase(pos)
           if c.rider.type == PawnType.DINO:
             out.final_event = Event.FAIL_GEYSER
+
+    if f.type == ItemData.TYPE.VOLCANO:
+      var c:Change = Change.new(ChangeType.TICK, pos, f.id, null, null)
+      c.feat = f
+      steps.append(c)
+      f.turns_left -= 1
+      if f.turns_left == 0:
+        f.turns_left = f.turns_total
+        f.deadly = true
+        f.num_erupted += 1
+        c.type = ChangeType.ERUPT
+        c.rider = out.pawns.get(pos)
+        if c.rider:
+          out.pawns.erase(pos)
+          c.rider.dead = true
+          if c.rider.type == PawnType.DINO:
+            out.final_event = Event.FAIL_VULCANO
+
+        # shift plates
+        var new_data:ItemData = ItemData.new()
+        new_data.id = out.next_item_id
+        new_data.type = ItemData.TYPE.PLATE_1111
+        new_data.rot = 0
+        out.next_item_id += 1
+        var new_plate:PathCell = PathCell.new(new_data)
+        # need to push in from under the volcano
+        steps.append_array(shift_plates(out, pos- Global.DIRS[f.dir], new_plate))
+      else:
+        f.deadly = false
 
   return steps

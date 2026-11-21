@@ -18,6 +18,7 @@ var editor_level:LevelData
 
 
 func get_next_level()->LevelData:
+  return WORLD_01.levels[-1]
   for lvl:LevelData in WORLD_01.levels:
     if save_file.get_level_best(lvl.level_id) == 0:
       # never sovled

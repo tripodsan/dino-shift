@@ -87,12 +87,12 @@ func _unhandled_input(event: InputEvent) -> void:
     var d:ItemData = cursor_meta.duplicate()
     d.id = next_level_data_id
     if SPARE_RECT.has_point(cursor_pos):
-      if not d.isPlate() or d.isFixed():
+      if not d.is_plate() or d.is_fixed():
         return
       level_data.spares.append(d)
       cursor_node.reparent(board) # todo: move to board?
       _spares[cursor_pos] = d
-    elif d.isPlate():
+    elif d.is_plate():
       board.add_plate(d.id, cursor_node)
       level_data.plates[cursor_pos] = d
     else:
@@ -115,7 +115,7 @@ func _unhandled_input(event: InputEvent) -> void:
       var d:ItemData = level_lut.get(cursor_pos)
       level_lut.erase(cursor_pos)
       _mark_modified()
-      if d.isPlate():
+      if d.is_plate():
         board.delete_plate(d.id)
       else:
         board.delete_feature(d.id)
@@ -162,7 +162,7 @@ func _on_item_list_item_selected(index: int) -> void:
     cursor_node = null
   cursor_meta = meta
   if not cursor_node:
-    if cursor_meta.isFeature():
+    if cursor_meta.is_feature():
       cursor_node = board.create_feature_node(cursor_pos, cursor_meta)
       cursor_node.hide()
       _enter_feature_mode()

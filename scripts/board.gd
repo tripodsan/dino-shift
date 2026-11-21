@@ -64,7 +64,7 @@ func get_features()->Array[Feature]:
   return _features_cache.values()
 
 func get_item_by_data(d:ItemData)->Item:
-  if d.isPlate():
+  if d.is_plate():
     return _plates_cache.get(d.id)
   return _features_cache.get(d.id)
 
@@ -83,6 +83,10 @@ func create_feature_node(pos:Vector2i, d:ItemData)->Feature:
   f.type = d.type
   f.id = d.id
   f.editor_mode = level_editor_mode
+  # todo: should probably done via the board_state
+  if d.type == ItemData.TYPE.GEYSER or d.type == ItemData.TYPE.VOLCANO:
+    f.turns_total = d.get_prop(&'tt', 3)
+    f.turns_left = d.get_prop(&'tl', f.turns_total)
   return f
 
 func load_level(data:LevelData)->void:
