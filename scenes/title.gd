@@ -6,7 +6,10 @@ func _ready() -> void:
     ctl.grab_focus()
 
 func _on_btn_start_pressed() -> void:
-  GameController.start_game()
+  if GameController.current_level == null:
+    GameController.start_game()
+  else:
+    GameController.show_level_select()
 
 func _on_btn_exit_pressed() -> void:
   GameController.exit_game()

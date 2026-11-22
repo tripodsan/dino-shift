@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://ba6djjrm5dgyo"]
+
+[ext_resource type="Theme" uid="uid://ygvn5vjy8hfv" path="res://title_theme.tres" id="1_r77uv"]
+[ext_resource type="Script" uid="uid://srvy281ny0ef" path="res://scripts/ui/level_select.gd" id="2_2epne"]
+[ext_resource type="PackedScene" uid="uid://yiyncp13yg6f" path="res://scripts/ui/level_select_item.tscn" id="2_p0wlc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hqkmm"]
+
+[node name="level_select" type="Control" unique_id=244116009]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_r77uv")
+script = ExtResource("2_2epne")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=70397865]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.52156866, 0.5019608, 0.3019608, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1461755557]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=709614735]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1512842697]
+layout_mode = 2
+theme_override_constants/separation = 57
+theme_override_styles/separator = SubResource("StyleBoxEmpty_hqkmm")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=536255514]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9935295, 0.7251468, 0.3046738, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.0627451)
+theme_override_constants/shadow_offset_x = -5
+theme_override_constants/shadow_offset_y = 10
+theme_override_font_sizes/font_size = 162
+text = "Select Level"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=167101631]
+layout_mode = 2
+theme_override_constants/separation = 60
+theme_override_styles/separator = SubResource("StyleBoxEmpty_hqkmm")
+
+[node name="levels" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=797307572]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 32
+columns = 4
+
+[node name="lvl_01" parent="MarginContainer/VBoxContainer/levels" unique_id=855799026 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_02" parent="MarginContainer/VBoxContainer/levels" unique_id=1678170275 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_03" parent="MarginContainer/VBoxContainer/levels" unique_id=1938198821 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_04" parent="MarginContainer/VBoxContainer/levels" unique_id=1890545501 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_05" parent="MarginContainer/VBoxContainer/levels" unique_id=1663283446 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_06" parent="MarginContainer/VBoxContainer/levels" unique_id=988951986 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_07" parent="MarginContainer/VBoxContainer/levels" unique_id=499904306 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_08" parent="MarginContainer/VBoxContainer/levels" unique_id=1958811446 instance=ExtResource("2_p0wlc")]
+layout_mode = 2

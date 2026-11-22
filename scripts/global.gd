@@ -11,7 +11,7 @@ const PATH_MASK := [1, 2, 4, 8]
 
 const ANIM_SPEED := 0.25
 
-func clear_children(parent:Node3D)->void:
+func clear_children(parent:Node)->void:
   for n:Node in parent.get_children():
     parent.remove_child(n)
     n.queue_free()

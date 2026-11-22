@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://yiyncp13yg6f"]
+
+[ext_resource type="Script" uid="uid://c4mtagvilgei7" path="res://scripts/ui/level_select_item.gd" id="1_es6rt"]
+[ext_resource type="Theme" uid="uid://ygvn5vjy8hfv" path="res://title_theme.tres" id="1_vmjtl"]
+[ext_resource type="Texture2D" uid="uid://bijwyycw7241f" path="res://assets/star_filled.png" id="2_vmjtl"]
+[ext_resource type="Texture2D" uid="uid://bnn3d8k72gns2" path="res://assets/star_empty.png" id="3_nxmbw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ogic"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.1, 0.1, 0.1, 0.34901962)
+draw_center = false
+border_color = Color(0.9935295, 0.7251468, 0.3046738, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hqkmm"]
+
+[node name="level_select_item" type="MarginContainer" unique_id=855799026]
+theme = ExtResource("1_vmjtl")
+script = ExtResource("1_es6rt")
+
+[node name="container" type="PanelContainer" parent="." unique_id=930076632]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ogic")
+
+[node name="vbox" type="VBoxContainer" parent="container" unique_id=1899332871]
+layout_mode = 2
+
+[node name="btn_number" type="Button" parent="container/vbox" unique_id=870458959]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.9935295, 0.7251468, 0.3046738, 1)
+disabled = true
+text = "01"
+
+[node name="HSeparator" type="HSeparator" parent="container/vbox" unique_id=1944560360]
+layout_mode = 2
+theme_override_constants/separation = 15
+theme_override_styles/separator = SubResource("StyleBoxEmpty_hqkmm")
+
+[node name="stars" type="HBoxContainer" parent="container/vbox" unique_id=953485278]
+layout_mode = 2
+
+[node name="sf0" type="TextureRect" parent="container/vbox/stars" unique_id=950054306]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_vmjtl")
+
+[node name="se0" type="TextureRect" parent="container/vbox/stars" unique_id=1822906547]
+layout_mode = 2
+texture = ExtResource("3_nxmbw")
+
+[node name="sf1" type="TextureRect" parent="container/vbox/stars" unique_id=57530897]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_vmjtl")
+
+[node name="se1" type="TextureRect" parent="container/vbox/stars" unique_id=326761472]
+layout_mode = 2
+texture = ExtResource("3_nxmbw")
+
+[node name="sf2" type="TextureRect" parent="container/vbox/stars" unique_id=1430116325]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_vmjtl")
+
+[node name="se2" type="TextureRect" parent="container/vbox/stars" unique_id=1812730772]
+layout_mode = 2
+texture = ExtResource("3_nxmbw")
+
+[connection signal="pressed" from="container/vbox/btn_number" to="." method="_on_btn_number_pressed"]

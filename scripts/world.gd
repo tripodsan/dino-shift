@@ -16,7 +16,7 @@ func _ready() -> void:
   if GameController.editor_level:
     level_data = GameController.editor_level
   else:
-    level_data = GameController.get_next_level()
+    level_data = GameController.current_level
   load_level.call_deferred()
 
 func load_level()->void:
@@ -42,7 +42,7 @@ func restart_level():
   level.reset()
 
 func next_level()->bool:
-  level_data = GameController.WORLD_01.next_after(level_data)
+  level_data = GameController.advance_level()
   if level_data == null:
     return false
   sim.init(level_data)

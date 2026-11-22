@@ -1,6 +1,7 @@
 extends Node
 
 var scn_title = preload('res://scenes/title.tscn')
+var scn_level_select = preload('res://scenes/level_select.tscn')
 var scn_game = preload('res://scenes/game.tscn')
 var scn_edit = preload('res://scenes/editor/level_editor.scn')
 
@@ -16,19 +17,30 @@ func _ready() -> void:
 # level editor hack
 var editor_level:LevelData
 
+# current level
+var current_level:LevelData = null
 
-func get_next_level()->LevelData:
-  return WORLD_01.levels[-1]
+func _find_next_level()->LevelData:
   for lvl:LevelData in WORLD_01.levels:
     if save_file.get_level_best(lvl.level_id) == 0:
       # never sovled
       return lvl
-  # no more levels... return first one
-  return WORLD_01.levels[4]
+  return WORLD_01.levels[0]
 
+func advance_level()->LevelData:
+  current_level = WORLD_01.next_after(current_level)
+  return current_level
 
-func start_game():
+func get_level_infos()->Array[LevelList.Info]:
+  return WORLD_01.get_level_infos(save_file)
+
+func start_game(lvl:LevelData = null):
+  if not lvl: lvl = _find_next_level()
+  current_level = lvl
   get_tree().change_scene_to_packed(scn_game)
+
+func show_level_select():
+  get_tree().change_scene_to_packed(scn_level_select)
 
 func show_title():
   get_tree().change_scene_to_packed(scn_title)
