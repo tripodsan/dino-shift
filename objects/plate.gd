@@ -46,7 +46,8 @@ func _ready() -> void:
     n.position = Vector3(0, -0.25, 0)
     n.scale = Vector3(0.95, 1.0, 0.95)
     if n.name.ends_with('_cracked'):
-      n.material_overlay = crack_material
+      n.material_overlay = null
+      n.set_surface_override_material(1, crack_material)
   _update_visual()
 
 func set_rot_animated(r:int, tween = null)->Tween:

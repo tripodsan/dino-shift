@@ -1,31 +1,35 @@
-// glowing geyser cracks, drawn as a NEXT PASS on the plates' own materials.
-// The crack faces are modelled in Blender and tagged in UV2 ("CrackMask"):
-//   UV2 = (-1, -1)  not a crack
-//   UV2.x = 0 on the strip outline, 1 on its centre line
-//   UV2.y = 0 at the vent ... 1 at the crack tips
 shader_type spatial;
-render_mode unshaded, blend_mix, depth_draw_never, cull_back, shadows_disabled;
 
-uniform float crack_glow : hint_range(0.0, 1.0) = 1.0;
+uniform float plate_top_y = 0.3;
+uniform float plate_half = 0.7;
+uniform float glow_depth = 0.12;
+uniform float glow_start = 0.3;
 
-uniform vec3 rim_color : source_color = vec3(0.9, 0.25, 0.03);
-uniform vec3 hot_color : source_color = vec3(1.0, 0.95, 0.75);
-uniform float emission_boost = 2.5;
+uniform vec3 wall_color : source_color = vec3(0.10, 0.06, 0.05);
+uniform vec3 warm_color : source_color = vec3(1.0, 0.35, 0.05);
+uniform vec3 hot_color : source_color = vec3(1.0, 0.9, 0.7);
+uniform float emission_strength = 3.0;
 uniform float pulse_speed = 6.0;
 uniform float pulse_amount = 0.25;
+uniform float pulse_spread = 4.0;
+
+varying vec3 model_pos;
+
+void vertex() {
+  model_pos = VERTEX;  // model space, before the instance/world transform
+}
 
 void fragment() {
-  float g = crack_glow;
-  vec2 m = UV2;
-  if (g <= 0.001 || m.x < -0.5) {
-    discard;
-  }
+  float depth_top = plate_top_y - model_pos.y;
+  float depth_side = plate_half - max(abs(model_pos.x), abs(model_pos.z));
+  float depth = max(min(depth_top, depth_side), 0.0);
+  float heat = smoothstep(glow_start, 1.0, depth / glow_depth);
 
-  // Hot centre line, orange outline; hotter overall as g rises
-  float core = smoothstep(0.2, 1.0, m.x);
-  float pulse = 1.0 + sin(TIME * pulse_speed - m.y * 4.0) * pulse_amount * g;
-  vec3 hot = mix(rim_color, hot_color, g * g) * mix(1.2, emission_boost, g);
-  vec3 col = mix(rim_color * 1.2, hot, core) * pulse;
+  // Pulse travels outward from the plate centre along the cracks
+  float r = length(model_pos.xz);
+  float pulse = 1.0 + sin(TIME * pulse_speed - r * pulse_spread) * pulse_amount;
 
-  ALBEDO = col;
+  ALBEDO = wall_color;
+  ROUGHNESS = 1.0;
+  EMISSION = mix(warm_color, hot_color, heat * heat) * heat * emission_strength * pulse;
 }
