@@ -323,10 +323,13 @@ func deselect_arrow(_arrow:Arrow)->void:
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
   sp.visible = false
 
-func submit_selected()->void:
+func submit_spare()->void:
   if selected_arrow:
     @warning_ignore('narrowing_conversion')
     perform_move(Vector2i(selected_arrow.position.x, selected_arrow.position.z), false)
+
+func move_spare(dir:int)->void:
+  return
 
 
 func _notify_spare_change()->void:

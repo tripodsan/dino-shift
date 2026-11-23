@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://lpfbq3kmqox8"]
+
+[ext_resource type="Script" uid="uid://ffh373f6hv3x" path="res://develop/move_spare_test.gd" id="1_7xrjc"]
+[ext_resource type="Texture2D" uid="uid://bijwyycw7241f" path="res://assets/star_filled.png" id="1_ut7yc"]
+
+[node name="test" type="Node2D" unique_id=576670878]
+script = ExtResource("1_7xrjc")
+
+[node name="Sprite2D10" type="Sprite2D" parent="." unique_id=691885417]
+position = Vector2(32, 32)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1724203167]
+position = Vector2(288, 352)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=237994581]
+position = Vector2(352, 352)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1160224986]
+position = Vector2(416, 288)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=377081833]
+position = Vector2(416, 224)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1306160780]
+position = Vector2(224, 352)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=850230814]
+position = Vector2(160, 288)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D7" type="Sprite2D" parent="." unique_id=706043335]
+position = Vector2(544, 288)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D8" type="Sprite2D" parent="." unique_id=1504763817]
+position = Vector2(288, 224)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D9" type="Sprite2D" parent="." unique_id=64433242]
+position = Vector2(224, 160)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D11" type="Sprite2D" parent="." unique_id=1519432665]
+position = Vector2(352, 96)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D12" type="Sprite2D" parent="." unique_id=1201030873]
+position = Vector2(536, 96)
+texture = ExtResource("1_ut7yc")
+
+[node name="Sprite2D13" type="Sprite2D" parent="." unique_id=1224765268]
+position = Vector2(608, 160)
+texture = ExtResource("1_ut7yc")

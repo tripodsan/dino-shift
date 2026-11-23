@@ -37,7 +37,15 @@ func _unhandled_input(event):
   elif event.is_action_pressed("skip"):
     game_skip()
   elif event.is_action_pressed("submit"):
-    level.submit_selected()
+    level.submit_spare()
+  elif event.is_action_pressed('plate_left'):
+    level.move_spare(2)
+  elif event.is_action_pressed('plate_right'):
+    level.move_spare(0)
+  elif event.is_action_pressed('plate_up'):
+    level.move_spare(3)
+  elif event.is_action_pressed('plate_down'):
+    level.move_spare(1)
 
 func game_skip():
   level.perform_move(Vector2i.ZERO, true)
