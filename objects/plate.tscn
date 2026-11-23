@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1j7ouxlmj77r" path="res://objects/plate.gd" id="1_t7dlw"]
 [ext_resource type="Shader" uid="uid://ddv8abkojjhmk" path="res://shader/plate_cracks.gdshader" id="2_tuaiq"]
+[ext_resource type="Material" uid="uid://cwr0ap6pq0pyt" path="res://objects/plate_preview.material" id="3_hb2ih"]
 [ext_resource type="PackedScene" uid="uid://dhmmp7vkhxbqk" path="res://models/plates.glb" id="4_hb2ih"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fi3ro"]
@@ -28,7 +29,8 @@ monitoring = false
 monitorable = false
 script = ExtResource("1_t7dlw")
 crack_material = SubResource("ShaderMaterial_fi3ro")
-type = 48
+preview_material = ExtResource("3_hb2ih")
+type = 3
 
 [node name="body" type="Node3D" parent="." unique_id=1844735142]
 
@@ -55,7 +57,6 @@ surface_material_override/1 = SubResource("ShaderMaterial_fi3ro")
 
 [node name="plate_0011" parent="body/plates" index="4" unique_id=1172736855]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
-visible = false
 
 [node name="plate_0011_cracked" parent="body/plates" index="5" unique_id=1177835015]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
@@ -95,6 +96,7 @@ visible = false
 
 [node name="rock_0000_cracked" parent="body/plates" index="13" unique_id=1400760727]
 transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.25, 0)
+visible = false
 surface_material_override/1 = SubResource("ShaderMaterial_fi3ro")
 
 [node name="rock_0001" parent="body/plates" index="14" unique_id=1096440182]

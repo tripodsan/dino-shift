@@ -103,6 +103,7 @@ func _move_plates(changes:Array[BoardState.Change], step:LevelSim.Step):
       var sp:Vector2i = c.pos - Global.DIRS[c.dir]
       p.position = Vector3i(sp.x, 0, sp.y)
       p.visible = true
+      p.plate_preview = false
       _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
 
     elif c.type == BoardState.ChangeType.CREATE:
@@ -310,9 +311,9 @@ func _on_arrow_hover_enter(arrow:Arrow)->void:
   selected_arrow = arrow
   if _tween and _tween.is_running(): return
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
-
   sp.position = Vector3(arrow.position.x, 0, arrow.position.z)
   sp.visible = true
+  sp.plate_preview = true
 
 func _on_arrow_hover_exit(_arrow:Arrow)->void:
   selected_arrow = null
