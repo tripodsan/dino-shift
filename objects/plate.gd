@@ -37,9 +37,6 @@ class_name Plate
 # ShaderMaterial for the preview overlay
 @export var preview_material: ShaderMaterial
 
-signal hover_enter()
-signal hover_exit()
-
 var _visible_node:MeshInstance3D = null
 
 @export var plate_preview:bool = false:
@@ -105,9 +102,3 @@ func _update_visual()->void:
 
 func enable_hover(enable:bool)->void:
   collision.disabled = not enable
-
-func _on_mouse_entered() -> void:
-  hover_enter.emit()
-
-func _on_mouse_exited() -> void:
-  hover_exit.emit()

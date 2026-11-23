@@ -18,22 +18,26 @@ func _ready() -> void:
   else:
     level_data = GameController.current_level
   load_level.call_deferred()
+  # todo - looks weird
+  level.level_completed.connect(level_completed.emit)
+  level.level_failed.connect(level_failed.emit)
+  level.arrow_hover_enter.connect(_on_arrow_hover_enter)
+  level.arrow_hover_exit.connect(_on_arrow_hover_exit)
 
 func load_level()->void:
   level.spare_changed.connect(_on_spare_changed)
   sim.init(level_data)
   level.init(sim)
-  # todo - looks weird
-  level.level_completed.connect(level_completed.emit)
-  level.level_failed.connect(level_failed.emit)
 
-func _unhandled_key_input(event):
+func _unhandled_input(event):
   if event.is_action_pressed("rotate_left"):
     level.rotate_spare(-1)
   elif event.is_action_pressed("rotate_right"):
     level.rotate_spare(1)
   elif event.is_action_pressed("skip"):
     game_skip()
+  elif event.is_action_pressed("submit"):
+    level.submit_selected()
 
 func game_skip():
   level.perform_move(Vector2i.ZERO, true)
@@ -58,3 +62,9 @@ func _on_btn_rot_ccw_pressed() -> void:
 
 func _on_btn_rot_cw_pressed() -> void:
   level.rotate_spare(1)
+
+func _on_arrow_hover_enter(arrow:Arrow)->void:
+  level.select_arrow(arrow)
+
+func _on_arrow_hover_exit(arrow:Arrow)->void:
+  level.deselect_arrow(arrow)

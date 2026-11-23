@@ -13,6 +13,9 @@ signal level_failed(event:BoardState.Event)
 
 signal spare_changed(p:Plate)
 
+signal arrow_hover_enter(arrow:Arrow)
+signal arrow_hover_exit(arrow:Arrow)
+
 func init(sim:LevelSim) -> void:
   _sim = sim
   board.load_level(_sim.data)
@@ -222,7 +225,7 @@ func _on_move_anim_finished():
     level_failed.emit(_sim.board_state.final_event)
   update_move_indicators()
   if selected_arrow:
-    _on_arrow_hover_enter(selected_arrow)
+    select_arrow(selected_arrow)
   _notify_spare_change()
 
 func rotate_spare(dir:int)->void:
@@ -302,12 +305,11 @@ func add_arrows()->void:
     var arrow:Arrow = scn_arrow.instantiate()
     arrow.position = Vector3(pos.x, 0, pos.y)
     arrow.rotation_degrees.y = -90 * _sim.board_state.inputs[pos]
-    arrow.hover_enter.connect(_on_arrow_hover_enter.bind(arrow))
-    arrow.hover_exit.connect(_on_arrow_hover_exit.bind(arrow))
-    arrow.clicked.connect(_on_arrow_clicked.bind(arrow))
+    arrow.hover_enter.connect(arrow_hover_enter.emit.bind(arrow))
+    arrow.hover_exit.connect(arrow_hover_exit.emit.bind(arrow))
     arrows.add_child(arrow)
 
-func _on_arrow_hover_enter(arrow:Arrow)->void:
+func select_arrow(arrow:Arrow)->void:
   selected_arrow = arrow
   if _tween and _tween.is_running(): return
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
@@ -315,23 +317,17 @@ func _on_arrow_hover_enter(arrow:Arrow)->void:
   sp.visible = true
   sp.plate_preview = true
 
-func _on_arrow_hover_exit(_arrow:Arrow)->void:
+func deselect_arrow(_arrow:Arrow)->void:
   selected_arrow = null
   if _tween and _tween.is_running(): return
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
   sp.visible = false
 
-func _on_arrow_clicked(arrow:Arrow)->void:
-  @warning_ignore('narrowing_conversion')
-  perform_move(Vector2i(arrow.position.x, arrow.position.z), false)
+func submit_selected()->void:
+  if selected_arrow:
+    @warning_ignore('narrowing_conversion')
+    perform_move(Vector2i(selected_arrow.position.x, selected_arrow.position.z), false)
 
-func _on_plate_hover_enter(plate:Plate)->void:
-  @warning_ignore('narrowing_conversion')
-  var pos:Vector2i = Vector2i(plate.position.x, plate.position.z)
-  prints(_sim.board_state.cells.get(pos))
-
-func _on_plate_hover_exit(_plate:Plate)->void:
-  pass
 
 func _notify_spare_change()->void:
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)

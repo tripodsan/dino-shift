@@ -11,7 +11,6 @@ var _reset_position:Vector3
 
 signal hover_enter()
 signal hover_exit()
-signal clicked()
 
 func _ready() -> void:
   _reset_position = shape.position
@@ -32,7 +31,3 @@ func _on_mouse_exited() -> void:
   _hover = false
   _modified = true
   hover_exit.emit()
-
-func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-  if event is InputEventMouseButton and event.is_released():
-    clicked.emit()
