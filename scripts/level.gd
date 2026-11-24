@@ -7,6 +7,8 @@ class_name Level
 
 var _sim:LevelSim
 
+var grid_select:GridSelect = GridSelect.new()
+
 signal level_completed()
 
 signal level_failed(event:BoardState.Event)
@@ -19,6 +21,7 @@ signal arrow_hover_exit(arrow:Arrow)
 func init(sim:LevelSim) -> void:
   _sim = sim
   board.load_level(_sim.data)
+  grid_select = GridSelect.new()
   add_arrows()
   build_terrain()
   update_move_indicators()
@@ -224,8 +227,9 @@ func _on_move_anim_finished():
   elif _sim.board_state.final_event:
     level_failed.emit(_sim.board_state.final_event)
   update_move_indicators()
-  if selected_arrow:
-    select_arrow(selected_arrow)
+  var selected:GridSelect.GSItem = grid_select.get_selected()
+  if selected:
+    _move_spare_plate(selected.pos)
   _notify_spare_change()
 
 func rotate_spare(dir:int)->void:
@@ -287,15 +291,10 @@ func _apply_environment(step:LevelSim.Step)->void:
 
   _move_plates(step.env_moves, step)
 
-
-
-
 # --------------------------------
 # arrows
 
 var scn_arrow := preload('res://objects/arrow.tscn')
-
-var selected_arrow:Arrow
 
 func add_arrows()->void:
   for pos:Vector2i in _sim.board_state.inputs:
@@ -308,29 +307,42 @@ func add_arrows()->void:
     arrow.hover_enter.connect(arrow_hover_enter.emit.bind(arrow))
     arrow.hover_exit.connect(arrow_hover_exit.emit.bind(arrow))
     arrows.add_child(arrow)
+    grid_select.add_item(pos, arrow)
 
 func select_arrow(arrow:Arrow)->void:
-  selected_arrow = arrow
   if _tween and _tween.is_running(): return
+  var prev:GridSelect.GSItem = grid_select.select_obj(arrow)
+  if prev: pass # ??
+  _move_spare_plate(grid_select.get_selected().pos)
+
+func _move_spare_plate(pos:Vector2i)->void:
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
-  sp.position = Vector3(arrow.position.x, 0, arrow.position.z)
+  sp.position = Vector3(pos.x, 0, pos.y)
   sp.visible = true
   sp.plate_preview = true
 
-func deselect_arrow(_arrow:Arrow)->void:
-  selected_arrow = null
+func deselect_arrow(arrow:Arrow)->void:
   if _tween and _tween.is_running(): return
+  var prev:GridSelect.GSItem = grid_select.deselect()
+  if prev.obj != arrow:
+    prints('unexpected')
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
   sp.visible = false
 
 func submit_spare()->void:
-  if selected_arrow:
-    @warning_ignore('narrowing_conversion')
-    perform_move(Vector2i(selected_arrow.position.x, selected_arrow.position.z), false)
+  var selected:GridSelect.GSItem = grid_select.get_selected()
+  if selected:
+    perform_move(selected.pos, false)
 
 func move_spare(dir:int)->void:
-  return
-
+  if _tween and _tween.is_running(): return
+  var selected:GridSelect.GSItem = grid_select.get_selected()
+  if not selected:
+    selected = grid_select.select_first()
+  else:
+    selected = grid_select.select_neighbour(selected, dir)
+  if selected:
+    _move_spare_plate(selected.pos)
 
 func _notify_spare_change()->void:
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
