@@ -14,9 +14,9 @@ signal spare_changed(p:Plate)
 
 func _ready() -> void:
   if GameController.editor_level:
-    level_data = GameController.editor_level
+    level_data = GameController.editor_level.duplicate(true)
   else:
-    level_data = GameController.current_level
+    level_data = GameController.current_level.duplicate(true)
   load_level.call_deferred()
   # todo - looks weird
   level.level_completed.connect(level_completed.emit)

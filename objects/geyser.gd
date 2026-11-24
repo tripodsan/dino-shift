@@ -4,7 +4,6 @@ class_name Geysir
 
 @onready var geyser: MeshInstance3D = $visual/geyser
 @onready var badge: NumberBadge = $badge
-signal erupted(cell: Vector3i)
 
 @export var turns_total := 5:
   set(value):

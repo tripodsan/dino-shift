@@ -18,7 +18,7 @@ func _ready() -> void:
   world.level_completed.connect(_on_level_completed)
   world.level_failed.connect(_on_level_failed)
 
-func _unhandled_key_input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
   if event.is_action_pressed('menu'):
     if state == STATE.PLAY:
       show_pause_menu(true)
@@ -75,7 +75,6 @@ func _on_btn_pass_pressed() -> void:
 
 func _on_btn_restart_pressed() -> void:
   restart_level()
-
 
 func _on_btn_menu_pressed() -> void:
   show_pause_menu(true)

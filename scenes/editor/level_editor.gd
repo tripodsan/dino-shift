@@ -129,9 +129,9 @@ func _unhandled_input(event: InputEvent) -> void:
         _spares.erase(cursor_pos)
         board.delete_plate(d.id)
 
-  elif event.is_action_pressed('rotate_left'):
+  elif event.is_action_pressed('rotate_left') and not event is InputEventMouseButton:
     _on_rotate(-1)
-  elif event.is_action_pressed('rotate_right'):
+  elif event.is_action_pressed('rotate_right') and not event is InputEventMouseButton:
     _on_rotate(1)
 
 func _load_spares()->void:

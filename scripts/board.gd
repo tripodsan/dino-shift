@@ -98,7 +98,6 @@ func load_level(data:LevelData)->void:
     _bb_max = _bb_max.max(pos)
     var p := create_plate_node(pos, d)
     add_child(p)
-    p.enable_hover(true)
     assert(not _plates_cache.has(d.id))
     _plates_cache[d.id] = p
   for pos:Vector2i in data.features:

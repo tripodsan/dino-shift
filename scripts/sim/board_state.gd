@@ -366,14 +366,19 @@ func tick_environment(out:BoardState)->Array[Change]:
             out.final_event = Event.FAIL_VULCANO
 
         # shift plates
+        # we cycle the plates
+        var shift_pos:Vector2i = pos - Global.DIRS[f.dir]
+        var last_pos:Vector2i = stops[shift_pos] - Global.DIRS[f.dir]
+        var last:PathCell = out.cells.get(last_pos)
         var new_data:ItemData = ItemData.new()
         new_data.id = out.next_item_id
-        new_data.type = ItemData.TYPE.PLATE_1111
-        new_data.rot = 0
+        new_data.type = last.data.type
+        new_data.rot = last.data.rot
         out.next_item_id += 1
         var new_plate:PathCell = PathCell.new(new_data)
         # need to push in from under the volcano
-        steps.append_array(shift_plates(out, pos- Global.DIRS[f.dir], new_plate))
+        steps.append_array(shift_plates(out, shift_pos, new_plate))
+
       else:
         f.deadly = false
 

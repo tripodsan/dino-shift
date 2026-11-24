@@ -80,7 +80,7 @@ func _move_plates(changes:Array[BoardState.Change], step:LevelSim.Step):
 
     elif c.type == BoardState.ChangeType.DELETE:
       var p:Plate = board.get_plate(c.cell.id)
-      p.enable_hover(false)
+      p.set_cracked(false)
       _tween.parallel().tween_subtween(_create_plate_sink_tween(p, c.pos))
       if c.rider:
         if c.rider_hop > 0:
@@ -92,7 +92,7 @@ func _move_plates(changes:Array[BoardState.Change], step:LevelSim.Step):
 
     elif c.type == BoardState.ChangeType.SUBDUCT:
       var p:Plate = board.get_plate(c.cell.id)
-      p.enable_hover(false)
+      p.set_cracked(false)
       _tween.parallel().tween_subtween(_create_plate_sink_tween(p, c.pos))
       # make subduction plate move a little
       var sp:Plate = _get_plate_at_pos(c.pos, step.state)
@@ -105,12 +105,14 @@ func _move_plates(changes:Array[BoardState.Change], step:LevelSim.Step):
     elif c.type == BoardState.ChangeType.ADD:
       # ensure spare plate is visible and at the correct location
       var p:Plate = board.get_plate(c.cell.id)
-      p.enable_hover(true)
       var sp:Vector2i = c.pos - Global.DIRS[c.dir]
       p.position = Vector3i(sp.x, 0, sp.y)
       p.visible = true
       p.plate_preview = false
       _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+      if _sim.get_geyser(c.pos):
+        _tween.parallel().tween_callback(func (): p.set_cracked(true)).set_delay(MOVE_SPEED)
+
 
     elif c.type == BoardState.ChangeType.CREATE:
       var p:Plate = board.create_plate_node(c.pos, c.cell.data)
@@ -310,9 +312,8 @@ func add_arrows()->void:
     grid_select.add_item(pos, arrow)
 
 func select_arrow(arrow:Arrow)->void:
+  grid_select.select_obj(arrow)
   if _tween and _tween.is_running(): return
-  var prev:GridSelect.GSItem = grid_select.select_obj(arrow)
-  if prev: pass # ??
   _move_spare_plate(grid_select.get_selected().pos)
 
 func _move_spare_plate(pos:Vector2i)->void:
@@ -322,12 +323,11 @@ func _move_spare_plate(pos:Vector2i)->void:
   sp.plate_preview = true
 
 func deselect_arrow(arrow:Arrow)->void:
+  grid_select.deselect()
   if _tween and _tween.is_running(): return
-  var prev:GridSelect.GSItem = grid_select.deselect()
-  if prev.obj != arrow:
-    prints('unexpected')
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
   sp.visible = false
+
 
 func submit_spare()->void:
   var selected:GridSelect.GSItem = grid_select.get_selected()

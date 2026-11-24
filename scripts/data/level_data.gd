@@ -50,19 +50,22 @@ static func from_json(obj:Dictionary)->LevelData:
   for str_pos:String in plates:
     var pos:Vector2i = str_to_var('Vector2i%s' % str_pos)
     ret.plates[pos] = ItemData.from_json(plates[str_pos])
-    ret.max_id = max(ret.max_id, ret.plates[pos].id)
+    ret.plates[pos].id = ret.max_id
+    ret.max_id += 1
   @warning_ignore('shadowed_variable')
   var features:Dictionary = obj.get('features', {})
   for str_pos:String in features:
     var pos:Vector2i = str_to_var('Vector2i%s' % str_pos)
     ret.features[pos] = ItemData.from_json(features[str_pos])
-    ret.max_id = max(ret.max_id, ret.features[pos].id)
+    ret.features[pos].id = ret.max_id
+    ret.max_id += 1
   @warning_ignore('shadowed_variable')
   var spares:Array = obj.get('spares', [])
   for spare_str:Dictionary in spares:
     var spare:ItemData = ItemData.from_json(spare_str)
+    spare.id = ret.max_id
     ret.spares.append(spare)
-    ret.max_id = max(ret.max_id, spare.id)
+    ret.max_id += 1
   return ret
 
 func to_share_string()->String:

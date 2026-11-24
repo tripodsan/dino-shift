@@ -99,6 +99,3 @@ func _update_visual()->void:
       _visible_node.material_overlay = null
       _visible_node.scale = NORMAL_SCALE
       _visible_node.position = NORMAL_POSITION
-
-func enable_hover(enable:bool)->void:
-  collision.disabled = not enable

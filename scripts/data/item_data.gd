@@ -82,5 +82,6 @@ static func from_json(obj:Dictionary)->ItemData:
   ret.type = obj['t']
   ret.id = obj['i']
   ret.rot = obj['r']
-  ret.props = obj.get('p', null)
+  if obj.has('p'):
+    ret.props = obj.get('p')
   return ret

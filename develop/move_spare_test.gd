@@ -21,13 +21,13 @@ func _unhandled_input(event):
     move_spare(1)
 
 func move_spare(d:int)->void:
-  var n:Sprite2D = gs.get_selected()
-  var next:Sprite2D
+  var n:GridSelect.GSItem = gs.get_selected()
+  var next:GridSelect.GSItem
   if not n:
-    next = gs.select_first()
+    n = gs.select_first()
   else:
     next = gs.select_neighbour(n, d)
     if next:
-      n.modulate = Color.WHITE
+      n.obj.modulate = Color.WHITE
   if next:
-    next.modulate = Color.GREEN
+    next.obj.modulate = Color.GREEN

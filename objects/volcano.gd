@@ -16,6 +16,7 @@ class_name Volcano
 @onready var _smoke: CPUParticles3D = $visual/smoke
 @onready var _lava_bomb: CPUParticles3D = $visual/lava_bomb
 @onready var _ash_cloud: CPUParticles3D = $visual/ash_cloud
+@onready var _indicator: Node3D = $visual/indicator
 
 @export var turns_total := 5:
   set(value):
@@ -34,6 +35,9 @@ var _shake_rotation:Quaternion = Quaternion.IDENTITY
 func _ready() -> void:
   if not Engine.is_editor_hint():
     debug.queue_free()
+  if not editor_mode:
+    _indicator.queue_free()
+    _indicator = null
   volcano.set_surface_override_material(1, caldera_mat)
   lava_plate.set_surface_override_material(1, plate_mat)
   lava_plate.hide()
