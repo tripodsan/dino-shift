@@ -18,6 +18,9 @@ signal spare_changed(p:Plate)
 signal arrow_hover_enter(arrow:Arrow)
 signal arrow_hover_exit(arrow:Arrow)
 
+var current_spare_pos:Vector2i = Vector2i.MIN
+var pending_spare_pos:Vector2i = Vector2i.MIN
+
 func init(sim:LevelSim) -> void:
   _sim = sim
   board.load_level(_sim.data)
@@ -230,8 +233,12 @@ func _on_move_anim_finished():
     level_failed.emit(_sim.board_state.final_event)
   update_move_indicators()
   var selected:GridSelect.GSItem = grid_select.get_selected()
+  current_spare_pos = Vector2i.MAX
   if selected:
-    _move_spare_plate(selected.pos)
+    pending_spare_pos = selected.pos
+  else:
+    pending_spare_pos = Vector2i.MIN
+  _update_spare_plate()
   _notify_spare_change()
 
 func rotate_spare(dir:int)->void:
@@ -240,7 +247,7 @@ func rotate_spare(dir:int)->void:
     return
   var s:BoardState.PathCell = _sim.rotate_spare(dir)
   var p:Plate = board.get_plate(s.id)
-  _tween = p.set_rot_animated(p.rot + dir)
+  _tween = p.set_rot_animated(s.data.rot)
   _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
   _notify_spare_change()
 
@@ -294,7 +301,7 @@ func _apply_environment(step:LevelSim.Step)->void:
   _move_plates(step.env_moves, step)
 
 # --------------------------------
-# arrows
+# arrows / spares
 
 var scn_arrow := preload('res://objects/arrow.tscn')
 
@@ -313,21 +320,27 @@ func add_arrows()->void:
 
 func select_arrow(arrow:Arrow)->void:
   grid_select.select_obj(arrow)
-  if _tween and _tween.is_running(): return
-  _move_spare_plate(grid_select.get_selected().pos)
+  pending_spare_pos = grid_select.get_selected().pos
+  _update_spare_plate()
 
-func _move_spare_plate(pos:Vector2i)->void:
-  var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
-  sp.position = Vector3(pos.x, 0, pos.y)
-  sp.visible = true
-  sp.plate_preview = true
-
-func deselect_arrow(arrow:Arrow)->void:
+func deselect_arrow(_arrow:Arrow)->void:
   grid_select.deselect()
-  if _tween and _tween.is_running(): return
-  var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
-  sp.visible = false
+  pending_spare_pos = Vector2i.MIN
 
+func _update_spare_plate()->void:
+  if _tween and _tween.is_running():
+    # when animation is running, don't change the plate
+    return
+  if pending_spare_pos == current_spare_pos:
+    return
+  var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
+  current_spare_pos = pending_spare_pos
+  if current_spare_pos == Vector2i.MIN:
+    sp.visible = false
+  else:
+    sp.position = Vector3(current_spare_pos.x, 0, current_spare_pos.y)
+    sp.visible = true
+    sp.plate_preview = true
 
 func submit_spare()->void:
   var selected:GridSelect.GSItem = grid_select.get_selected()
@@ -342,7 +355,8 @@ func move_spare(dir:int)->void:
   else:
     selected = grid_select.select_neighbour(selected, dir)
   if selected:
-    _move_spare_plate(selected.pos)
+    pending_spare_pos = selected.pos
+    _update_spare_plate()
 
 func _notify_spare_change()->void:
   var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)

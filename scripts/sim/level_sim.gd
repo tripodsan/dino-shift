@@ -34,7 +34,7 @@ class Step extends RefCounted:
   var prev_state:BoardState
   var state:BoardState
 
-func simulate(pos:Vector2i, skip_plates:bool)->Step:
+func compute_next_step(pos:Vector2i, skip_plates:bool)->Step:
   var step:Step = Step.new()
   step.prev_state = board_state
   step.state = board_state.duplicate()
@@ -42,6 +42,10 @@ func simulate(pos:Vector2i, skip_plates:bool)->Step:
     step.plate_moves = board_state.shift_plates(step.state, pos)
   step.pawn_moves = board_state.move_pawns(step.state)
   step.env_moves = board_state.tick_environment(step.state)
+  return step
+
+func simulate(pos:Vector2i, skip_plates:bool)->Step:
+  var step:Step = compute_next_step(pos, skip_plates)
   board_state = step.state
   state_updated.emit()
   return step

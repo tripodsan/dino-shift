@@ -181,9 +181,8 @@ func duplicate()->BoardState:
 
 func rotate_spare(d:int)->PathCell:
   var c:PathCell = spares[0]
-  var m:int = c.mask
-  c.mask = Global.rotate_mask(c.mask, d)
-  prints('rotate spare %d: %s -> %s' % [d, Global.format_mask(m), Global.format_mask(c.mask)])
+  c.data.rot = posmod(c.data.rot + d, 4)
+  c.mask = Global.rotate_mask(c.data.get_path_mask(), c.data.rot)
   return spares[0]
 
 # shifts the plates and generates a new board state
