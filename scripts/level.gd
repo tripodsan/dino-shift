@@ -27,7 +27,7 @@ func init(sim:LevelSim) -> void:
   grid_select = GridSelect.new()
   add_arrows()
   build_terrain()
-  update_move_indicators()
+  _update_move_indicators()
   _notify_spare_change()
 
 func clear()->void:
@@ -36,16 +36,22 @@ func clear()->void:
   board.reset()
 
 func reset()->void:
+  if _tween:
+    _tween.kill()
+    _tween = null
   _sim.reset()
   board.reset()
   board.load_level(_sim.data)
-  update_move_indicators()
+  _update_move_indicators()
   _notify_spare_change()
 
 func perform_move(pos:Vector2i, skip_plates:bool)->void:
   # wait until tween finished
   if _tween: return
+  _hide_move_indicators()
   var step:LevelSim.Step = _sim.simulate(pos, skip_plates)
+  if not skip_plates:
+    SoundController.play_sfx(&'plate_slide')
   _apply_plate_changes(step)
   _apply_pawn_steps(step)
   _apply_environment(step)
@@ -57,7 +63,6 @@ var _tween:Tween = null
 func _apply_plate_changes(step:LevelSim.Step)->void:
   var changes:Array[BoardState.Change] = step.plate_moves
   if changes.is_empty(): return
-  hide_move_indicators()
   assert(not _tween)
   _tween = create_tween().set_ease(Tween.EASE_IN_OUT)
   _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
@@ -141,6 +146,7 @@ func _tween_add_rider_bounce(p:BoardState.Pawn, dir:int)->void:
 func _tween_add_rider_sink(p:BoardState.Pawn, pos:Vector2i)->void:
   var d:Dino = board.get_feature(p.id)
   var t:Tween = create_tween()
+  SoundController.tween_sfx(t, &'fail_lava')
   t.tween_property(d, 'position', Vector3(pos.x, 0, pos.y), MOVE_SPEED)
   t.tween_property(d, 'position', Vector3(pos.x, -2, pos.y), MOVE_SPEED * 3)
   t.parallel().tween_property(d, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative()
@@ -212,8 +218,13 @@ func _apply_pawn_steps(step:LevelSim.Step)->void:
   for ps:BoardState.Change in steps:
     var d:Dino = board.get_feature(ps.rider.id)
     d.set_rot_animated(ps.dir, _tween)
+    SoundController.tween_sfx(_tween, &'dino_step')
     _tween.tween_property(d, 'position', Vector3(ps.pos.x, 0, ps.pos.y), MOVE_SPEED)
-    if ps.rider.dead:
+
+  # much hack...
+  if _sim.board_state.final_event == BoardState.Event.FAIL_TREX:
+    for id:int in step.state.dead_pawns:
+      var d:Dino = board.get_feature(id)
       _tween.tween_subtween(_create_dino_death_tween(d))
 
 func _get_plate_at_pos(pos:Vector2i, board_state:BoardState)->Plate:
@@ -231,14 +242,9 @@ func _on_move_anim_finished():
     return
   elif _sim.board_state.final_event:
     level_failed.emit(_sim.board_state.final_event)
-  update_move_indicators()
   var selected:GridSelect.GSItem = grid_select.get_selected()
-  current_spare_pos = Vector2i.MAX
-  if selected:
-    pending_spare_pos = selected.pos
-  else:
-    pending_spare_pos = Vector2i.MIN
-  _update_spare_plate()
+  pending_spare_pos = selected.pos if selected else Vector2i.MIN
+  _update_spare_plate(true)
   _notify_spare_change()
 
 func rotate_spare(dir:int)->void:
@@ -248,22 +254,33 @@ func rotate_spare(dir:int)->void:
   var s:BoardState.PathCell = _sim.rotate_spare(dir)
   var p:Plate = board.get_plate(s.id)
   _tween = p.set_rot_animated(s.data.rot)
-  _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
-  _notify_spare_change()
+  if _tween:
+    _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
+    _update_move_indicators()
+    _notify_spare_change()
 
-func hide_move_indicators()->void:
+func _hide_move_indicators()->void:
   for d:Feature in board.get_features():
     if d is Dino:
-      d.set_indicator(-1)
+      d.set_indicator(Vector2i.ZERO, -1)
+      d.set_hint_skull(false)
 
-func update_move_indicators()->void:
-  var steps:Array[BoardState.Change] = _sim.board_state.get_pawn_move_directions()
-  for ps:BoardState.Change in steps:
+func _update_move_indicators()->void:
+  _hide_move_indicators()
+  var step = _sim.compute_next_step(current_spare_pos, current_spare_pos == Vector2i.MIN)
+  for ps:BoardState.Change in step.pawn_moves:
     var d:Dino = board.get_feature(ps.rider.id)
-    d.set_indicator(ps.dir)
+    d.set_indicator(ps.pos, ps.dir)
+  # mark dead panws
+  for id:int in step.state.dead_pawns:
+    var d:Dino = board.get_feature(id)
+    d.set_hint_skull(true)
 
 func _create_dino_death_tween(d:Dino)->Tween:
   var t:Tween = create_tween()
+  if _sim.board_state.final_event == BoardState.Event.FAIL_TREX:
+    SoundController.tween_sfx(t, &'fail_trex')
+
   t.parallel().tween_property(d, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative().set_delay(0.2)
   t.parallel().tween_property(d, 'scale', Vector3(0.4, 0.4, 0.4), MOVE_SPEED * 3).set_delay(0.2)
   t.parallel().tween_callback(func (): d.hide()).set_delay(MOVE_SPEED * 3 + 0.2)
@@ -275,6 +292,7 @@ func _apply_environment(step:LevelSim.Step)->void:
     _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
 
   var env_tween:Tween = null
+  var sfx_played:Dictionary = {}
   for c:BoardState.Change in step.env_moves:
     if c.type != BoardState.ChangeType.TICK and c.type != BoardState.ChangeType.ERUPT: continue
     if not env_tween:
@@ -283,6 +301,10 @@ func _apply_environment(step:LevelSim.Step)->void:
     if f.type == ItemData.TYPE.GEYSER || ItemData.TYPE.VOLCANO:
       var g:Feature = board.get_feature(f.id)
       if c.type == BoardState.ChangeType.ERUPT:
+        if not sfx_played.has(c.type):
+          sfx_played[c.type] = true
+          var sfx:StringName = &'geyser_erupt' if f.type == ItemData.TYPE.GEYSER else &'volcano_erupt'
+          SoundController.tween_sfx(env_tween, sfx)
         env_tween.parallel().tween_callback(func (): g.turns_left = 0)
         if c.rider:
           var d:Dino = board.get_feature(c.rider.id)
@@ -326,14 +348,15 @@ func select_arrow(arrow:Arrow)->void:
 func deselect_arrow(_arrow:Arrow)->void:
   grid_select.deselect()
   pending_spare_pos = Vector2i.MIN
+  _update_spare_plate()
 
-func _update_spare_plate()->void:
+func _update_spare_plate(force_update:bool = false)->void:
   if _tween and _tween.is_running():
     # when animation is running, don't change the plate
     return
-  if pending_spare_pos == current_spare_pos:
+  if not force_update and pending_spare_pos == current_spare_pos:
     return
-  var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
+  var sp:Plate = board.get_plate(_sim.get_spare_id())
   current_spare_pos = pending_spare_pos
   if current_spare_pos == Vector2i.MIN:
     sp.visible = false
@@ -341,6 +364,7 @@ func _update_spare_plate()->void:
     sp.position = Vector3(current_spare_pos.x, 0, current_spare_pos.y)
     sp.visible = true
     sp.plate_preview = true
+  _update_move_indicators()
 
 func submit_spare()->void:
   var selected:GridSelect.GSItem = grid_select.get_selected()
@@ -359,7 +383,7 @@ func move_spare(dir:int)->void:
     _update_spare_plate()
 
 func _notify_spare_change()->void:
-  var sp:Plate = board.get_plate(_sim.board_state.spares[0].id)
+  var sp:Plate = board.get_plate(_sim.get_spare_id())
   spare_changed.emit(sp)
 
 # --------------------------------

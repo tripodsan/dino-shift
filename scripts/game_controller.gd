@@ -1,5 +1,9 @@
 extends Node
 
+enum STATE { TITLE, LEVEL_SELECT, LEVEL_EDITOR, PLAY, PAUSED, LEVEL_SUCCESS, LEVEL_FAILED, REGION_CLEARED }
+
+var state:STATE = STATE.TITLE
+
 var scn_title = preload('res://scenes/title.tscn')
 var scn_level_select = preload('res://scenes/level_select.tscn')
 var scn_game = preload('res://scenes/game.tscn')
@@ -8,6 +12,8 @@ var scn_edit = preload('res://scenes/editor/level_editor.scn')
 var WORLD_01:LevelList = preload('res://levels/worlds/world_01.tres')
 
 var save_file:SaveFile
+
+signal state_changed(s:STATE)
 
 func _ready() -> void:
   save_file = SaveFile.load()
@@ -33,6 +39,11 @@ func advance_level()->LevelData:
 
 func get_level_infos()->Array[LevelList.Info]:
   return WORLD_01.get_level_infos(save_file)
+
+func set_state(s:STATE)->void:
+  state = s
+  prints('state ->', STATE.find_key(state))
+  state_changed.emit(state)
 
 func start_game(lvl:LevelData = null):
   if not lvl: lvl = _find_next_level()

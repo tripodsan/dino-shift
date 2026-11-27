@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dnxbfv8leossu" path="res://objects/dino_visual.gd" id="1_ymjgc"]
 [ext_resource type="Material" uid="uid://bunxg0xsccq42" path="res://objects/trex_skin.material" id="2_pq1gr"]
+[ext_resource type="Texture2D" uid="uid://jd5cl6ch4pf4" path="res://assets/skull.png" id="3_12346"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_hqkmm"]
 material = ExtResource("2_pq1gr")
@@ -101,6 +102,17 @@ _data = {
 &"idle": SubResource("Animation_w6j4e")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq1gr"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.8980392)
+albedo_texture = ExtResource("3_12346")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_3fuab"]
+material = SubResource("StandardMaterial3D_pq1gr")
+size = Vector2(0.35, 0.35)
+
 [node name="visual" type="Node3D" unique_id=845073980]
 script = ExtResource("1_ymjgc")
 
@@ -184,3 +196,7 @@ mesh = SubResource("PrismMesh_hqkmm")
 [node name="anim" type="AnimationPlayer" parent="." unique_id=1751548089]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_81dsa")
+
+[node name="skull" type="MeshInstance3D" parent="." unique_id=281222077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3557129, 1.2536621, 0)
+mesh = SubResource("QuadMesh_3fuab")

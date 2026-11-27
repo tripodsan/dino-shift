@@ -13,7 +13,7 @@ enum PawnType { DINO, TREX }
 
 enum Event { NONE = 0, WIN, FAIL_TREX, FAIL_LAVA, FAIL_METEOR, FAIL_VULCANO, FAIL_RAPTOR, FAIL_GEYSER }
 
-class PathCell extends RefCounted:
+class PathCell:
   var id:int
   var data:ItemData
   var mask:int
@@ -24,11 +24,10 @@ class PathCell extends RefCounted:
     id = p_data.id
     mask = Global.rotate_mask(p_data.get_path_mask(), p_data.rot)
     fixed = p_data.is_fixed()
-
   func _to_string() -> String:
     return '[%d](m:%s, f:%s)' % [data.id, Global.format_mask(mask), fixed]
 
-class Feat extends RefCounted:
+class Feat:
   var type:ItemData.TYPE
   var id:int
   var dir:int
@@ -37,16 +36,28 @@ class Feat extends RefCounted:
   var num_erupted:int = 0
   var deadly:bool = false
 
-  func _init(d:ItemData):
+  func _init(d:ItemData = null):
+    if not d: return
     id = d.id
     type = d.type
     dir = d.rot
     turns_total = d.get_prop(&'tt', 3)
     turns_left = d.get_prop(&'tl', turns_total)
 
-class Pawn extends RefCounted:
-  var type:PawnType
+  func duplicate()->Feat:
+    var ret:Feat = Feat.new()
+    ret.type = type
+    ret.dir = dir
+    ret.id = id
+    ret.turns_total = turns_total
+    ret.turns_left = turns_left
+    ret.num_erupted = num_erupted
+    ret.deadly = deadly
+    return ret
+
+class Pawn:
   var id:int
+  var type:PawnType
   var dir:int
   var dead:bool
 
@@ -55,7 +66,12 @@ class Pawn extends RefCounted:
     type = p_type
     dir = p_dir
 
-class Change extends RefCounted:
+  func duplicate():
+    var ret:Pawn = Pawn.new(id, type, dir)
+    ret.dead = dead
+    return ret
+
+class Change:
   var type:ChangeType
   var cell:PathCell
   var feat:Feat
@@ -89,6 +105,9 @@ var cells:Dictionary[Vector2i, PathCell]
 
 # [position, pawn]
 var pawns:Dictionary[Vector2i, Pawn]
+
+# [id, pawn]
+var dead_pawns:Dictionary[int, Pawn]
 
 # [position, feature]
 var features:Dictionary[Vector2i, Feat]
@@ -170,17 +189,31 @@ func duplicate()->BoardState:
   var out:BoardState = BoardState.new()
   out.cells = cells.duplicate()
   out.pawns = pawns.duplicate()
+  for key:Vector2i in out.pawns: out.pawns[key] = out.pawns[key].duplicate()
   out.spares = spares.duplicate()
-  out.inputs = inputs # todo, incase we allow modifying inputs
+  out.inputs = inputs # todo, in case we allow modifying inputs
   out.stops = stops
   out.goal = goal
-  out.features = features.duplicate() # todo: properly duplicate features
+  out.features = features.duplicate()
+  for key:Vector2i in out.features: out.features[key] = out.features[key].duplicate()
+
   out.num_moves = num_moves + 1
   out.next_item_id = next_item_id
   return out
 
+func get_pawn_pos(id:int)->Vector2i:
+  for pos:Vector2i in pawns:
+    if pawns[pos].id == id:
+      return pos
+  return Vector2i.MIN
+
+func _mark_pawn_dead(p:Pawn)->void:
+  p.dead = true
+  dead_pawns[p.id] = p
+
 func rotate_spare(d:int)->PathCell:
   var c:PathCell = spares[0]
+  c.data = c.data.duplicate()
   c.data.rot = posmod(c.data.rot + d, 4)
   c.mask = Global.rotate_mask(c.data.get_path_mask(), c.data.rot)
   return spares[0]
@@ -219,6 +252,7 @@ func shift_plates(out:BoardState, pos:Vector2i, new_plate:PathCell = null)->Arra
             if saved_by_hop and saved_by_hop.rider == out.pawns.get(p):
               # trex can't hop to safety after all ;-)
               out.pawns[p] = prev_rider
+              out._mark_pawn_dead(saved_by_hop.rider)
               saved_by_hop.rider_hop = -1 # hack to indicated failed hop
             else:
               # collision. hop instead
@@ -243,13 +277,12 @@ func shift_plates(out:BoardState, pos:Vector2i, new_plate:PathCell = null)->Arra
         changes.append(Change.new(ChangeType.DELETE, p, d, prev_cell, prev_rider))
         if prev_rider:
           if prev_rider.type == PawnType.DINO:
+            out._mark_pawn_dead(prev_rider)
             out.final_event = Event.FAIL_LAVA
           else:
             saved_by_hop = changes[-1]
             changes[-1].rider_hop = 1
             out.pawns[prev] = prev_rider
-
-
     p = prev
 
   # TODO: keep the change order for now
@@ -304,11 +337,12 @@ func move_pawns(out:BoardState)->Array[Change]:
       if ps:
         steps.append(ps)
         if out.pawns.has(ps.pos):
+          out._mark_pawn_dead(p)
           out.final_event = Event.FAIL_TREX
           return steps
         var f:Feat = out.features.get(ps.pos)
         if f and f.deadly:
-          p.dead = true
+          out._mark_pawn_dead(p)
           out.final_event = Event.FAIL_VULCANO
           return steps
         out.pawns.erase(pos)
@@ -322,7 +356,9 @@ func move_pawns(out:BoardState)->Array[Change]:
       var ps:Change = out._get_pawn_step(pos, p)
       if ps:
         steps.append(ps)
-        if out.pawns.has(ps.pos):
+        var op:Pawn = out.pawns.get(ps.pos)
+        if op:
+          out._mark_pawn_dead(op)
           out.final_event = Event.FAIL_TREX
           return steps
         out.pawns.erase(pos)
@@ -332,7 +368,7 @@ func move_pawns(out:BoardState)->Array[Change]:
 func tick_environment(out:BoardState)->Array[Change]:
   var steps:Array[Change] = []
   for pos:Vector2i in features:
-    var f:Feat = features[pos]
+    var f:Feat = out.features[pos]
     if f.type == ItemData.TYPE.GEYSER:
       var c:Change = Change.new(ChangeType.TICK, pos, f.id, null, null)
       c.feat = f
@@ -360,7 +396,7 @@ func tick_environment(out:BoardState)->Array[Change]:
         c.rider = out.pawns.get(pos)
         if c.rider:
           out.pawns.erase(pos)
-          c.rider.dead = true
+          out._mark_pawn_dead(c.rider)
           if c.rider.type == PawnType.DINO:
             out.final_event = Event.FAIL_VULCANO
 

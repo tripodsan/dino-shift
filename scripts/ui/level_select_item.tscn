@@ -32,7 +32,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_2ogic")
 [node name="vbox" type="VBoxContainer" parent="container" unique_id=1899332871]
 layout_mode = 2
 
-[node name="btn_number" type="Button" parent="container/vbox" unique_id=870458959]
+[node name="btn_number" type="Button" parent="container/vbox" unique_id=870458959 groups=["sfx_default"]]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

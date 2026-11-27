@@ -1,0 +1,147 @@
+extends Node
+
+@onready var bg_player: AudioStreamPlayer = $bg_player
+@onready var sfx_player: AudioStreamPlayer = $sfx_player
+@onready var intro_player: AudioStreamPlayer = $intro_player
+@onready var sfx_players: Node = $sfx_players
+@onready var clips: Node = $clips
+
+const CTL_SFX_GROUP = &'sfx_default' # todo: maybe have different sound themes later
+
+var sfx_clips:Dictionary[StringName, SoundClip] = {}
+
+var sfx_looped:Dictionary = {}
+
+var current_clip:String
+
+func _ready() -> void:
+  GameController.state_changed.connect(_on_game_state_changed)
+  get_tree().node_added.connect(_on_node_added)
+  get_viewport().gui_focus_changed.connect(_on_focus_changed)
+  for n:SoundClip in clips.get_children():
+    sfx_clips[n.name] = n
+  process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+# -----------------------------------------
+# UI Sounds
+
+var _last_focus: Control
+
+func _on_node_added(node: Node)->void:
+  if not node is BaseButton: return
+  if not node.is_in_group(CTL_SFX_GROUP): return
+  var button := node as BaseButton
+  if not button.pressed.is_connected(_on_btn_pressed):
+    button.pressed.connect(_on_btn_pressed)
+    button.mouse_entered.connect(_on_btn_hover.bind(button))
+    #button.focus_entered.connect(_on_btn_hover.bind(button))  # for keyboard/gamepad navigation
+
+func _on_btn_pressed()->void:
+  play_sfx(&'ui_btn_click')
+
+func _on_focus_changed(control: Control) -> void:
+  var previous := _last_focus
+  _last_focus = control
+  # Focus didn't come from a visible control: the menu just opened, so stay silent
+  if not is_instance_valid(previous) or not previous.is_visible_in_tree():
+    return
+  # A mouse click also moves focus, and the click sound already covers that
+  if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+    return
+  if control is BaseButton and not control.disabled and control.is_in_group(CTL_SFX_GROUP):
+    play_sfx(&'ui_btn_focus')
+
+func _on_btn_hover(button: BaseButton) -> void:
+  if not button.disabled:
+    play_sfx(&'ui_btn_focus')
+
+
+# -----------------------------------------
+# BGM
+
+func _on_game_state_changed(state:GameController.STATE)->void:
+  match state:
+    GameController.STATE.TITLE, \
+    GameController.STATE.LEVEL_SELECT, \
+    GameController.STATE.LEVEL_EDITOR:
+      bgm_quiet(false)
+      play_title()
+    GameController.STATE.PLAY:
+      bgm_quiet(false)
+      play_level()
+    GameController.STATE.LEVEL_SUCCESS:
+      bgm_quiet(true)
+      play_sfx(&'level_win')
+    GameController.STATE.LEVEL_FAILED, \
+    GameController.STATE.PAUSED:
+      bgm_quiet(true)
+  #
+    #if !bg_player.playing || current_clip == "title":
+      #bg_player.volume_db = 0
+      #bg_player.play()
+      #current_clip = "level_%d" % level.nr
+      #bg_player.get_stream_playback().switch_to_clip_by_name(current_clip)
+  #elif level.state == Level.State.FINISHED:
+    #play_title()
+  #elif level.state == Level.State.DESTROYED:
+    #play_title()
+
+func play_level():
+  if current_clip != 'level_0':
+    current_clip = 'level_0'
+    bg_player.play()
+    bg_player.get_stream_playback().switch_to_clip_by_name(current_clip)
+
+func play_title():
+  if current_clip != 'title':
+    current_clip = 'title'
+    bg_player.play()
+    bg_player.get_stream_playback().switch_to_clip_by_name(current_clip)
+
+func bgm_quiet(enabled:bool)->void:
+  var idx = AudioServer.get_bus_index(&'bgm')
+  AudioServer.set_bus_effect_enabled(idx, 0, enabled)
+
+
+
+func tween_sfx(tween:Tween, name:StringName)->void:
+  tween.tween_callback(play_sfx.bind(name))
+
+func play_sfx(name:StringName, toggle:bool = false, volume_db:float = 0.0)->void:
+  prints('play', name)
+  var player:AudioStreamPlayer
+  for p:AudioStreamPlayer in sfx_players.get_children():
+    if !p.playing:
+      player = p
+      break
+  if !player:
+    player = AudioStreamPlayer.new()
+    player.bus = &'sfx'
+    sfx_players.add_child(player)
+  var clip:SoundClip = sfx_clips[name]
+  player.stream = clip.stream
+  player.volume_db = volume_db if clip.volume_adjust == 0.0 else clip.volume_adjust
+  player.play()
+  if toggle:
+    sfx_looped[name] = player
+
+func stop_sfx(name:StringName)->void:
+  var player:AudioStreamPlayer = sfx_looped.get(name)
+  if player:
+    player.stop()
+    sfx_looped.erase(name)
+
+func _on_game_paused()->void:
+  Global.change_volume(bg_player, -20)
+
+func _on_game_resumed()->void:
+  Global.change_volume(bg_player, 0)
+
+func play_intro():
+  intro_player.volume_db = -80
+  intro_player.play()
+  Global.change_volume(intro_player, 0, 1.0)
+
+func stop_intro():
+  Global.change_volume(intro_player, -80, 3.0, true)

@@ -35,9 +35,9 @@ var _shake_rotation:Quaternion = Quaternion.IDENTITY
 func _ready() -> void:
   if not Engine.is_editor_hint():
     debug.queue_free()
-  if not editor_mode:
-    _indicator.queue_free()
-    _indicator = null
+    if not editor_mode and _indicator:
+      _indicator.queue_free()
+      _indicator = null
   volcano.set_surface_override_material(1, caldera_mat)
   lava_plate.set_surface_override_material(1, plate_mat)
   lava_plate.hide()

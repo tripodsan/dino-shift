@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bib7rnxxh7y6c" path="res://objects/dino.gd" id="1_w6j4e"]
 [ext_resource type="PackedScene" uid="uid://do602ayqfjwme" path="res://objects/dino_baby.tscn" id="2_81dsa"]
-[ext_resource type="Material" uid="uid://qhtbffa51ais" path="res://objects/indicator_trex.material" id="3_81dsa"]
+[ext_resource type="Material" uid="uid://lq4kgdv0iiba" path="res://objects/indicator_dino.material" id="3_64o7e"]
+[ext_resource type="PackedScene" uid="uid://bhh0t6yoaeo4t" path="res://objects/plate.tscn" id="4_64o7e"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_tyae8"]
 size = Vector3(0.3, 0.3, 0.01)
@@ -12,6 +13,7 @@ size = Vector3(0.3, 0.01, 0.1)
 
 [node name="dino" type="Node3D" unique_id=1300233861]
 script = ExtResource("1_w6j4e")
+type = 4096
 
 [node name="visual" parent="." unique_id=845073980 instance=ExtResource("2_81dsa")]
 
@@ -19,12 +21,20 @@ script = ExtResource("1_w6j4e")
 top_level = true
 
 [node name="triangle" type="MeshInstance3D" parent="indicator" unique_id=2097918090]
-transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0.70311403, 0, 0)
-material_override = ExtResource("3_81dsa")
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0.70311403, 0.037597656, 0)
+material_override = ExtResource("3_64o7e")
 cast_shadow = 0
 mesh = SubResource("PrismMesh_tyae8")
 
 [node name="stem" type="MeshInstance3D" parent="indicator" unique_id=381879999]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2957399, 0, 0)
-material_override = ExtResource("3_81dsa")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2957399, 0.037597656, 0)
+material_override = ExtResource("3_64o7e")
 mesh = SubResource("BoxMesh_hqkmm")
+
+[node name="debug" type="Node3D" parent="." unique_id=214630189]
+
+[node name="plate" parent="debug" unique_id=1263424093 instance=ExtResource("4_64o7e")]
+
+[node name="plate2" parent="debug" unique_id=1079360649 instance=ExtResource("4_64o7e")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 1, 0, 0)
+type = 16

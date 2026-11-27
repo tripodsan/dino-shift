@@ -12,15 +12,20 @@ config_version=5
 
 config/name="Dino Shift"
 config/description="A Migration Across Drifting Plates"
-run/main_scene="uid://41d81aoslsuk"
+run/main_scene="uid://brlfuuuf8qayb"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.52156866, 0.5019608, 0.3019608, 1)
 config/icon="uid://ct8dfcldjsodm"
+
+[audio]
+
+buses/default_bus_layout="uid://b3jttf4sotgkb"
 
 [autoload]
 
 Global="*uid://b8jxdsuf28d83"
 GameController="*uid://bqua8cvhjo221"
+SoundController="*uid://dvct7rp7yw0x1"
 
 [display]
 
@@ -31,6 +36,10 @@ window/stretch/mode="canvas_items"
 [filesystem]
 
 import/blender/enabled=false
+
+[global_group]
+
+sfx_default="Uses defaul SFX for this control"
 
 [input]
 

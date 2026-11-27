@@ -209,7 +209,7 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_tyae8")
 [node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer" unique_id=1678849468]
 layout_mode = 2
 
-[node name="btn_pass" type="Button" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2" unique_id=622105361]
+[node name="btn_pass" type="Button" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2" unique_id=622105361 groups=["sfx_default"]]
 layout_mode = 2
 text = "Pass"
 
@@ -218,11 +218,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/separator = SubResource("StyleBoxEmpty_3ivag")
 
-[node name="btn_restart" type="Button" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2" unique_id=1808421377]
+[node name="btn_restart" type="Button" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2" unique_id=1808421377 groups=["sfx_default"]]
 layout_mode = 2
 text = "Restart"
 
-[node name="btn_menu" type="Button" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2" unique_id=1889886139]
+[node name="btn_menu" type="Button" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2" unique_id=1889886139 groups=["sfx_default"]]
 layout_mode = 2
 text = "Menu"
 
@@ -245,7 +245,7 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="btn_rot_ccw" type="Button" parent="CanvasLayer/hud/margin/bot_left/VBoxContainer/HBoxContainer2" unique_id=1575939231]
+[node name="btn_rot_ccw" type="Button" parent="CanvasLayer/hud/margin/bot_left/VBoxContainer/HBoxContainer2" unique_id=1575939231 groups=["sfx_default"]]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -275,7 +275,7 @@ render_target_update_mode = 4
 [node name="spare_preview" parent="CanvasLayer/hud/margin/bot_left/VBoxContainer/HBoxContainer2/Panel/SubViewportContainer/SubViewport" unique_id=1899591794 node_paths=PackedStringArray("world") instance=ExtResource("9_kvuet")]
 world = NodePath("../../../../../../../../../../world")
 
-[node name="btn_rot_cw" type="Button" parent="CanvasLayer/hud/margin/bot_left/VBoxContainer/HBoxContainer2" unique_id=743646834]
+[node name="btn_rot_cw" type="Button" parent="CanvasLayer/hud/margin/bot_left/VBoxContainer/HBoxContainer2" unique_id=743646834 groups=["sfx_default"]]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -321,24 +321,24 @@ layout_mode = 2
 theme_override_constants/separation = 25
 theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
 
-[node name="btn_continue" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=1864606460]
+[node name="btn_continue" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=1864606460 groups=["sfx_default"]]
 layout_mode = 2
 text = "Continue"
 
-[node name="btn_restart" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=521466811]
+[node name="btn_restart" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=521466811 groups=["sfx_default"]]
 layout_mode = 2
 text = "Restart Level"
 
-[node name="btn_settings" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=748384014]
+[node name="btn_settings" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=748384014 groups=["sfx_default"]]
 layout_mode = 2
 text = "Settings"
 
-[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=132588386]
+[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=132588386 groups=["sfx_default"]]
 layout_mode = 2
 text = "Exit to Title"
 script = ExtResource("11_kvuet")
 
-[node name="btn_exit_to_editor" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=1856317193]
+[node name="btn_exit_to_editor" type="Button" parent="CanvasLayer/gui/ui_pause/PanelContainer/VBoxContainer" unique_id=1856317193 groups=["sfx_default"]]
 layout_mode = 2
 text = "Back to Editor"
 script = ExtResource("12_dinhu")
@@ -425,16 +425,16 @@ layout_mode = 2
 theme_override_constants/separation = 25
 theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
 
-[node name="btn_restart" type="Button" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=52056399]
+[node name="btn_restart" type="Button" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=52056399 groups=["sfx_default"]]
 layout_mode = 2
 text = "Restart Level"
 
-[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=1084483768]
+[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=1084483768 groups=["sfx_default"]]
 layout_mode = 2
 text = "Exit to Title"
 script = ExtResource("11_kvuet")
 
-[node name="btn_exit_to_editor" type="Button" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=571954895]
+[node name="btn_exit_to_editor" type="Button" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=571954895 groups=["sfx_default"]]
 layout_mode = 2
 text = "Back to Editor"
 script = ExtResource("12_dinhu")
@@ -477,20 +477,20 @@ layout_mode = 2
 theme_override_constants/separation = 25
 theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
 
-[node name="btn_next_level" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=524626759]
+[node name="btn_next_level" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=524626759 groups=["sfx_default"]]
 layout_mode = 2
 text = "Next Level"
 
-[node name="btn_restart" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=582783724]
+[node name="btn_restart" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=582783724 groups=["sfx_default"]]
 layout_mode = 2
 text = "Restart Level"
 
-[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=680951989]
+[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=680951989 groups=["sfx_default"]]
 layout_mode = 2
 text = "Exit to Title"
 script = ExtResource("11_kvuet")
 
-[node name="btn_exit_to_editor" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=1136719524]
+[node name="btn_exit_to_editor" type="Button" parent="CanvasLayer/gui/ui_success/PanelContainer/VBoxContainer" unique_id=1136719524 groups=["sfx_default"]]
 layout_mode = 2
 text = "Back to Editor"
 script = ExtResource("12_dinhu")
@@ -535,7 +535,7 @@ layout_mode = 2
 theme_override_constants/separation = 25
 theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
 
-[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_thank_you/PanelContainer/VBoxContainer" unique_id=988276323]
+[node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_thank_you/PanelContainer/VBoxContainer" unique_id=988276323 groups=["sfx_default"]]
 layout_mode = 2
 text = "Exit to Title"
 

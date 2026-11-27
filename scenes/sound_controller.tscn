@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://dvct7rp7yw0x1"]
+
+[ext_resource type="Script" uid="uid://bc4yd2teik5g2" path="res://scenes/sound_controller.gd" id="1_li6tn"]
+[ext_resource type="AudioStream" uid="uid://csk15wgbb15f7" path="res://assets/sfx/casual-tiki-party.mp3" id="2_32gpw"]
+[ext_resource type="Script" uid="uid://bb4kmcu8scpna" path="res://scenes/sound_clip.gd" id="2_e4s2f"]
+[ext_resource type="AudioStream" uid="uid://dcxgolw0a7jj4" path="res://assets/sfx/casual-field-day.mp3" id="3_im1f3"]
+[ext_resource type="AudioStream" uid="uid://ddpg1811unj54" path="res://assets/sfx/casual-lizards.mp3" id="4_6efs6"]
+[ext_resource type="AudioStream" uid="uid://cfhn1g8lng028" path="res://assets/sfx/dino_step_1.wav" id="5_3oiy2"]
+[ext_resource type="AudioStream" uid="uid://cjp3lcpvlo00e" path="res://assets/sfx/ui_btn_focus.wav" id="6_0j34q"]
+[ext_resource type="AudioStream" uid="uid://d1ym0lfmbo3c5" path="res://assets/sfx/trex_bite.mp3" id="7_0j34q"]
+[ext_resource type="AudioStream" uid="uid://c67gk5g20owo" path="res://assets/sfx/ui_btn_click.wav" id="7_vbr7p"]
+[ext_resource type="AudioStream" uid="uid://bw44lhmsoxtb5" path="res://assets/sfx/plate_slide.mp3" id="8_0j34q"]
+[ext_resource type="AudioStream" uid="uid://cmjvub78kkly6" path="res://assets/sfx/level_win.mp3" id="8_pc7bv"]
+[ext_resource type="AudioStream" uid="uid://bpyarrinal5es" path="res://assets/sfx/fail_lava.wav" id="9_3oiy2"]
+[ext_resource type="AudioStream" uid="uid://pjvlmiu5ctoi" path="res://assets/sfx/geyser_erupt.wav" id="10_hcclf"]
+[ext_resource type="AudioStream" uid="uid://cgfomf6k3xff" path="res://assets/sfx/volcano_erupt.mp3" id="11_hcclf"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_o0j2w"]
+clip_count = 3
+clip_0/name = &"title"
+clip_0/stream = ExtResource("2_32gpw")
+clip_0/auto_advance = 0
+clip_1/name = &"level_0"
+clip_1/stream = ExtResource("3_im1f3")
+clip_1/auto_advance = 0
+clip_2/name = &"level_1"
+clip_2/stream = ExtResource("4_6efs6")
+clip_2/auto_advance = 0
+_transitions = {
+Vector2i(-1, -1): {
+"fade_beats": 1.0,
+"fade_mode": 4,
+"from_time": 0,
+"to_time": 0
+}
+}
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_08548"]
+
+[node name="SoundController" type="Node" unique_id=1150176352]
+script = ExtResource("1_li6tn")
+
+[node name="clips" type="Node" parent="." unique_id=1865442628]
+
+[node name="ui_btn_click" type="Node" parent="clips" unique_id=1437987839]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("7_vbr7p")
+
+[node name="ui_btn_focus" type="Node" parent="clips" unique_id=630805868]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("6_0j34q")
+volume_adjust = -10.0
+
+[node name="dino_step" type="Node" parent="clips" unique_id=774389181]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("5_3oiy2")
+volume_adjust = 5.0
+
+[node name="fail_lava" type="Node" parent="clips" unique_id=121602317]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("9_3oiy2")
+volume_adjust = 10.0
+
+[node name="fail_trex" type="Node" parent="clips" unique_id=819117522]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("7_0j34q")
+
+[node name="plate_slide" type="Node" parent="clips" unique_id=935117811]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("8_0j34q")
+
+[node name="level_win" type="Node" parent="clips" unique_id=1744732935]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("8_pc7bv")
+
+[node name="geyser_erupt" type="Node" parent="clips" unique_id=863396311]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("10_hcclf")
+
+[node name="volcano_erupt" type="Node" parent="clips" unique_id=1166757475]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("11_hcclf")
+
+[node name="bg_player" type="AudioStreamPlayer" parent="." unique_id=638255902]
+process_mode = 3
+stream = SubResource("AudioStreamInteractive_o0j2w")
+volume_db = -5.0
+bus = &"bgm"
+
+[node name="sfx_player" type="AudioStreamPlayer" parent="." unique_id=1776795352]
+process_mode = 3
+stream = SubResource("AudioStreamPolyphonic_08548")
+bus = &"sfx"
+
+[node name="intro_player" type="AudioStreamPlayer" parent="." unique_id=1315633242]
+
+[node name="sfx_players" type="Node" parent="." unique_id=707838184]

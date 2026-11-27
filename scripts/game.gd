@@ -4,12 +4,8 @@ extends Node3D
 
 @onready var gui: GameGui = %gui
 
-enum STATE { PLAY, PAUSED, LEVEL_SUCCESS, LEVEL_FAILED, REGION_CLEARED }
-
-var state:STATE = STATE.PLAY
-
 func _ready() -> void:
-  state = STATE.PLAY
+  GameController.set_state(GameController.STATE.PLAY)
   gui.continue_pressed.connect(show_pause_menu.bind(false))
   gui.restart_pressed.connect(restart_level)
   gui.next_level_pressed.connect(next_level)
@@ -20,18 +16,18 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
   if event.is_action_pressed('menu'):
-    if state == STATE.PLAY:
+    if GameController.state == GameController.STATE.PLAY:
       show_pause_menu(true)
-    elif state == STATE.PAUSED:
+    elif GameController.state == GameController.STATE.PAUSED:
       show_pause_menu(false)
 
 func show_pause_menu(p_show:bool)->void:
   if p_show:
-    state = STATE.PAUSED
+    GameController.set_state(GameController.STATE.PAUSED)
     get_tree().paused = true
     gui.show_menu(true)
   else:
-    state = STATE.PLAY
+    GameController.set_state(GameController.STATE.PLAY)
     get_tree().paused = false
     gui.close_all()
 
@@ -42,10 +38,9 @@ func restart_level():
 func next_level():
   show_pause_menu(false)
   if not world.next_level():
-    state = STATE.REGION_CLEARED
+    GameController.set_state(GameController.STATE.REGION_CLEARED)
     get_tree().paused = true
     gui.show_thank_you()
-
 
 func exit_game():
   GameController.show_title()
@@ -57,17 +52,16 @@ func exit_to_editor():
 # game events
 
 func _on_level_completed()->void:
-  state = STATE.LEVEL_SUCCESS
+  GameController.set_state(GameController.STATE.LEVEL_SUCCESS)
   get_tree().paused = true
   var best:int = GameController.save_file.set_level_best(world.sim.data.level_id, world.sim.get_step_count())
   world.sim.set_best_score(best)
   gui.show_success()
 
 func _on_level_failed(event:BoardState.Event)->void:
-  state = STATE.LEVEL_FAILED
+  GameController.set_state(GameController.STATE.LEVEL_FAILED)
   get_tree().paused = true
   gui.show_failed(event)
-
 
 func _on_btn_pass_pressed() -> void:
   world.game_skip()

@@ -4,6 +4,7 @@ class_name Dino
 @onready var indicator: Node3D = $indicator
 @onready var ind0: MeshInstance3D = $indicator/triangle
 @onready var ind1: MeshInstance3D = $indicator/stem
+@onready var debug: Node3D = $debug
 
 var types:Dictionary[ItemData.TYPE, Dictionary] = {
   ItemData.TYPE.SPAWN: {
@@ -18,7 +19,14 @@ var types:Dictionary[ItemData.TYPE, Dictionary] = {
 
 @onready var visual: DinoVisual = $visual
 
+func set_hint_skull(enable:bool)->void:
+  if visual:
+    visual.set_hint_skull(enable)
+
 func _ready() -> void:
+  if not Engine.is_editor_hint():
+    debug.queue_free()
+    debug = null
   indicator.visible = false
   if visual:
     remove_child(visual)
@@ -30,12 +38,13 @@ func _ready() -> void:
   ind1.material_override = types[type].mat
   add_child(visual)
 
-func set_indicator(dir:int)->void:
+func set_indicator(pos:Vector2i, dir:int)->void:
+  pos -= Global.DIRS[dir]
   if dir < 0:
     indicator.visible = false
   else:
     indicator.visible = true
-    indicator.global_position = global_position
+    indicator.global_position = Vector3(pos.x, 0, pos.y)
     indicator.global_rotation_degrees.y = -dir * 90
 
 func set_rot_animated(r:int, tween:Tween = null)->Tween:

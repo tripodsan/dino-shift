@@ -50,6 +50,9 @@ func simulate(pos:Vector2i, skip_plates:bool)->Step:
   state_updated.emit()
   return step
 
+func get_spare_id()->int:
+  return board_state.spares[0].id
+
 func rotate_spare(dir:int)->BoardState.PathCell:
   return board_state.rotate_spare(dir)
 

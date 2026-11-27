@@ -38,6 +38,7 @@ func _ready() -> void:
   _enter_plate_mode()
   _init_board()
   _mark_modified(level_data.modified)
+  GameController.set_state(GameController.STATE.LEVEL_EDITOR)
 
 func _init_board():
   board.reset()

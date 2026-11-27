@@ -1,15 +1,14 @@
 extends Control
 
 func _ready() -> void:
-  var ctl := find_next_valid_focus()
-  if ctl:
-    ctl.grab_focus()
+  GameController.set_state(GameController.STATE.TITLE)
+  Global.grab_first_focus(self)
 
 func _on_btn_start_pressed() -> void:
-  if GameController.current_level == null:
-    GameController.start_game()
-  else:
-    GameController.show_level_select()
+  #if GameController.current_level == null:
+    #GameController.start_game()
+  #else:
+  GameController.show_level_select()
 
 func _on_btn_exit_pressed() -> void:
   GameController.exit_game()

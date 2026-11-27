@@ -84,32 +84,32 @@ layout_mode = 2
 theme_override_constants/separation = 60
 theme_override_styles/separator = SubResource("StyleBoxEmpty_hqkmm")
 
-[node name="btn_start" type="Button" parent="VBoxContainer" unique_id=482287122]
+[node name="btn_start" type="Button" parent="VBoxContainer" unique_id=482287122 groups=["sfx_default"]]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Start"
 
-[node name="btn_settings" type="Button" parent="VBoxContainer" unique_id=62833826]
+[node name="btn_settings" type="Button" parent="VBoxContainer" unique_id=62833826 groups=["sfx_default"]]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Settings"
 
-[node name="btn_credits" type="Button" parent="VBoxContainer" unique_id=954495674]
+[node name="btn_credits" type="Button" parent="VBoxContainer" unique_id=954495674 groups=["sfx_default"]]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Credits
 "
 
-[node name="btn_exit" type="Button" parent="VBoxContainer" unique_id=828772262]
+[node name="btn_exit" type="Button" parent="VBoxContainer" unique_id=828772262 groups=["sfx_default"]]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Exit"
 
-[node name="btn_lvl" type="Button" parent="." unique_id=1612172410]
+[node name="btn_lvl" type="Button" parent="." unique_id=1612172410 groups=["sfx_default"]]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 933.0

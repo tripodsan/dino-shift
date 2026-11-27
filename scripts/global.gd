@@ -16,6 +16,10 @@ func clear_children(parent:Node)->void:
     parent.remove_child(n)
     n.queue_free()
 
+func grab_first_focus(parent:Control)->void:
+  var ctl := parent.find_next_valid_focus()
+  if ctl: ctl.grab_focus()
+
 func rotate_mask(m:int, d:int)->int:
   var s:int = m << posmod(d, 4)
   return s & 0x0f | (s >> 4)

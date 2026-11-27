@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://brlfuuuf8qayb"]
+
+[ext_resource type="Theme" uid="uid://ygvn5vjy8hfv" path="res://title_theme.tres" id="1_c8158"]
+[ext_resource type="Script" uid="uid://d0fxs8inku7g0" path="res://scenes/splash.gd" id="2_10vqf"]
+
+[node name="splash" type="Control" unique_id=244116009]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_c8158")
+script = ExtResource("2_10vqf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=70397865]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.52156866, 0.5019608, 0.3019608, 1)

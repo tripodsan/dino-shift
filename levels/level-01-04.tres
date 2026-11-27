@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://b42hurgxgidqk"]
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://c8mhu1gcns7qk"]
 
 [ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_oi588"]
 [ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_acucv"]
@@ -79,7 +79,7 @@ script = ExtResource("2_acucv")
 level_id = "01-04"
 title = "Steam bath"
 intro = "Avoid the hot geyser by timing your steps."
-par = 5
+par = 8
 plates = Dictionary[Vector2i, ExtResource("1_oi588")]({
 Vector2i(0, -3): SubResource("Resource_papwa"),
 Vector2i(0, -2): SubResource("Resource_q4st7"),
