@@ -45,6 +45,10 @@ func reset()->void:
   _update_move_indicators()
   _notify_spare_change()
 
+const MOVE_SPEED := 0.25
+
+var _tween:Tween = null
+
 func perform_move(pos:Vector2i, skip_plates:bool)->void:
   # wait until tween finished
   if _tween: return
@@ -55,10 +59,6 @@ func perform_move(pos:Vector2i, skip_plates:bool)->void:
   _apply_plate_changes(step)
   _apply_pawn_steps(step)
   _apply_environment(step)
-
-const MOVE_SPEED := 0.25
-
-var _tween:Tween = null
 
 func _apply_plate_changes(step:LevelSim.Step)->void:
   var changes:Array[BoardState.Change] = step.plate_moves
@@ -77,14 +77,21 @@ func _move_plates(changes:Array[BoardState.Change], step:LevelSim.Step):
       if _sim.get_geyser(c.pos):
         _tween.parallel().tween_callback(func (): p.set_cracked(true)).set_delay(MOVE_SPEED)
       if c.rider:
-        if c.rider.dead:
-          var d:Dino = board.get_feature(c.rider.id)
-          _tween.tween_subtween(_create_dino_death_tween(d))
+        #if c.rider.dead:
+          #var d:Dino = board.get_feature(c.rider.id)
+          #_tween.tween_subtween(_create_dino_death_tween(d))
         if c.rider_hop:
           _tween_add_rider_hop(c.rider)
         else:
           var d:Dino = board.get_feature(c.rider.id)
           _tween.parallel().tween_property(d, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+
+    #elif c.type == BoardState.ChangeType.FAIL:
+      #if c.event != BoardState.Event.FAIL_LAVA:
+        ## sinking in the the lava is handled below when the plate is deleted
+        #var d:Dino = board.get_feature(c.rider.id)
+        #_tween.tween_subtween(_create_dino_death_tween(d))
+
 
     elif c.type == BoardState.ChangeType.DELETE:
       var p:Plate = board.get_plate(c.cell.id)
@@ -217,15 +224,12 @@ func _apply_pawn_steps(step:LevelSim.Step)->void:
 
   for ps:BoardState.Change in steps:
     var d:Dino = board.get_feature(ps.rider.id)
-    d.set_rot_animated(ps.dir, _tween)
-    SoundController.tween_sfx(_tween, &'dino_step')
-    _tween.tween_property(d, 'position', Vector3(ps.pos.x, 0, ps.pos.y), MOVE_SPEED)
-
-  # much hack...
-  if _sim.board_state.final_event == BoardState.Event.FAIL_TREX:
-    for id:int in step.state.dead_pawns:
-      var d:Dino = board.get_feature(id)
+    if ps.type == BoardState.ChangeType.FAIL:
       _tween.tween_subtween(_create_dino_death_tween(d))
+    elif ps.type == BoardState.ChangeType.MOVE:
+      d.set_rot_animated(ps.dir, _tween)
+      SoundController.tween_sfx(_tween, &'dino_step')
+      _tween.tween_property(d, 'position', Vector3(ps.pos.x, 0, ps.pos.y), MOVE_SPEED)
 
 func _get_plate_at_pos(pos:Vector2i, board_state:BoardState)->Plate:
   var cell:BoardState.PathCell = board_state.cells.get(pos)
@@ -254,6 +258,7 @@ func rotate_spare(dir:int)->void:
   var s:BoardState.PathCell = _sim.rotate_spare(dir)
   var p:Plate = board.get_plate(s.id)
   _tween = p.set_rot_animated(s.data.rot)
+  SoundController.play_sfx(&'ui_rot_left' if dir < 0 else &'ui_rot_right')
   if _tween:
     _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
     _update_move_indicators()
@@ -270,16 +275,25 @@ func _update_move_indicators()->void:
   var step = _sim.compute_next_step(current_spare_pos, current_spare_pos == Vector2i.MIN)
   for ps:BoardState.Change in step.pawn_moves:
     var d:Dino = board.get_feature(ps.rider.id)
-    d.set_indicator(ps.pos, ps.dir)
-  # mark dead panws
-  for id:int in step.state.dead_pawns:
-    var d:Dino = board.get_feature(id)
-    d.set_hint_skull(true)
+    if ps.type == BoardState.ChangeType.MOVE:
+      d.set_indicator(ps.pos, ps.dir)
+    elif ps.type == BoardState.ChangeType.FAIL:
+      d.set_hint_skull(true)
+  for ps:BoardState.Change in step.plate_moves:
+    if ps.type == BoardState.ChangeType.FAIL:
+      var d:Dino = board.get_feature(ps.rider.id)
+      d.set_hint_skull(true)
+  for ps:BoardState.Change in step.env_moves:
+    if ps.type == BoardState.ChangeType.FAIL:
+      var d:Dino = board.get_feature(ps.rider.id)
+      d.set_hint_skull(true)
 
 func _create_dino_death_tween(d:Dino)->Tween:
   var t:Tween = create_tween()
   if _sim.board_state.final_event == BoardState.Event.FAIL_TREX:
     SoundController.tween_sfx(t, &'fail_trex')
+  elif _sim.board_state.final_event == BoardState.Event.FAIL_LAVA_PLATE:
+    SoundController.tween_sfx(t, &'fail_lava_plate')
 
   t.parallel().tween_property(d, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative().set_delay(0.2)
   t.parallel().tween_property(d, 'scale', Vector3(0.4, 0.4, 0.4), MOVE_SPEED * 3).set_delay(0.2)
@@ -292,7 +306,6 @@ func _apply_environment(step:LevelSim.Step)->void:
     _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
 
   var env_tween:Tween = null
-  var sfx_played:Dictionary = {}
   for c:BoardState.Change in step.env_moves:
     if c.type != BoardState.ChangeType.TICK and c.type != BoardState.ChangeType.ERUPT: continue
     if not env_tween:
@@ -301,10 +314,6 @@ func _apply_environment(step:LevelSim.Step)->void:
     if f.type == ItemData.TYPE.GEYSER || ItemData.TYPE.VOLCANO:
       var g:Feature = board.get_feature(f.id)
       if c.type == BoardState.ChangeType.ERUPT:
-        if not sfx_played.has(c.type):
-          sfx_played[c.type] = true
-          var sfx:StringName = &'geyser_erupt' if f.type == ItemData.TYPE.GEYSER else &'volcano_erupt'
-          SoundController.tween_sfx(env_tween, sfx)
         env_tween.parallel().tween_callback(func (): g.turns_left = 0)
         if c.rider:
           var d:Dino = board.get_feature(c.rider.id)
@@ -364,6 +373,7 @@ func _update_spare_plate(force_update:bool = false)->void:
     sp.position = Vector3(current_spare_pos.x, 0, current_spare_pos.y)
     sp.visible = true
     sp.plate_preview = true
+    SoundController.play_sfx(&'ui_move_plate')
   _update_move_indicators()
 
 func submit_spare()->void:

@@ -49,6 +49,8 @@ func _update_visual(quiet:bool = false):
       update_steam(_steam_pressure)
 
 func erupt() -> void:
+  if not Engine.is_editor_hint():
+    SoundController.play_sfx(&'geyser_erupt')
   _plume.restart()
 
 func update_steam(v: float) -> void:

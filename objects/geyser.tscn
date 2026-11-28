@@ -56,6 +56,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 visible = false
 
 [node name="steam" type="CPUParticles3D" parent="." unique_id=1761068527]
+process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06873657, 0)
 cast_shadow = 0
 amount = 25
@@ -77,6 +78,7 @@ scale_amount_curve = SubResource("Curve_7knj2")
 color_ramp = SubResource("Gradient_h8cje")
 
 [node name="plume" type="CPUParticles3D" parent="." unique_id=1707392052]
+process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 cast_shadow = 0
 emitting = false

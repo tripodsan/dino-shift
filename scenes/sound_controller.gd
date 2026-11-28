@@ -1,7 +1,6 @@
 extends Node
 
 @onready var bg_player: AudioStreamPlayer = $bg_player
-@onready var sfx_player: AudioStreamPlayer = $sfx_player
 @onready var intro_player: AudioStreamPlayer = $intro_player
 @onready var sfx_players: Node = $sfx_players
 @onready var clips: Node = $clips
@@ -10,7 +9,9 @@ const CTL_SFX_GROUP = &'sfx_default' # todo: maybe have different sound themes l
 
 var sfx_clips:Dictionary[StringName, SoundClip] = {}
 
-var sfx_looped:Dictionary = {}
+var sfx_playing:Dictionary[StringName, bool] = {}
+
+var sfx_looped:Dictionary[StringName, AudioStreamPlayer] = {}
 
 var current_clip:String
 
@@ -108,18 +109,28 @@ func bgm_quiet(enabled:bool)->void:
 func tween_sfx(tween:Tween, name:StringName)->void:
   tween.tween_callback(play_sfx.bind(name))
 
-func play_sfx(name:StringName, toggle:bool = false, volume_db:float = 0.0)->void:
-  prints('play', name)
-  var player:AudioStreamPlayer
+func _get_free_player()->AudioStreamPlayer:
   for p:AudioStreamPlayer in sfx_players.get_children():
     if !p.playing:
-      player = p
-      break
-  if !player:
-    player = AudioStreamPlayer.new()
-    player.bus = &'sfx'
-    sfx_players.add_child(player)
+      return p
+  var player:AudioStreamPlayer = AudioStreamPlayer.new()
+  player.bus = &'sfx'
+  sfx_players.add_child(player)
+  return  player
+
+func _on_stream_finished(clip_name:StringName)->void:
+  sfx_playing.erase(clip_name)
+
+func play_sfx(name:StringName, toggle:bool = false, volume_db:float = 0.0)->void:
+  prints('play', name)
   var clip:SoundClip = sfx_clips[name]
+  var player:AudioStreamPlayer = _get_free_player()
+  if clip.exclusive:
+    if sfx_playing.has(name):
+      return
+    sfx_playing[name] = true
+    player.finished.connect(_on_stream_finished.bind(name), CONNECT_ONE_SHOT)
+
   player.stream = clip.stream
   player.volume_db = volume_db if clip.volume_adjust == 0.0 else clip.volume_adjust
   player.play()

@@ -7,11 +7,15 @@ enum ChangeType {
   DELETE, # move to spare plate
   CREATE, # create a new plate (volcano)
   ERASE,  # erase a plate (volcano)
-  SUBDUCT, TICK, ERUPT }
+  SUBDUCT,
+  TICK,
+  ERUPT,
+  FAIL,   # level failed
+}
 
 enum PawnType { DINO, TREX }
 
-enum Event { NONE = 0, WIN, FAIL_TREX, FAIL_LAVA, FAIL_METEOR, FAIL_VULCANO, FAIL_RAPTOR, FAIL_GEYSER }
+enum Event { NONE = 0, WIN, FAIL_TREX, FAIL_LAVA, FAIL_LAVA_PLATE, FAIL_METEOR, FAIL_VULCANO, FAIL_RAPTOR, FAIL_GEYSER }
 
 class PathCell:
   var id:int
@@ -81,7 +85,7 @@ class Change:
   var pos:Vector2i
   # direction of the change
   var dir:int
-  #var event:Event = Event.NONE
+  var event:Event = Event.NONE
 
   func _init(t:ChangeType, p:Vector2i, d:int, c:PathCell, p_rider:Pawn, r_hop:int = 0):
     type = t
@@ -90,6 +94,11 @@ class Change:
     cell = c
     rider = p_rider
     rider_hop = r_hop
+
+  static func create_fail(evt:Event, pawn:Pawn)->Change:
+    var c:Change = Change.new(ChangeType.FAIL, Vector2i.MIN, 0, null, pawn)
+    c.event = evt
+    return c
 
   func _to_string() -> String:
     return '%s[%d](%s->%d, r:%s)' % [ChangeType.find_key(type), cell.id if cell else -1, pos, dir, rider.id if rider else -1]
@@ -105,9 +114,6 @@ var cells:Dictionary[Vector2i, PathCell]
 
 # [position, pawn]
 var pawns:Dictionary[Vector2i, Pawn]
-
-# [id, pawn]
-var dead_pawns:Dictionary[int, Pawn]
 
 # [position, feature]
 var features:Dictionary[Vector2i, Feat]
@@ -209,7 +215,6 @@ func get_pawn_pos(id:int)->Vector2i:
 
 func _mark_pawn_dead(p:Pawn)->void:
   p.dead = true
-  dead_pawns[p.id] = p
 
 func rotate_spare(d:int)->PathCell:
   var c:PathCell = spares[0]
@@ -279,6 +284,7 @@ func shift_plates(out:BoardState, pos:Vector2i, new_plate:PathCell = null)->Arra
           if prev_rider.type == PawnType.DINO:
             out._mark_pawn_dead(prev_rider)
             out.final_event = Event.FAIL_LAVA
+            changes.append(Change.create_fail(Event.FAIL_LAVA, prev_rider))
           else:
             saved_by_hop = changes[-1]
             changes[-1].rider_hop = 1
@@ -339,11 +345,13 @@ func move_pawns(out:BoardState)->Array[Change]:
         if out.pawns.has(ps.pos):
           out._mark_pawn_dead(p)
           out.final_event = Event.FAIL_TREX
+          steps.append(Change.create_fail(Event.FAIL_TREX, p))
           return steps
         var f:Feat = out.features.get(ps.pos)
-        if f and f.deadly:
+        if f and f.deadly: # deadly is only true when stepping on the lav field
           out._mark_pawn_dead(p)
-          out.final_event = Event.FAIL_VULCANO
+          out.final_event = Event.FAIL_LAVA_PLATE
+          steps.append(Change.create_fail(Event.FAIL_LAVA_PLATE, p))
           return steps
         out.pawns.erase(pos)
         out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)
@@ -360,6 +368,7 @@ func move_pawns(out:BoardState)->Array[Change]:
         if op:
           out._mark_pawn_dead(op)
           out.final_event = Event.FAIL_TREX
+          steps.append(Change.create_fail(Event.FAIL_TREX, op))
           return steps
         out.pawns.erase(pos)
         out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)
@@ -382,6 +391,7 @@ func tick_environment(out:BoardState)->Array[Change]:
           out.pawns.erase(pos)
           if c.rider.type == PawnType.DINO:
             out.final_event = Event.FAIL_GEYSER
+            steps.append(Change.create_fail(Event.FAIL_GEYSER, c.rider))
 
     if f.type == ItemData.TYPE.VOLCANO:
       var c:Change = Change.new(ChangeType.TICK, pos, f.id, null, null)
@@ -398,6 +408,7 @@ func tick_environment(out:BoardState)->Array[Change]:
           out.pawns.erase(pos)
           out._mark_pawn_dead(c.rider)
           if c.rider.type == PawnType.DINO:
+            steps.append(Change.create_fail(Event.FAIL_VULCANO, c.rider))
             out.final_event = Event.FAIL_VULCANO
 
         # shift plates
@@ -405,14 +416,15 @@ func tick_environment(out:BoardState)->Array[Change]:
         var shift_pos:Vector2i = pos - Global.DIRS[f.dir]
         var last_pos:Vector2i = stops[shift_pos] - Global.DIRS[f.dir]
         var last:PathCell = out.cells.get(last_pos)
-        var new_data:ItemData = ItemData.new()
-        new_data.id = out.next_item_id
-        new_data.type = last.data.type
-        new_data.rot = last.data.rot
-        out.next_item_id += 1
-        var new_plate:PathCell = PathCell.new(new_data)
-        # need to push in from under the volcano
-        steps.append_array(shift_plates(out, shift_pos, new_plate))
+        if last:
+          var new_data:ItemData = ItemData.new()
+          new_data.id = out.next_item_id
+          new_data.type = last.data.type
+          new_data.rot = last.data.rot
+          out.next_item_id += 1
+          var new_plate:PathCell = PathCell.new(new_data)
+          # need to push in from under the volcano
+          steps.append_array(shift_plates(out, shift_pos, new_plate))
 
       else:
         f.deadly = false

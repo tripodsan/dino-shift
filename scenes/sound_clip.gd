@@ -6,6 +6,9 @@ class_name SoundClip
 
 @export var volume_adjust:float
 
+## Prevents the same sfx played concurrently
+@export var exclusive:bool
+
 @export_tool_button('Play') var btn_play = _test_play
 
 func _test_play():

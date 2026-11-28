@@ -81,6 +81,8 @@ func _update_visual(quiet:bool = false):
 func _erupt(quiet:bool = false) -> void:
   _shake_rotation = Quaternion.IDENTITY
   if not quiet:
+    if not Engine.is_editor_hint():
+      SoundController.play_sfx(&'volcano_erupt')
     _lava_bomb.restart()
     _ash_cloud.restart()
   _show_lava_plate(quiet)

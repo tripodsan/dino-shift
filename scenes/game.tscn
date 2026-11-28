@@ -388,6 +388,14 @@ text = "Blue tried to swim in lava."
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="lab_failed_lava_field" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=1590843989]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Blue got toasty feet."
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [node name="lab_failed_meteor" type="Label" parent="CanvasLayer/gui/ui_failed/PanelContainer/VBoxContainer" unique_id=1156502310]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
