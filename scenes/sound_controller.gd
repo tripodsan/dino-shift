@@ -106,8 +106,8 @@ func bgm_quiet(enabled:bool)->void:
 
 
 
-func tween_sfx(tween:Tween, name:StringName)->void:
-  tween.tween_callback(play_sfx.bind(name))
+func tween_sfx(tween:Tween, clip_name:StringName)->void:
+  tween.tween_callback(play_sfx.bind(clip_name))
 
 func _get_free_player()->AudioStreamPlayer:
   for p:AudioStreamPlayer in sfx_players.get_children():
@@ -121,27 +121,27 @@ func _get_free_player()->AudioStreamPlayer:
 func _on_stream_finished(clip_name:StringName)->void:
   sfx_playing.erase(clip_name)
 
-func play_sfx(name:StringName, toggle:bool = false, volume_db:float = 0.0)->void:
-  prints('play', name)
-  var clip:SoundClip = sfx_clips[name]
+func play_sfx(clip_name:StringName, toggle:bool = false, volume_db:float = 0.0)->void:
+  prints('play', clip_name)
+  var clip:SoundClip = sfx_clips[clip_name]
   var player:AudioStreamPlayer = _get_free_player()
   if clip.exclusive:
-    if sfx_playing.has(name):
+    if sfx_playing.has(clip_name):
       return
-    sfx_playing[name] = true
-    player.finished.connect(_on_stream_finished.bind(name), CONNECT_ONE_SHOT)
+    sfx_playing[clip_name] = true
+    player.finished.connect(_on_stream_finished.bind(clip_name), CONNECT_ONE_SHOT)
 
   player.stream = clip.stream
   player.volume_db = volume_db if clip.volume_adjust == 0.0 else clip.volume_adjust
   player.play()
   if toggle:
-    sfx_looped[name] = player
+    sfx_looped[clip_name] = player
 
-func stop_sfx(name:StringName)->void:
-  var player:AudioStreamPlayer = sfx_looped.get(name)
+func stop_sfx(clip_name:StringName)->void:
+  var player:AudioStreamPlayer = sfx_looped.get(clip_name)
   if player:
     player.stop()
-    sfx_looped.erase(name)
+    sfx_looped.erase(clip_name)
 
 func _on_game_paused()->void:
   Global.change_volume(bg_player, -20)

@@ -5,10 +5,10 @@
 [ext_resource type="Resource" uid="uid://dm3xy6dv6l7mn" path="res://levels/level-01-01.tres" id="2_hxyu8"]
 [ext_resource type="Resource" uid="uid://clmfjjnfr70id" path="res://levels/level-01-02.tres" id="3_srcui"]
 [ext_resource type="Resource" uid="uid://b4yxvdbtnhssp" path="res://levels/level-01-03.tres" id="4_fpk0a"]
-[ext_resource type="Resource" uid="uid://bxynmi47sydvw" path="res://levels/level-01-04.tres" id="5_srcui"]
+[ext_resource type="Resource" uid="uid://c8mhu1gcns7qk" path="res://levels/level-01-04.tres" id="5_srcui"]
 [ext_resource type="Resource" uid="uid://cxl03caqxo6ev" path="res://levels/level-01-05.tres" id="6_fpk0a"]
 [ext_resource type="Resource" uid="uid://d245ew8l0yvp8" path="res://levels/level-01-06.tres" id="7_ig8hp"]
-[ext_resource type="Resource" path="res://levels/level-01-07.tres" id="8_6kdga"]
+[ext_resource type="Resource" uid="uid://dudpfy75b6ib6" path="res://levels/level-01-07.tres" id="8_6kdga"]
 
 [resource]
 script = ExtResource("2_hwi6c")

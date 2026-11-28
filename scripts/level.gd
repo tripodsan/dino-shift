@@ -445,5 +445,4 @@ func build_terrain()->void:
           var s := randf_range(0.8, 1.0)
           r.scale = Vector3(s, s, s)
           l.add_child(r)
-
       terrain.add_child(l)

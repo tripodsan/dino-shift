@@ -18,6 +18,8 @@ class_name Geysir
 @onready var _steam: CPUParticles3D = $steam
 @onready var _plume: CPUParticles3D = $plume
 
+@export var silent:bool = false
+
 var _tween: Tween
 var _steam_pressure:float = 0
 
@@ -49,7 +51,7 @@ func _update_visual(quiet:bool = false):
       update_steam(_steam_pressure)
 
 func erupt() -> void:
-  if not Engine.is_editor_hint():
+  if not Engine.is_editor_hint() and not silent:
     SoundController.play_sfx(&'geyser_erupt')
   _plume.restart()
 

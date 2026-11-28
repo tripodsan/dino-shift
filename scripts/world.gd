@@ -17,12 +17,11 @@ func _ready() -> void:
     level_data = GameController.editor_level.duplicate(true)
   else:
     level_data = GameController.current_level.duplicate(true)
-  load_level.call_deferred()
-  # todo - looks weird
   level.level_completed.connect(level_completed.emit)
   level.level_failed.connect(level_failed.emit)
   level.arrow_hover_enter.connect(_on_arrow_hover_enter)
   level.arrow_hover_exit.connect(_on_arrow_hover_exit)
+  load_level()
 
 func load_level()->void:
   level.spare_changed.connect(_on_spare_changed)

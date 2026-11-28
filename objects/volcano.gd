@@ -30,6 +30,8 @@ class_name Volcano
     turns_left = value
     _update_visual()
 
+@export var silent:bool = false
+
 var _shake_rotation:Quaternion = Quaternion.IDENTITY
 
 func _ready() -> void:
@@ -81,7 +83,7 @@ func _update_visual(quiet:bool = false):
 func _erupt(quiet:bool = false) -> void:
   _shake_rotation = Quaternion.IDENTITY
   if not quiet:
-    if not Engine.is_editor_hint():
+    if not Engine.is_editor_hint() and not silent:
       SoundController.play_sfx(&'volcano_erupt')
     _lava_bomb.restart()
     _ash_cloud.restart()

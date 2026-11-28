@@ -33,6 +33,10 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 
+[editor]
+
+movie_writer/movie_file="/Users/tripod/Downloads/dino-shift-movie.avi"
+
 [filesystem]
 
 import/blender/enabled=false
