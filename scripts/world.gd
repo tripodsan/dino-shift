@@ -3,6 +3,7 @@ class_name World
 
 @onready var level: Level = $level
 @onready var sim: LevelSim = $sim
+@onready var vhs_effect: VhsRewindEffect = %vhs_effect
 
 var level_data:LevelData
 
@@ -17,11 +18,11 @@ func _ready() -> void:
     level_data = GameController.editor_level.duplicate(true)
   else:
     level_data = GameController.current_level.duplicate(true)
+  load_level()
   level.level_completed.connect(level_completed.emit)
   level.level_failed.connect(level_failed.emit)
   level.arrow_hover_enter.connect(_on_arrow_hover_enter)
   level.arrow_hover_exit.connect(_on_arrow_hover_exit)
-  load_level()
 
 func load_level()->void:
   level.spare_changed.connect(_on_spare_changed)
@@ -45,12 +46,24 @@ func _unhandled_input(event):
     level.move_spare(3)
   elif event.is_action_pressed('plate_down'):
     level.move_spare(1)
+  elif event.is_action_pressed('undo_move'):
+    undo()
 
 func game_skip():
   level.perform_move(Vector2i.ZERO, true)
 
 func restart_level():
   level.reset()
+
+func undo()->void:
+  if GameController.state != GameController.STATE.PLAY or not level.can_undo():
+    return
+  GameController.set_state(GameController.STATE.UNDO)
+  vhs_effect.play()
+  level.freeze()
+  await get_tree().create_timer(.8).timeout
+  level.undo()
+  GameController.set_state(GameController.STATE.PLAY)
 
 func next_level()->bool:
   level_data = GameController.advance_level()

@@ -35,7 +35,7 @@ enum TYPE {
   ROCK_0111_CRACKED  = 0b11_0111,
   ROCK_1111_CRACKED  = 0b11_1111,
   # 0x1000 - ...
-  SPAWN =   FEATURE_OFFSET,
+  DINO  =   FEATURE_OFFSET,
   EXIT =    FEATURE_OFFSET + 1,
   VOLCANO = FEATURE_OFFSET + 2,
   METEOR =  FEATURE_OFFSET + 3,
@@ -53,7 +53,7 @@ enum TYPE {
 @export var props:Dictionary
 
 func is_feature()->bool:
-  return type >= TYPE.SPAWN
+  return type >= TYPE.DINO
 
 func is_plate()->bool:
   return type >= TYPE.PLATE_0000 and type <= TYPE.ROCK_1111

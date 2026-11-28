@@ -13,8 +13,6 @@ enum ChangeType {
   FAIL,   # level failed
 }
 
-enum PawnType { DINO, TREX }
-
 enum Event { NONE = 0, WIN, FAIL_TREX, FAIL_LAVA, FAIL_LAVA_PLATE, FAIL_METEOR, FAIL_VULCANO, FAIL_RAPTOR, FAIL_GEYSER }
 
 class PathCell:
@@ -60,12 +58,12 @@ class Feat:
     return ret
 
 class Pawn:
+  var type:ItemData.TYPE
   var id:int
-  var type:PawnType
   var dir:int
   var dead:bool
 
-  func _init(p_id:int, p_type:PawnType, p_dir:int):
+  func _init(p_id:int, p_type:ItemData.TYPE, p_dir:int):
     id = p_id
     type = p_type
     dir = p_dir
@@ -143,10 +141,10 @@ func _init_board(data:LevelData)->void:
 
   for pos:Vector2i in data.features:
     var d:ItemData = data.features[pos]
-    if d.type == ItemData.TYPE.SPAWN:
-      pawns[pos] = Pawn.new(d.id, PawnType.DINO, d.rot)
+    if d.type == ItemData.TYPE.DINO:
+      pawns[pos] = Pawn.new(d.id, ItemData.TYPE.DINO, d.rot)
     elif d.type == ItemData.TYPE.TREX:
-      pawns[pos] = Pawn.new(d.id, PawnType.TREX, d.rot)
+      pawns[pos] = Pawn.new(d.id, ItemData.TYPE.TREX, d.rot)
     elif d.type == ItemData.TYPE.EXIT:
       goal = pos
     elif d.type == ItemData.TYPE.GEYSER:
@@ -281,7 +279,7 @@ func shift_plates(out:BoardState, pos:Vector2i, new_plate:PathCell = null)->Arra
           out.spares.append(prev_cell)
         changes.append(Change.new(ChangeType.DELETE, p, d, prev_cell, prev_rider))
         if prev_rider:
-          if prev_rider.type == PawnType.DINO:
+          if prev_rider.type == ItemData.TYPE.DINO:
             out._mark_pawn_dead(prev_rider)
             out.final_event = Event.FAIL_LAVA
             changes.append(Change.create_fail(Event.FAIL_LAVA, prev_rider))
@@ -308,11 +306,11 @@ func _get_pawn_step(pos:Vector2i, p:Pawn)->Change:
     var np:Pawn = pawns.get(new_pos)
     if np:
       # only allow id pawn is TREX and other is DINO
-      if not (np.type == PawnType.DINO and p.type == PawnType.TREX):
+      if not (np.type == ItemData.TYPE.DINO and p.type == ItemData.TYPE.TREX):
         continue
     # check id the next cell is deadly
     var f:Feat = features.get(new_pos)
-    if f and f.deadly and p.type == PawnType.TREX:
+    if f and f.deadly and p.type == ItemData.TYPE.TREX:
       continue
 
     # check if this cell has an exit in this direction
@@ -338,7 +336,7 @@ func move_pawns(out:BoardState)->Array[Change]:
   var steps:Array[Change] = []
   for pos:Vector2i in out.pawns.keys():
     var p:Pawn = out.pawns[pos]
-    if p.type == PawnType.DINO:
+    if p.type == ItemData.TYPE.DINO:
       var ps:Change = out._get_pawn_step(pos, p)
       if ps:
         steps.append(ps)
@@ -360,7 +358,7 @@ func move_pawns(out:BoardState)->Array[Change]:
 
   for pos:Vector2i in out.pawns.keys():
     var p:Pawn = out.pawns[pos]
-    if p.type == PawnType.TREX:
+    if p.type == ItemData.TYPE.TREX:
       var ps:Change = out._get_pawn_step(pos, p)
       if ps:
         steps.append(ps)
@@ -389,7 +387,7 @@ func tick_environment(out:BoardState)->Array[Change]:
         c.rider = out.pawns.get(pos)
         if c.rider:
           out.pawns.erase(pos)
-          if c.rider.type == PawnType.DINO:
+          if c.rider.type == ItemData.TYPE.DINO:
             out.final_event = Event.FAIL_GEYSER
             steps.append(Change.create_fail(Event.FAIL_GEYSER, c.rider))
 
@@ -407,7 +405,7 @@ func tick_environment(out:BoardState)->Array[Change]:
         if c.rider:
           out.pawns.erase(pos)
           out._mark_pawn_dead(c.rider)
-          if c.rider.type == PawnType.DINO:
+          if c.rider.type == ItemData.TYPE.DINO:
             steps.append(Change.create_fail(Event.FAIL_VULCANO, c.rider))
             out.final_event = Event.FAIL_VULCANO
 

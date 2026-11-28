@@ -60,6 +60,21 @@ func perform_move(pos:Vector2i, skip_plates:bool)->void:
   _apply_pawn_steps(step)
   _apply_environment(step)
 
+func can_undo()->bool:
+  return _sim.can_undo()
+
+func undo()->void:
+  board.reset_from_state(_sim.undo())
+  _update_move_indicators()
+  _notify_spare_change()
+
+# hack to freeze the level during the rewind animation
+func freeze()->void:
+  if _tween:
+    _tween.kill()
+    _tween = null
+  board.freeze()
+
 func _apply_plate_changes(step:LevelSim.Step)->void:
   var changes:Array[BoardState.Change] = step.plate_moves
   if changes.is_empty(): return
@@ -85,14 +100,6 @@ func _move_plates(changes:Array[BoardState.Change], step:LevelSim.Step):
         else:
           var d:Dino = board.get_feature(c.rider.id)
           _tween.parallel().tween_property(d, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
-
-    #elif c.type == BoardState.ChangeType.FAIL:
-      #if c.event != BoardState.Event.FAIL_LAVA:
-        ## sinking in the the lava is handled below when the plate is deleted
-        #var d:Dino = board.get_feature(c.rider.id)
-        #_tween.tween_subtween(_create_dino_death_tween(d))
-
-
     elif c.type == BoardState.ChangeType.DELETE:
       var p:Plate = board.get_plate(c.cell.id)
       p.set_cracked(false)

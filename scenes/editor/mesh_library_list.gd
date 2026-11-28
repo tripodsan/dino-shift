@@ -18,7 +18,7 @@ var item_titles = {
   'rock_1111': 'Cross*',
   'rock_0101': 'Straight*',
 
-  'spawn': 'Start',
+  'dino': 'Start',
   'trex': 'T-Rex',
   'exit': 'Exit',
   'geyser': 'Geyser',

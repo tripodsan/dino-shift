@@ -200,7 +200,7 @@ data = {
 image = SubResource("Image_ljqd5")
 
 [resource]
-item/0/name = "spawn"
+item/0/name = "dino"
 item/0/mesh = SubResource("CylinderMesh_ophlc")
 item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/0/mesh_cast_shadow = 1

@@ -7,7 +7,7 @@ class_name Dino
 @onready var debug: Node3D = $debug
 
 var types:Dictionary[ItemData.TYPE, Dictionary] = {
-  ItemData.TYPE.SPAWN: {
+  ItemData.TYPE.DINO: {
     'scn': preload('res://objects/dino_baby.tscn'),
     'mat': preload('res://objects/indicator_dino.material')
   },

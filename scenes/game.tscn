@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://dsj2gto3tgcbw" path="res://assets/rotate_cw.svg" id="11_ir15t"]
 [ext_resource type="Script" uid="uid://c342affafq5k8" path="res://scripts/ui/btn_exit_to_title.gd" id="11_kvuet"]
 [ext_resource type="Script" uid="uid://b2wpnaceef7qf" path="res://scripts/ui/btn_exit_to_editor.gd" id="12_dinhu"]
+[ext_resource type="Shader" uid="uid://fyj7e4x0o3yj" path="res://shader/vhs.gdshader" id="16_ca42v"]
+[ext_resource type="Script" uid="uid://b5qdnp8yiipyn" path="res://scenes/vhs_effect.gd" id="17_rysoc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0uvjf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -40,6 +42,19 @@ fractal_octaves = 2
 material = ExtResource("6_trtic")
 size = Vector2(62, 30)
 orientation = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hqkmm"]
+shader = ExtResource("16_ca42v")
+shader_parameter/intensity = 0.0
+shader_parameter/roll_speed = -1.5
+shader_parameter/line_count = 220.0
+shader_parameter/max_shift = 0.05
+shader_parameter/jitter_amount = 0.25
+shader_parameter/band_frequency = 5.0
+shader_parameter/noise_amount = 0.7
+shader_parameter/chroma_shift = 0.006
+shader_parameter/scanline_strength = 0.2
+shader_parameter/desaturation = 0.35
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hqkmm"]
 
@@ -102,6 +117,21 @@ cast_shadow = 0
 mesh = SubResource("QuadMesh_hqkmm")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1883214002]
+
+[node name="vhs_effect" type="ColorRect" parent="CanvasLayer" unique_id=1735732084]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_hqkmm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("17_rysoc")
+ramp_in_time = 0.2
+hold_time = 0.4
+ramp_out_time = 0.2
 
 [node name="hud" type="Control" parent="CanvasLayer" unique_id=1707246737]
 layout_mode = 3
@@ -212,6 +242,10 @@ layout_mode = 2
 [node name="btn_pass" type="Button" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2" unique_id=622105361 groups=["sfx_default"]]
 layout_mode = 2
 text = "Pass"
+
+[node name="btn_undo" type="Button" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2" unique_id=1196953993 groups=["sfx_default"]]
+layout_mode = 2
+text = "Undo"
 
 [node name="VSeparator" type="VSeparator" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2" unique_id=377644592]
 layout_mode = 2
@@ -548,6 +582,7 @@ layout_mode = 2
 text = "Exit to Title"
 
 [connection signal="pressed" from="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2/btn_pass" to="." method="_on_btn_pass_pressed"]
+[connection signal="pressed" from="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2/btn_undo" to="." method="_on_btn_undo_pressed"]
 [connection signal="pressed" from="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2/btn_restart" to="." method="_on_btn_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2/btn_menu" to="." method="_on_btn_menu_pressed"]
 [connection signal="pressed" from="CanvasLayer/hud/margin/bot_left/VBoxContainer/HBoxContainer2/btn_rot_ccw" to="world" method="_on_btn_rot_ccw_pressed"]

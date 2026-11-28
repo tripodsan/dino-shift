@@ -8,6 +8,8 @@ var best_score:int # todo: not happy this lives here
 
 var board_state:BoardState
 
+var history:Array[BoardState] = []
+
 signal state_updated()
 
 signal level_updated()
@@ -46,6 +48,7 @@ func compute_next_step(pos:Vector2i, skip_plates:bool)->Step:
 
 func simulate(pos:Vector2i, skip_plates:bool)->Step:
   var step:Step = compute_next_step(pos, skip_plates)
+  history.append(board_state)
   board_state = step.state
   state_updated.emit()
   return step
@@ -61,3 +64,12 @@ func get_step_count()->int:
 
 func get_geyser(pos:Vector2i)->BoardState.Feat:
   return board_state.get_geyser(pos)
+
+func can_undo()->bool:
+  return not history.is_empty()
+
+func undo()->BoardState:
+  assert(can_undo())
+  board_state = history.pop_back()
+  state_updated.emit()
+  return board_state

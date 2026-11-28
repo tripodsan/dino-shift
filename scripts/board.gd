@@ -4,7 +4,7 @@ class_name Board
 var scn_plate := preload('res://objects/plate.tscn')
 
 var ITEM_SCENES:Dictionary[ItemData.TYPE, PackedScene] = {
-  ItemData.TYPE.SPAWN: preload('res://objects/dino.tscn'),
+  ItemData.TYPE.DINO: preload('res://objects/dino.tscn'),
   ItemData.TYPE.EXIT:  preload('res://objects/nest.tscn'),
   ItemData.TYPE.VOLCANO:  preload('res://objects/volcano.tscn'),
   #ItemData.TYPE.METEOR
@@ -88,6 +88,64 @@ func create_feature_node(pos:Vector2i, d:ItemData)->Feature:
     f.turns_total = d.get_prop(&'tt', 3)
     f.turns_left = d.get_prop(&'tl', f.turns_total)
   return f
+
+func reset_from_state(state:BoardState)->void:
+  reset()
+  for pos:Vector2i in state.cells:
+    var c:BoardState.PathCell = state.cells[pos]
+    var p := create_plate_node(pos, c.data)
+    add_child(p)
+    assert(not _plates_cache.has(c.id))
+    _plates_cache[c.id] = p
+  for pos:Vector2i in state.pawns:
+    var p:BoardState.Pawn = state.pawns[pos]
+    var d:ItemData = ItemData.new()
+    d.id = p.id
+    d.rot = p.dir
+    d.type = p.type
+    var n := create_feature_node(pos, d)
+    add_child(n)
+    assert(not _features_cache.has(p.id))
+    _features_cache[p.id] = n
+  for c:BoardState.PathCell in state.spares:
+    var p:Plate = create_plate_node(Vector2i.ZERO, c.data)
+    add_child(p)
+    p.visible = false
+    assert(not _plates_cache.has(c.id))
+    _plates_cache[c.id] = p
+  for pos:Vector2i in state.features:
+    var f:BoardState.Feat = state.features[pos]
+    var d:ItemData = ItemData.new()
+    d.type = f.type
+    d.id = f.id
+    d.rot = f.dir
+    d.props[&'tt'] = f.turns_total
+    d.props[&'tl'] = f.turns_left
+    if f.type == ItemData.TYPE.VOLCANO:
+      # hack, since volcano in state is placed where the lava field is
+      pos -= Global.DIRS[f.dir]
+      # also add a solid plate underneath...
+      var p:Plate = scn_plate.instantiate()
+      p.type = ItemData.TYPE.ROCK_0000
+      p.position = Vector3(pos.x, 0, pos.y)
+      add_child(p)
+      # check if volcano was deadly, i.e. if it had a lava field
+
+    var n := create_feature_node(pos, d)
+    _features_cache[d.id] = n
+    add_child(n)
+    if f.type == ItemData.TYPE.VOLCANO:
+      if f.deadly:
+        n._show_lava_plate(true)
+    elif f.type == ItemData.TYPE.GEYSER:
+      var c:BoardState.PathCell = state.cells.get(pos)
+      if c:
+        _plates_cache.get(c.id).set_cracked(true)
+
+# hack to freeze the features during undo animation
+func freeze():
+  for f:Feature in _features_cache.values():
+    f.freeze(true)
 
 func load_level(data:LevelData)->void:
   _bb_min = Vector2i(INT32_MAX, INT32_MAX)

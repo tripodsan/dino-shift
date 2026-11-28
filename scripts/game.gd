@@ -1,7 +1,6 @@
 extends Node3D
 
 @onready var world: World = $world
-
 @onready var gui: GameGui = %gui
 
 func _ready() -> void:
@@ -66,9 +65,11 @@ func _on_level_failed(event:BoardState.Event)->void:
 func _on_btn_pass_pressed() -> void:
   world.game_skip()
 
-
 func _on_btn_restart_pressed() -> void:
   restart_level()
 
 func _on_btn_menu_pressed() -> void:
   show_pause_menu(true)
+
+func _on_btn_undo_pressed() -> void:
+  world.undo()

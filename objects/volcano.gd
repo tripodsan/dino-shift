@@ -44,6 +44,7 @@ func _ready() -> void:
   lava_plate.set_surface_override_material(1, plate_mat)
   lava_plate.hide()
   _update_visual(true)
+  freeze(false)
 
 func _process(delta: float) -> void:
   if _rot_modified and visual:

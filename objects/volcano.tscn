@@ -97,8 +97,7 @@ mesh = SubResource("BoxMesh_wsyd1")
 [node name="vulcano" parent="visual" unique_id=903822643 instance=ExtResource("1_4ih1g")]
 
 [node name="lava_plate" parent="visual/vulcano" index="0" unique_id=997912546]
-transform = Transform3D(0.9, 0, 0, 0, 0, 0, 0, 0, 0.9, 1, -0.06494861, 0)
-visible = false
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 1, -0.06494861, 0)
 surface_material_override/1 = ExtResource("3_qdyp4")
 
 [node name="volcano" parent="visual/vulcano" index="1" unique_id=1992403416]
@@ -115,7 +114,6 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 1, 0, 0)
 type = 5
 
 [node name="smoke" type="CPUParticles3D" parent="visual" unique_id=104454693]
-process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56451416, 0)
 cast_shadow = 0
 amount = 20
@@ -134,7 +132,6 @@ color = Color(0.53333336, 0.53333336, 0.53333336, 1)
 color_ramp = SubResource("Gradient_pttnk")
 
 [node name="lava_bomb" type="CPUParticles3D" parent="visual" unique_id=147736076]
-process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5216522, 0)
 emitting = false
 amount = 40
@@ -149,7 +146,6 @@ initial_velocity_max = 3.6
 scale_amount_curve = SubResource("Curve_pttnk")
 
 [node name="ash_cloud" type="CPUParticles3D" parent="visual" unique_id=555359021]
-process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56451416, 0)
 cast_shadow = 0
 emitting = false

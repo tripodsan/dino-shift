@@ -8,6 +8,12 @@ band_db/1000_hz = -29.1
 band_db/3200_hz = -37.1
 band_db/10000_hz = -60.0
 
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_j3pel"]
+resource_name = "LowPassFilter"
+
+[sub_resource type="AudioEffectPitchShift" id="AudioEffectPitchShift_j3pel"]
+resource_name = "PitchShift"
+
 [resource]
 bus/1/name = &"bgm"
 bus/1/solo = false
@@ -17,6 +23,10 @@ bus/1/volume_db = -0.030508041
 bus/1/send = &"Master"
 bus/1/effect/0/effect = SubResource("AudioEffectEQ_j3pel")
 bus/1/effect/0/enabled = false
+bus/1/effect/1/effect = SubResource("AudioEffectLowPassFilter_j3pel")
+bus/1/effect/1/enabled = true
+bus/1/effect/2/effect = SubResource("AudioEffectPitchShift_j3pel")
+bus/1/effect/2/enabled = true
 bus/2/name = &"sfx"
 bus/2/solo = false
 bus/2/mute = false

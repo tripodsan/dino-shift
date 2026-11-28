@@ -156,3 +156,19 @@ func play_intro():
 
 func stop_intro():
   Global.change_volume(intro_player, -80, 3.0, true)
+
+func play_tape_sound(ramp_in_time, hold_time, ramp_out_time) -> void:
+  var bus := AudioServer.get_bus_index(&'bgm')
+  var low_pass := AudioServer.get_bus_effect(bus, 1) as AudioEffectLowPassFilter
+  AudioServer.set_bus_effect_enabled(bus, 1, true)
+  var shift := AudioServer.get_bus_effect(bus, 2) as AudioEffectPitchShift
+  AudioServer.set_bus_effect_enabled(bus, 2, true)
+  var tween := create_tween().set_parallel()
+  tween.tween_property(shift, 'pitch_scale', 2.5, ramp_in_time)
+  tween.tween_property(low_pass, 'cutoff_hz', 1800.0, ramp_in_time)
+  tween.chain().tween_interval(hold_time)
+  tween.chain().tween_property(shift, 'pitch_scale', 1.0, ramp_out_time)
+  tween.parallel().tween_property(low_pass, 'cutoff_hz', 20000.0, ramp_out_time)
+  tween.tween_callback(func (): AudioServer.set_bus_effect_enabled(bus, 1, false))
+  tween.tween_callback(func (): AudioServer.set_bus_effect_enabled(bus, 2, false))
+  play_sfx(&'rewind')

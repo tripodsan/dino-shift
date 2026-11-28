@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://bpyarrinal5es" path="res://assets/sfx/fail_lava.wav" id="9_3oiy2"]
 [ext_resource type="AudioStream" uid="uid://cka8kmjx41txc" path="res://assets/sfx/geyser_erupt.mp3" id="11_axpwm"]
 [ext_resource type="AudioStream" uid="uid://cgfomf6k3xff" path="res://assets/sfx/volcano_erupt.mp3" id="11_hcclf"]
+[ext_resource type="AudioStream" uid="uid://b67igavocckuw" path="res://assets/sfx/rewind.mp3" id="16_dqau4"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_o0j2w"]
 clip_count = 3
@@ -47,13 +48,11 @@ script = ExtResource("1_li6tn")
 [node name="ui_btn_click" type="Node" parent="clips" unique_id=1437987839]
 script = ExtResource("2_e4s2f")
 stream = ExtResource("7_vbr7p")
-exclusive = null
 
 [node name="ui_btn_focus" type="Node" parent="clips" unique_id=630805868]
 script = ExtResource("2_e4s2f")
 stream = ExtResource("6_0j34q")
 volume_adjust = -10.0
-exclusive = null
 
 [node name="ui_rot_left" type="Node" parent="clips" unique_id=1512978473]
 script = ExtResource("2_e4s2f")
@@ -71,13 +70,11 @@ stream = ExtResource("7_dc2yd")
 script = ExtResource("2_e4s2f")
 stream = ExtResource("5_3oiy2")
 volume_adjust = 5.0
-exclusive = null
 
 [node name="fail_lava" type="Node" parent="clips" unique_id=121602317]
 script = ExtResource("2_e4s2f")
 stream = ExtResource("9_3oiy2")
 volume_adjust = 10.0
-exclusive = null
 
 [node name="fail_lava_plate" type="Node" parent="clips" unique_id=1162392009]
 script = ExtResource("2_e4s2f")
@@ -86,17 +83,14 @@ stream = ExtResource("7_20e81")
 [node name="fail_trex" type="Node" parent="clips" unique_id=819117522]
 script = ExtResource("2_e4s2f")
 stream = ExtResource("7_0j34q")
-exclusive = null
 
 [node name="plate_slide" type="Node" parent="clips" unique_id=935117811]
 script = ExtResource("2_e4s2f")
 stream = ExtResource("8_0j34q")
-exclusive = null
 
 [node name="level_win" type="Node" parent="clips" unique_id=1744732935]
 script = ExtResource("2_e4s2f")
 stream = ExtResource("8_pc7bv")
-exclusive = null
 
 [node name="geyser_erupt" type="Node" parent="clips" unique_id=863396311]
 script = ExtResource("2_e4s2f")
@@ -107,6 +101,10 @@ exclusive = true
 script = ExtResource("2_e4s2f")
 stream = ExtResource("11_hcclf")
 exclusive = true
+
+[node name="rewind" type="Node" parent="clips" unique_id=1388287668]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("16_dqau4")
 
 [node name="bg_player" type="AudioStreamPlayer" parent="." unique_id=638255902]
 process_mode = 3

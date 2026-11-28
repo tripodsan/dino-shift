@@ -30,9 +30,8 @@ func _ready():
     _steam.queue_free()
     _plume.queue_free()
     return
-
-  turns_left = turns_total
   _update_visual(true)
+  freeze(false)
 
 func _update_visual(quiet:bool = false):
   if not badge: return
