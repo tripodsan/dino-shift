@@ -5,17 +5,18 @@ class_name GameGui
 @onready var ui_failed: UIFailed = $ui_failed
 @onready var ui_success: Control = $ui_success
 @onready var ui_thank_you: CenterContainer = $ui_thank_you
+@onready var ui_settings: UIDialogSettings = $ui_settings
 
 @onready var all_ui:Array[Control] = [
   ui_pause,
   ui_failed,
   ui_success,
-  ui_thank_you
+  ui_thank_you,
+  ui_settings
 ]
 
 signal continue_pressed()
 signal restart_pressed()
-signal settings_pressed()
 signal exit_pressed()
 signal exit_to_editor_pressed()
 signal next_level_pressed()
@@ -31,6 +32,14 @@ func show_menu(p_show:bool)->void:
 func show_success()->void:
   ui_success.visible = true
   ui_success.find_next_valid_focus().grab_focus()
+
+func show_settings()->void:
+  ui_pause.visible = false  # this is a bit a hack, but we don't want the focus to go back to the menu
+  ui_settings.open()
+  ui_settings.settings_applied.connect(_on_settings_applied, CONNECT_ONE_SHOT)
+
+func _on_settings_applied(_applied:bool)->void:
+  ui_pause.visible = true
 
 func show_failed(event:BoardState.Event)->void:
   ui_failed.visible = true
@@ -52,7 +61,7 @@ func _on_btn_restart_pressed() -> void:
   restart_pressed.emit()
 
 func _on_btn_settings_pressed() -> void:
-  settings_pressed.emit()
+  show_settings()
 
 func _on_btn_exit_to_title_pressed() -> void:
   exit_pressed.emit()

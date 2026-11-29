@@ -57,8 +57,9 @@ text = "Select Level"
 horizontal_alignment = 1
 
 [node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=167101631]
+visible = false
 layout_mode = 2
-theme_override_constants/separation = 60
+theme_override_constants/separation = -30
 theme_override_styles/separator = SubResource("StyleBoxEmpty_hqkmm")
 
 [node name="levels" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=797307572]
@@ -67,7 +68,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 32
-columns = 4
+columns = 6
 
 [node name="lvl_01" parent="MarginContainer/VBoxContainer/levels" unique_id=855799026 instance=ExtResource("2_p0wlc")]
 layout_mode = 2
@@ -91,4 +92,34 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="lvl_08" parent="MarginContainer/VBoxContainer/levels" unique_id=1958811446 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_09" parent="MarginContainer/VBoxContainer/levels" unique_id=361038135 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_10" parent="MarginContainer/VBoxContainer/levels" unique_id=1458955794 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_11" parent="MarginContainer/VBoxContainer/levels" unique_id=373094967 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_12" parent="MarginContainer/VBoxContainer/levels" unique_id=665172643 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_13" parent="MarginContainer/VBoxContainer/levels" unique_id=181557599 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_14" parent="MarginContainer/VBoxContainer/levels" unique_id=1962905831 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_15" parent="MarginContainer/VBoxContainer/levels" unique_id=1505381926 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_16" parent="MarginContainer/VBoxContainer/levels" unique_id=748383049 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_17" parent="MarginContainer/VBoxContainer/levels" unique_id=1229656368 instance=ExtResource("2_p0wlc")]
+layout_mode = 2
+
+[node name="lvl_18" parent="MarginContainer/VBoxContainer/levels" unique_id=644829374 instance=ExtResource("2_p0wlc")]
 layout_mode = 2

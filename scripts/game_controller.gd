@@ -1,24 +1,27 @@
 extends Node
 
-enum STATE { TITLE, LEVEL_SELECT, LEVEL_EDITOR, PLAY, PAUSED, UNDO, LEVEL_SUCCESS, LEVEL_FAILED, REGION_CLEARED }
+enum STATE { TITLE, CREDITS, SETTINGS, LEVEL_SELECT, LEVEL_EDITOR, PLAY, PAUSED, UNDO, LEVEL_SUCCESS, LEVEL_FAILED, REGION_CLEARED }
 
 var state:STATE = STATE.TITLE
 
 var scn_title = preload('res://scenes/title.tscn')
 var scn_level_select = preload('res://scenes/level_select.tscn')
 var scn_game = preload('res://scenes/game.tscn')
+var scn_credits = preload('res://scenes/credits.tscn')
+var scn_settings = preload('res://scenes/settings.tscn')
 var scn_edit = preload('res://scenes/editor/level_editor.scn')
 
 var WORLD_01:LevelList = preload('res://levels/worlds/world_01.tres')
 
 var save_file:SaveFile
 
+var settings:GameSettings
+
 signal state_changed(s:STATE)
 
 func _ready() -> void:
   save_file = SaveFile.load()
-  #if OS.get_cmdline_args().has('skip-title'):
-    #start_game.call_deferred()
+  load_settings()
 
 # level editor hack
 var editor_level:LevelData
@@ -57,6 +60,12 @@ func show_title():
   get_tree().change_scene_to_packed(scn_title)
   get_tree().paused = false
 
+func show_credits():
+  get_tree().change_scene_to_packed(scn_credits)
+
+func show_settings():
+  get_tree().change_scene_to_packed(scn_settings)
+
 func exit_game():
   get_tree().quit()
 
@@ -66,3 +75,16 @@ func open_level_edit():
 
 func save_game():
   save_file.save()
+
+# --------------------------------
+# settings
+const PATH_SETTINGS = 'user://settings.tres'
+
+func load_settings()->void:
+  if FileAccess.file_exists(PATH_SETTINGS):
+    settings = ResourceLoader.load(PATH_SETTINGS)
+  else:
+    settings = GameSettings.new()
+
+func save_settings():
+  ResourceSaver.save(settings, PATH_SETTINGS)

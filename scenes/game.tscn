@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://b2wpnaceef7qf" path="res://scripts/ui/btn_exit_to_editor.gd" id="12_dinhu"]
 [ext_resource type="Shader" uid="uid://fyj7e4x0o3yj" path="res://shader/vhs.gdshader" id="16_ca42v"]
 [ext_resource type="Script" uid="uid://b5qdnp8yiipyn" path="res://scenes/vhs_effect.gd" id="17_rysoc"]
+[ext_resource type="PackedScene" uid="uid://bv3wy803e7v1s" path="res://scenes/dlg_settings.tscn" id="18_ssvqc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0uvjf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -580,6 +581,14 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_g4wr8")
 [node name="btn_exit_to_title" type="Button" parent="CanvasLayer/gui/ui_thank_you/PanelContainer/VBoxContainer" unique_id=988276323 groups=["sfx_default"]]
 layout_mode = 2
 text = "Exit to Title"
+
+[node name="ui_settings" parent="CanvasLayer/gui" unique_id=1334611827 instance=ExtResource("18_ssvqc")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="pressed" from="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2/btn_pass" to="." method="_on_btn_pass_pressed"]
 [connection signal="pressed" from="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer2/btn_undo" to="." method="_on_btn_undo_pressed"]

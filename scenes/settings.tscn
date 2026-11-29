@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ctyrcg4l0ah71"]
+
+[ext_resource type="Theme" uid="uid://ygvn5vjy8hfv" path="res://title_theme.tres" id="1_r6d6q"]
+[ext_resource type="Script" uid="uid://dmwdy1m5o8jhm" path="res://scenes/settings.gd" id="2_6wm04"]
+[ext_resource type="PackedScene" uid="uid://bv3wy803e7v1s" path="res://scenes/dlg_settings.tscn" id="3_6wm04"]
+
+[node name="settings" type="Control" unique_id=244116009]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_r6d6q")
+script = ExtResource("2_6wm04")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=70397865]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.52156866, 0.5019608, 0.3019608, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1461755557]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label2" type="Label" parent="MarginContainer" unique_id=664791367]
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"TitleLabel"
+theme_override_colors/font_color = Color(0.9935295, 0.7251468, 0.3046738, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.0627451)
+theme_override_constants/shadow_offset_x = -5
+theme_override_constants/shadow_offset_y = 10
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="dlg_settings" parent="MarginContainer" unique_id=1334611827 instance=ExtResource("3_6wm04")]
+layout_mode = 2
+
+[connection signal="settings_applied" from="MarginContainer/dlg_settings" to="." method="_on_dlg_settings_settings_applied"]

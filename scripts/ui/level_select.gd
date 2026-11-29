@@ -22,3 +22,7 @@ func _ready() -> void:
 
 func _on_level_selected(d:LevelData)->void:
   GameController.start_game(d)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+  if event.is_action_pressed('menu'):
+    GameController.show_title()

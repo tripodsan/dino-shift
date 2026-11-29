@@ -279,19 +279,20 @@ func _hide_move_indicators()->void:
 
 func _update_move_indicators()->void:
   _hide_move_indicators()
+  var skull_enabled = GameController.settings.show_death_hints
   var step = _sim.compute_next_step(current_spare_pos, current_spare_pos == Vector2i.MIN)
   for ps:BoardState.Change in step.pawn_moves:
     var d:Dino = board.get_feature(ps.rider.id)
     if ps.type == BoardState.ChangeType.MOVE:
       d.set_indicator(ps.pos, ps.dir)
-    elif ps.type == BoardState.ChangeType.FAIL:
+    elif ps.type == BoardState.ChangeType.FAIL and skull_enabled:
       d.set_hint_skull(true)
   for ps:BoardState.Change in step.plate_moves:
-    if ps.type == BoardState.ChangeType.FAIL:
+    if ps.type == BoardState.ChangeType.FAIL and skull_enabled:
       var d:Dino = board.get_feature(ps.rider.id)
       d.set_hint_skull(true)
   for ps:BoardState.Change in step.env_moves:
-    if ps.type == BoardState.ChangeType.FAIL:
+    if ps.type == BoardState.ChangeType.FAIL and skull_enabled:
       var d:Dino = board.get_feature(ps.rider.id)
       d.set_hint_skull(true)
 
@@ -336,12 +337,14 @@ func _apply_environment(step:LevelSim.Step)->void:
           env_tween.parallel().tween_callback(func (): g.turns_left = f.turns_left)
       ItemData.TYPE.METEOR:
         var g:Feature = board.get_feature(f.id)
-        env_tween.parallel().tween_callback(func (): g.turns_left = f.turns_left)
         if c.type == BoardState.ChangeType.ERUPT:
+          env_tween.parallel().tween_callback(func (): g.turns_left = 0)
           env_tween.tween_await(g.impact_finished)
           if c.rider:
             var d:Dino = board.get_feature(c.rider.id)
             g.target_pawn = d
+        else:
+          env_tween.parallel().tween_callback(func (): g.turns_left = f.turns_left)
 
   if env_tween:
     _tween.tween_subtween(env_tween)

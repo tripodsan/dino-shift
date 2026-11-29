@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://bv3wy803e7v1s"]
+
+[ext_resource type="Script" uid="uid://c1u5gydhuqamb" path="res://scripts/ui/dlg_settings.gd" id="1_hpnus"]
+[ext_resource type="Theme" uid="uid://5ptvqjqbamu1" path="res://ui_theme.tres" id="2_as6uy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3ivag"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hqkmm"]
+
+[node name="dlg_settings" type="CenterContainer" unique_id=1334611827]
+script = ExtResource("1_hpnus")
+
+[node name="panel" type="PanelContainer" parent="." unique_id=636961024]
+layout_mode = 2
+theme = ExtResource("2_as6uy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="panel" unique_id=549624052]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="panel/VBoxContainer" unique_id=1543595243]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_colors/font_color = Color(0.9935295, 0.7251468, 0.3046738, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.0627451)
+theme_override_constants/shadow_offset_x = -5
+theme_override_constants/shadow_offset_y = 10
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="panel/VBoxContainer" unique_id=2056032503]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxEmpty_3ivag")
+
+[node name="GridContainer" type="GridContainer" parent="panel/VBoxContainer" unique_id=1205278523]
+layout_mode = 2
+theme_override_constants/h_separation = 63
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="lab_death_hints" type="Label" parent="panel/VBoxContainer/GridContainer" unique_id=1639700865]
+layout_mode = 2
+text = "Show death hints:"
+horizontal_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="panel/VBoxContainer/GridContainer" unique_id=1544689237]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="lab_off" type="Label" parent="panel/VBoxContainer/GridContainer/HBoxContainer" unique_id=875943159]
+layout_mode = 2
+text = "OFF"
+horizontal_alignment = 2
+
+[node name="btn_death_hints" type="CheckButton" parent="panel/VBoxContainer/GridContainer/HBoxContainer" unique_id=1215999061]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+button_pressed = true
+
+[node name="lab_on" type="Label" parent="panel/VBoxContainer/GridContainer/HBoxContainer" unique_id=804603199]
+layout_mode = 2
+text = "ON"
+horizontal_alignment = 2
+
+[node name="lab_vol_master" type="Label" parent="panel/VBoxContainer/GridContainer" unique_id=1777243968]
+layout_mode = 2
+text = "Master volume:"
+horizontal_alignment = 2
+
+[node name="edit_vol_master" type="HSlider" parent="panel/VBoxContainer/GridContainer" unique_id=960950596]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 0.8
+scrollable = false
+tick_count = 6
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="lab_vol_bgm" type="Label" parent="panel/VBoxContainer/GridContainer" unique_id=116395095]
+layout_mode = 2
+text = "Music volume:"
+horizontal_alignment = 2
+
+[node name="edit_vol_bgm" type="HSlider" parent="panel/VBoxContainer/GridContainer" unique_id=546571344]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 0.8
+scrollable = false
+tick_count = 6
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="lab_vol_sfx" type="Label" parent="panel/VBoxContainer/GridContainer" unique_id=1122509472]
+layout_mode = 2
+text = "SFX volume:"
+horizontal_alignment = 2
+
+[node name="edit_vol_sfx" type="HSlider" parent="panel/VBoxContainer/GridContainer" unique_id=368597210]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 0.8
+scrollable = false
+tick_count = 6
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="lab_clear" type="Label" parent="panel/VBoxContainer/GridContainer" unique_id=768991180]
+layout_mode = 2
+text = "Clear user data:"
+horizontal_alignment = 2
+
+[node name="btn_clear" type="Button" parent="panel/VBoxContainer/GridContainer" unique_id=381183992 groups=["sfx_default"]]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "Clear"
+
+[node name="HSeparator" type="HSeparator" parent="panel/VBoxContainer" unique_id=1923800730]
+layout_mode = 2
+theme_override_constants/separation = 16
+theme_override_styles/separator = SubResource("StyleBoxEmpty_3ivag")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="panel/VBoxContainer" unique_id=1547439581]
+layout_mode = 2
+
+[node name="btn_ok" type="Button" parent="panel/VBoxContainer/HBoxContainer" unique_id=517269476 groups=["sfx_default"]]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Ok"
+
+[node name="VSeparator" type="VSeparator" parent="panel/VBoxContainer/HBoxContainer" unique_id=1137236294]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_hqkmm")
+
+[node name="btn_back" type="Button" parent="panel/VBoxContainer/HBoxContainer" unique_id=1331044724 groups=["sfx_default"]]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Close"
+
+[connection signal="toggled" from="panel/VBoxContainer/GridContainer/HBoxContainer/btn_death_hints" to="." method="_on_btn_death_hints_toggled"]
+[connection signal="value_changed" from="panel/VBoxContainer/GridContainer/edit_vol_master" to="." method="_on_edit_vol_master_value_changed"]
+[connection signal="value_changed" from="panel/VBoxContainer/GridContainer/edit_vol_bgm" to="." method="_on_edit_vol_bgm_value_changed"]
+[connection signal="value_changed" from="panel/VBoxContainer/GridContainer/edit_vol_sfx" to="." method="_on_edit_vol_sfx_value_changed"]
+[connection signal="pressed" from="panel/VBoxContainer/HBoxContainer/btn_ok" to="." method="_on_btn_ok_pressed"]
+[connection signal="pressed" from="panel/VBoxContainer/HBoxContainer/btn_back" to="." method="_on_btn_back_pressed"]

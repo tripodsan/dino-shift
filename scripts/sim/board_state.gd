@@ -376,7 +376,7 @@ func move_pawns(out:BoardState)->Array[Change]:
 
 func tick_environment(out:BoardState)->Array[Change]:
   var steps:Array[Change] = []
-  for pos:Vector2i in features:
+  for pos:Vector2i in out.features:
     var f:Feat = out.features[pos]
     if f.type == ItemData.TYPE.GEYSER:
       var c:Change = Change.new(ChangeType.TICK, pos, f.id, null, null)
@@ -400,6 +400,7 @@ func tick_environment(out:BoardState)->Array[Change]:
       steps.append(c)
       f.turns_left -= 1
       if f.turns_left == 0:
+        out.features.erase(pos)
         c.type = ChangeType.ERUPT
         var cell:PathCell = out.cells.get(pos)
         if not cell.data.is_fixed():
