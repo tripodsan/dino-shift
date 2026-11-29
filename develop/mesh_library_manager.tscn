@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d6et52ox7dat" path="res://develop/mesh_library_manager.gd" id="1_eekcb"]
 [ext_resource type="MeshLibrary" uid="uid://bsoipkqdcbu5v" path="res://objects/plates_library.res" id="2_51lka"]
 [ext_resource type="Material" uid="uid://dccnngcn21ai0" path="res://objects/dino_skin.material" id="3_m1j1u"]
+[ext_resource type="ArrayMesh" uid="uid://b5v8em6i3phri" path="res://models/meteor_rock_mesh.res" id="3_ytxhg"]
 [ext_resource type="Material" uid="uid://bunxg0xsccq42" path="res://objects/trex_skin.material" id="4_51lka"]
 [ext_resource type="PackedScene" uid="uid://by8xpw07bpf6" path="res://models/geyser.glb" id="5_51lka"]
 [ext_resource type="PackedScene" uid="uid://d0a60vhqiuans" path="res://models/vulcano.glb" id="6_xr7pa"]
@@ -36,7 +37,11 @@ libraries = Array[MeshLibrary]([ExtResource("2_51lka")])
 
 [node name="scene_items" type="Node3D" parent="." unique_id=782834016]
 
-[node name="spawn" type="MeshInstance3D" parent="scene_items" unique_id=2061513876]
+[node name="meteor" type="MeshInstance3D" parent="scene_items" unique_id=738409812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44092464, 0, 3.5058331)
+mesh = ExtResource("3_ytxhg")
+
+[node name="dino" type="MeshInstance3D" parent="scene_items" unique_id=2061513876]
 mesh = SubResource("CylinderMesh_hqkmm")
 
 [node name="trex" type="MeshInstance3D" parent="scene_items" unique_id=352558467]
@@ -52,7 +57,7 @@ mesh = SubResource("CylinderMesh_3ivag")
 [node name="vulcano" parent="." unique_id=932678889 instance=ExtResource("6_xr7pa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44092464, 0, 2.4323382)
 
-[node name="lava_plate" parent="vulcano" index="0" unique_id=974382975]
+[node name="lava_plate" parent="vulcano" index="0" unique_id=997912546]
 visible = false
 
 [editable path="scene_items/geysir2"]

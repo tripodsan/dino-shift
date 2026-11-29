@@ -22,8 +22,8 @@ void fragment() {
 
   // Corner brackets on the cell: says "this square", not "this plate".
   vec2 q = abs(p);
-  float on_edge = 1.0 - smoothstep(0.012, 0.024, abs(max(q.x, q.y) - 0.4));
-  float bracket = on_edge * step(0.27, min(q.x, q.y));
+  //float on_edge = 1.0 - smoothstep(0.012, 0.024, abs(max(q.x, q.y) - 0.4));
+  float bracket = 0.0;//on_edge * step(0.27, min(q.x, q.y));
   // Thin ring on the shadow edge.
   float ring = 1.0 - smoothstep(0.0, 0.025, abs(d - r));
 

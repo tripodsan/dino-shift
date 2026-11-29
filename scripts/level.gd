@@ -318,21 +318,31 @@ func _apply_environment(step:LevelSim.Step)->void:
     if not env_tween:
       env_tween = create_tween()
     var f:BoardState.Feat = c.feat
-    if f.type == ItemData.TYPE.GEYSER || ItemData.TYPE.VOLCANO:
-      var g:Feature = board.get_feature(f.id)
-      if c.type == BoardState.ChangeType.ERUPT:
-        env_tween.parallel().tween_callback(func (): g.turns_left = 0)
-        if c.rider:
-          var d:Dino = board.get_feature(c.rider.id)
-          if f.type == ItemData.TYPE.VOLCANO:
-            env_tween.tween_interval(0.5)
-          env_tween.tween_subtween(_create_dino_death_tween(d))
-          if step.state.final_event:
-            env_tween.tween_interval(0.2)
-        if not step.state.final_event:
-          env_tween.parallel().tween_callback(func (): g.turns_left = g.turns_total).set_delay(1.25)
-      else:
+    match f.type:
+      ItemData.TYPE.GEYSER, ItemData.TYPE.VOLCANO:
+        var g:Feature = board.get_feature(f.id)
+        if c.type == BoardState.ChangeType.ERUPT:
+          env_tween.parallel().tween_callback(func (): g.turns_left = 0)
+          if c.rider:
+            var d:Dino = board.get_feature(c.rider.id)
+            if f.type == ItemData.TYPE.VOLCANO:
+              env_tween.tween_interval(0.5)
+            env_tween.tween_subtween(_create_dino_death_tween(d))
+            if step.state.final_event:
+              env_tween.tween_interval(0.2)
+          if not step.state.final_event:
+            env_tween.parallel().tween_callback(func (): g.turns_left = g.turns_total).set_delay(1.25)
+        else:
+          env_tween.parallel().tween_callback(func (): g.turns_left = f.turns_left)
+      ItemData.TYPE.METEOR:
+        var g:Feature = board.get_feature(f.id)
         env_tween.parallel().tween_callback(func (): g.turns_left = f.turns_left)
+        if c.type == BoardState.ChangeType.ERUPT:
+          env_tween.tween_await(g.impact_finished)
+          if c.rider:
+            var d:Dino = board.get_feature(c.rider.id)
+            g.target_pawn = d
+
   if env_tween:
     _tween.tween_subtween(env_tween)
 

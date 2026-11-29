@@ -1,4 +1,3 @@
-@tool
 extends Feature
 class_name Meteor
 
@@ -23,12 +22,12 @@ const META_TOP := &'_meteor_top'
 @export_group('Rock')
 ## Direction from the target towards where the rock hangs. Tilt it sideways relative to
 ## your camera so the fall reads as a diagonal streak on screen.
-@export var approach_dir := Vector3(-0.3, 1.0, 0.3)
-@export var enter_distance := 4
+@export var approach_dir := Vector3(-0.3, 1.0, 0.3): set = set_approach_dir
+@export var enter_distance := 6
 @export var hover_distance := 2.5
 @export var rock_radius := 0.3
 @export var windup_time := 0.1
-@export var fall_time := 0.24
+@export var fall_time := 0.4
 
 @export_group('Impact')
 ## Camera to shake with h_offset / v_offset. Defaults to the viewport camera.
@@ -38,9 +37,9 @@ const META_TOP := &'_meteor_top'
 ## Optional overrides for the shard faces. By default the top uses the plate's first material.
 @export var shard_top_material: Material
 @export var shard_side_material: Material
-@export var rng_seed := 0
-@export var destroy_plate:bool = false
 
+@export var target_plate:Plate = null
+@export var target_pawn:Dino = null
 
 var _rng := RandomNumberGenerator.new()
 var _state := State.IDLE
@@ -51,7 +50,6 @@ var _hover_pos := Vector3.ZERO
 var _hover_t := 0.0
 var _spin_axis := Vector3.UP
 var _spin_speed := 1.5
-var _shadows_on := false
 var _surface_y := 0.0
 
 @onready var _shadow_top: MeshInstance3D = $visual/shadow_top
@@ -84,14 +82,11 @@ var _wave_mat: ShaderMaterial
 
 @onready var _debris: CPUParticles3D = $visual/impact/debris
 @onready var _dust: CPUParticles3D = $visual/impact/dust
-@onready var _splash: CPUParticles3D = $visual/impact/dplash
-@onready var _crown: CPUParticles3D = $visual/impact/crown
 @onready var _sizzle: CPUParticles3D = $visual/sizzle
 
 var _debris_mixed: Gradient
 var _debris_rock: Gradient
 var _shards: Array[MeshInstance3D] = []
-var _doomed_plate: Node3D
 var _shadow_tween: Tween
 var _rock_tween: Tween
 
@@ -110,16 +105,9 @@ var _rock_tween: Tween
     _update_visual()
 
 func _ready() -> void:
-  if rng_seed != 0:
-    _rng.seed = rng_seed
-  else:
-    _rng.randomize()
-  _dir = approach_dir.normalized()
-  _hover_pos = _dir * hover_distance
+  _rng.randomize()
   _spin_axis = Vector3(_rng.randf_range(-1.0, 1.0), 1.0, _rng.randf_range(-1.0, 1.0)).normalized()
-  #if not Engine.is_editor_hint():
   _setup_materials()
-  _apply_shadow(_shadow_p)
 
 func _process(delta: float) -> void:
   if _body.visible:
@@ -128,32 +116,55 @@ func _process(delta: float) -> void:
     _hover_t += delta
     _faller.position = _hover_pos + Vector3.UP * sin(_hover_t * 2.2) * 0.06
 
-@onready var plate: Plate = $visual/debug/plate
-
 func _update_visual(quiet:bool = false):
   if not _badge: return
   _badge.count = turns_left
   if editor_mode: return
 
   if turns_left == turns_total:
+    # reset
     _state = State.IDLE
+    _badge.visible = true
+    _shadow_top.visible = true
     _show_rock_at(_dir * enter_distance)
+    _set_heat(0.0)
+    _spin_speed = 1.5
+    _streak_pivot.visible = true
+    _streak_pivot.scale = Vector3.ONE
+    _halo.visible = true
+
   elif turns_left == 0:
-    impact(plate)
+    impact()
     return
 
-  var changed := true
-  if not _shadows_on:
-    _shadows_on = true
-
   var p := 1.0 if turns_total <= 1 else float(turns_total - turns_left) / float(turns_total - 1)
-  if changed:
+  if quiet:
+    _apply_shadow(p)
+    _shadow_top_mat.set_shader_parameter(&'urgency', 0.3)
+  else:
     _tween_shadow(p, 1.0 if turns_left == 1 else 0.0)
   if turns_left == 1 and _state == State.IDLE:
     _enter_rock()
+  elif turns_left > 1 and _state == State.IDLE:
+    _show_rock_at(_dir * enter_distance)
 
-func impact(plate: Node3D, victims: Array = []) -> void:
-  if plate == null:
+func set_approach_dir(dir:Vector3)->void:
+  approach_dir = dir
+  _dir = approach_dir.normalized()
+  _hover_pos = _dir * hover_distance
+  if not _badge: return
+  if _state < State.HOVER:
+    _show_rock_at(_hover_pos)
+  else:
+    _show_rock_at(_dir * enter_distance)
+  _streak_pivot.rotation = _dir
+
+
+func reset()->void:
+  turns_left = turns_total
+
+func impact() -> void:
+  if target_plate == null:
     push_warning('Meteor.impact: no plate node given for a plate outcome.')
   if _rock_tween:
     _rock_tween.kill()
@@ -161,8 +172,9 @@ func impact(plate: Node3D, victims: Array = []) -> void:
     _show_rock_at(_hover_pos)
   _state = State.FALLING
   _spin_speed = 9.0
+  SoundController.play_sfx(&"meteor")
 
-  var surface_y := _surface_height(plate)
+  var surface_y := _surface_height()
   var contact := Vector3(0.0, surface_y + rock_radius * 0.4, 0.0)
 
   # Wind-up: the rock hitches back and flares, then drops with cubic ease-in so it is
@@ -178,15 +190,12 @@ func impact(plate: Node3D, victims: Array = []) -> void:
   await t.finished
 
   _state = State.DONE
-  if destroy_plate:
-    await _play_destroyed(plate, victims, surface_y)
+  if target_plate and not ItemData.is_type_fixed(target_plate.type):
+    await _play_destroyed(surface_y)
   else:
-    await _play_survived(plate, victims, surface_y)
+    await _play_survived(surface_y)
   impact_finished.emit()
   _cleanup_later()
-
-
-# --- Telegraph -------------------------------------------------------------------------------
 
 func _tween_shadow(p: float, urgency: float) -> void:
   if _shadow_tween:
@@ -207,7 +216,8 @@ func _apply_shadow(p: float) -> void:
 
 func _enter_rock() -> void:
   _state = State.ENTERING
-  _show_rock_at(_hover_pos + _dir * 6.0)
+  _hover_t = 0.0
+  _show_rock_at(_dir * enter_distance)
   _set_heat(0.3)
   _rock_tween = create_tween()
   _rock_tween.tween_property(_faller, 'position', _hover_pos, 0.7) \
@@ -223,7 +233,6 @@ func _show_rock_at(pos: Vector3) -> void:
   if _heat < 1.0:
     _set_heat(1.0)
 
-
 func _set_heat(h: float) -> void:
   _heat = h
   _rock_mat.set_shader_parameter('heat', h)
@@ -231,56 +240,33 @@ func _set_heat(h: float) -> void:
   _streak_mat.set_shader_parameter('intensity', 0.4 + 0.8 * h)
   _rock_light.light_energy = 1.4 * h
 
-
-# --- Impact ----------------------------------------------------------------------------------
-
-func _play_destroyed(plate: Node3D, victims: Array, surface_y: float) -> void:
+func _play_destroyed(surface_y: float) -> void:
   _contact(surface_y, 1.0, Color(1.0, 0.7, 0.35), 1.6, false)
   _debris.color_initial_ramp = _debris_mixed
   _debris.amount = 18
   _debris.restart()
-  if plate:
-    _shatter_plate(plate)
-  for v in victims:
-    _kill(v, true)
+  if target_plate:
+    _shatter_plate()
+  _kill(target_pawn, true)
   get_tree().create_timer(0.15).timeout.connect(_sizzle.restart)
   await get_tree().create_timer(0.62).timeout
 
-
-func _play_survived(plate: Node3D, victims: Array, surface_y: float) -> void:
+func _play_survived(surface_y: float) -> void:
   _contact(surface_y, 0.75, Color(1.0, 0.85, 0.6), 1.3, false)
   _debris.color_initial_ramp = _debris_rock
   _debris.amount = 9
   _debris.restart()
   _dust.restart()
-  if plate:
-    var y := plate.position.y
-    var t := plate.create_tween()
-    t.tween_property(plate, 'position:y', y - 0.07, 0.05).set_ease(Tween.EASE_OUT)
-    t.tween_property(plate, 'position:y', y, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-  for v in victims:
-    _kill(v, false)
+  if target_plate:
+    var y := target_plate.position.y
+    var t := target_plate.create_tween()
+    t.tween_property(target_plate, 'position:y', y - 0.07, 0.05).set_ease(Tween.EASE_OUT)
+    t.tween_property(target_plate, 'position:y', y, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+  _kill(target_pawn, false)
   await get_tree().create_timer(0.4).timeout
 
-
-#func _play_empty(victims: Array, surface_y: float) -> void:
-  #_contact(surface_y, 0.6, Color(1.0, 0.45, 0.1), 1.1, true)
-  ## The rock keeps going and plunges into the lava.
-  #var t := create_tween()
-  #t.tween_property(_faller, 'position:y', surface_y - 0.7, 0.12).set_ease(Tween.EASE_OUT)
-  #t.tween_callback(_body.hide)
-  #_splash.restart()
-  #_crown.restart()
-  #for v in victims:
-    #_kill(v, true)
-  #await get_tree().create_timer(0.45).timeout
-
-
-## Things every outcome shares: hide the telegraph, flash, shockwave, shake.
 func _contact(surface_y: float, power: float, wave_color: Color, wave_size: float, keep_body: bool) -> void:
-  _shadows_on = false
   _shadow_top.visible = false
-  #_shadow_lava.visible = false
   _trail.emitting = false
   if keep_body:
     # Glow ignores depth, so drop it before the rock goes under the lava.
@@ -288,10 +274,7 @@ func _contact(surface_y: float, power: float, wave_color: Color, wave_size: floa
     _streak_pivot.visible = false
   else:
     _body.visible = false
-  if _badge and _badge.visible:
-    var bt := create_tween()
-    bt.tween_property(_badge, 'scale', Vector3.ZERO, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-    bt.tween_callback(_badge.hide)
+  _badge.hide()
   _impact_root.position.y = surface_y
 
   _flash_light.light_energy = 7.0 * power
@@ -337,9 +320,6 @@ func _shake_step(k: float, cam: Camera3D, base: Vector2, strength: float) -> voi
 func _kill(victim: Node3D, sink: bool) -> void:
   if victim == null:
     return
-  if victim.has_method('play_meteor_death'):
-    victim.call('play_meteor_death', sink)
-    return
   var s := victim.scale
   var t := victim.create_tween()
   t.tween_property(victim, 'scale', Vector3(s.x * 1.5, s.y * 0.15, s.z * 1.5), 0.06) \
@@ -360,12 +340,9 @@ func _cleanup_later() -> void:
   _shards.clear()
 
 
-# --- Plate shatter ---------------------------------------------------------------------------
-
-func _shatter_plate(plate: Node3D) -> void:
-  var box := _world_aabb(plate)
-  plate.hide()
-  _doomed_plate = plate
+func _shatter_plate() -> void:
+  var box := _world_aabb(target_plate)
+  target_plate.hide()
   if box.size == Vector3.ZERO:
     return
   var half := Vector2(box.size.x, box.size.z) * 0.5
@@ -508,29 +485,16 @@ func _same_side(p: Vector2, q: Vector2, half: Vector2) -> bool:
   return false
 
 
-# --- Helpers ---------------------------------------------------------------------------------
-
-func _surface_height(plate: Node3D) -> float:
-  if plate:
-    return _world_aabb(plate).end.y - global_position.y
+func _surface_height() -> float:
+  if target_plate:
+    return _world_aabb(target_plate).end.y - global_position.y
   return _surface_y
-
-
-## Plate centre (x, z) and top (y), relative to the plate origin. Cached on the plate.
-func _plate_info(pl: Node3D) -> Vector3:
-  if not pl.has_meta(META_TOP):
-    var b := _world_aabb(pl)
-    var c := b.get_center()
-    pl.set_meta(META_TOP, Vector3(c.x, b.end.y, c.z) - pl.global_position)
-  return pl.get_meta(META_TOP)
-
 
 func _mesh_instances(node: Node) -> Array[Node]:
   var list := node.find_children('*', 'MeshInstance3D', true, false)
-  if node is MeshInstance3D:
+  if node is MeshInstance3D and node.visible:
     list.push_front(node)
   return list
-
 
 func _world_aabb(node: Node3D) -> AABB:
   var out := AABB()
@@ -555,13 +519,6 @@ func _first_material(node: Node) -> Material:
 
 # -------------------------
 # setup
-
-func _flat_mat(col: Color) -> StandardMaterial3D:
-  var m := StandardMaterial3D.new()
-  m.albedo_color = col
-  m.roughness = 0.9
-  return m
-
 
 func _shader_mat(shader: Shader, params := {}) -> ShaderMaterial:
   var m := ShaderMaterial.new()

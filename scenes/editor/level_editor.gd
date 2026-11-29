@@ -13,6 +13,8 @@ class_name LevelEditor
 @onready var dlg_share: ShareLevelDialog = %dlg_share
 @onready var dlg_settings: LevelSettingsDialog = %dlg_settings
 @onready var dlg_alert: EditorAlertDialog = %dlg_alert
+@onready var dlg_item_settings: LevelItemSettingsDialog = %dlg_item_settings
+@onready var info_item_settings: Label = %info_item_settings
 
 var SPARE_RECT = Rect2i(-6, 2, 5, 5)
 
@@ -39,6 +41,7 @@ func _ready() -> void:
   _init_board()
   _mark_modified(level_data.modified)
   GameController.set_state(GameController.STATE.LEVEL_EDITOR)
+  info_item_settings.hide()
 
 func _init_board():
   board.reset()
@@ -134,6 +137,8 @@ func _unhandled_input(event: InputEvent) -> void:
     _on_rotate(-1)
   elif event.is_action_pressed('rotate_right') and not event is InputEventMouseButton:
     _on_rotate(1)
+  elif event.is_action_pressed('editor_edit_item'):
+    _on_item_edit()
 
 func _load_spares()->void:
   var spare_idx:int = 0
@@ -171,6 +176,7 @@ func _on_item_list_item_selected(index: int) -> void:
       cursor_node = board.create_plate_node(cursor_pos, cursor_meta)
       cursor_node.hide()
       _enter_plate_mode()
+    info_item_settings.visible = cursor_meta.has_props()
     add_child(cursor_node)
     cursor_node.position = Vector3(cursor_pos.x, 0, cursor_pos.y)
 
@@ -267,6 +273,27 @@ func _on_code_imported(code:String)->void:
   level_data = new_data
   _init_board()
   _mark_modified(false)
+
+func _on_item_edit()->void:
+  var d:ItemData = level_lut.get(cursor_pos)
+  if not d:
+    d = cursor_meta
+  if d and d.has_props():
+    pause()
+    dlg_item_settings.open(d.duplicate())
+    dlg_item_settings.settings_applied.connect(_on_item_settings_applied, CONNECT_ONE_SHOT)
+
+func _on_item_settings_applied(data:ItemData)->void:
+  unpause()
+  if not data: return
+  var item:Item = cursor_node
+  if level_lut.has(cursor_pos):
+    level_lut.set(cursor_pos, data)
+    item = board.get_feature(data.id)
+  else:
+    cursor_meta = data
+  item.turns_total = data.props.get(&'tt', 3)
+  item.turns_left = data.props.get(&'tl', cursor_node.turns_total)
 
 func _on_btn_share_pressed() -> void:
   pause()

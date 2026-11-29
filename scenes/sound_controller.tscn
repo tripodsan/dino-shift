@@ -19,9 +19,11 @@
 [ext_resource type="AudioStream" uid="uid://cka8kmjx41txc" path="res://assets/sfx/geyser_erupt.mp3" id="11_axpwm"]
 [ext_resource type="AudioStream" uid="uid://cgfomf6k3xff" path="res://assets/sfx/volcano_erupt.mp3" id="11_hcclf"]
 [ext_resource type="AudioStream" uid="uid://b67igavocckuw" path="res://assets/sfx/rewind.mp3" id="16_dqau4"]
+[ext_resource type="AudioStream" uid="uid://dvreubw8qbrk1" path="res://assets/sfx/meteor.mp3" id="16_y2uak"]
+[ext_resource type="AudioStream" uid="uid://d1pvve11qij7m" path="res://assets/sfx/dreamy.mp3" id="21_i3ltx"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_o0j2w"]
-clip_count = 3
+clip_count = 4
 clip_0/name = &"title"
 clip_0/stream = ExtResource("2_32gpw")
 clip_0/auto_advance = 0
@@ -31,6 +33,9 @@ clip_1/auto_advance = 0
 clip_2/name = &"level_1"
 clip_2/stream = ExtResource("4_6efs6")
 clip_2/auto_advance = 0
+clip_3/name = &"dreamy"
+clip_3/stream = ExtResource("21_i3ltx")
+clip_3/auto_advance = 0
 _transitions = {
 Vector2i(-1, -1): {
 "fade_beats": 1.0,
@@ -101,6 +106,10 @@ exclusive = true
 script = ExtResource("2_e4s2f")
 stream = ExtResource("11_hcclf")
 exclusive = true
+
+[node name="meteor" type="Node" parent="clips" unique_id=1995667989]
+script = ExtResource("2_e4s2f")
+stream = ExtResource("16_y2uak")
 
 [node name="rewind" type="Node" parent="clips" unique_id=1388287668]
 script = ExtResource("2_e4s2f")

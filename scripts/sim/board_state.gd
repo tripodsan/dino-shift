@@ -149,6 +149,8 @@ func _init_board(data:LevelData)->void:
       goal = pos
     elif d.type == ItemData.TYPE.GEYSER:
       features[pos] = Feat.new(d)
+    elif d.type == ItemData.TYPE.METEOR:
+      features[pos] = Feat.new(d)
     elif d.type == ItemData.TYPE.VOLCANO:
       # place the feature at the target plate's location
       features[pos + Global.DIRS[d.rot]] = Feat.new(d)
@@ -391,7 +393,26 @@ func tick_environment(out:BoardState)->Array[Change]:
             out.final_event = Event.FAIL_GEYSER
             steps.append(Change.create_fail(Event.FAIL_GEYSER, c.rider))
 
-    if f.type == ItemData.TYPE.VOLCANO:
+    elif f.type == ItemData.TYPE.METEOR:
+      if f.turns_left <= 0: continue
+      var c:Change = Change.new(ChangeType.TICK, pos, f.id, null, null)
+      c.feat = f
+      steps.append(c)
+      f.turns_left -= 1
+      if f.turns_left == 0:
+        c.type = ChangeType.ERUPT
+        var cell:PathCell = out.cells.get(pos)
+        if not cell.data.is_fixed():
+          out.cells.erase(pos)
+        c.rider = out.pawns.get(pos)
+        if c.rider:
+          out.pawns.erase(pos)
+          out._mark_pawn_dead(c.rider)
+          if c.rider.type == ItemData.TYPE.DINO:
+            out.final_event = Event.FAIL_METEOR
+            steps.append(Change.create_fail(Event.FAIL_METEOR, c.rider))
+
+    elif f.type == ItemData.TYPE.VOLCANO:
       var c:Change = Change.new(ChangeType.TICK, pos, f.id, null, null)
       c.feat = f
       steps.append(c)
@@ -423,7 +444,6 @@ func tick_environment(out:BoardState)->Array[Change]:
           var new_plate:PathCell = PathCell.new(new_data)
           # need to push in from under the volcano
           steps.append_array(shift_plates(out, shift_pos, new_plate))
-
       else:
         f.deadly = false
 

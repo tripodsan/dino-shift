@@ -1,0 +1,135 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://c5fwe45pb7lah"]
+
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_3p5kv"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_6yk8q"]
+
+[sub_resource type="Resource" id="Resource_eouxh"]
+script = ExtResource("1_3p5kv")
+type = 4096
+id = 13
+
+[sub_resource type="Resource" id="Resource_cde3e"]
+script = ExtResource("1_3p5kv")
+type = 4099
+id = 39
+props = {
+&"tl": 5.0,
+&"tt": 5.0
+}
+
+[sub_resource type="Resource" id="Resource_s7as0"]
+script = ExtResource("1_3p5kv")
+type = 4097
+id = 15
+
+[sub_resource type="Resource" id="Resource_uksgl"]
+script = ExtResource("1_3p5kv")
+type = 17
+id = 2
+
+[sub_resource type="Resource" id="Resource_j5sow"]
+script = ExtResource("1_3p5kv")
+type = 7
+id = 27
+
+[sub_resource type="Resource" id="Resource_jn1sv"]
+script = ExtResource("1_3p5kv")
+type = 3
+id = 28
+rot = 3
+
+[sub_resource type="Resource" id="Resource_jhw0s"]
+script = ExtResource("1_3p5kv")
+type = 19
+id = 24
+
+[sub_resource type="Resource" id="Resource_6yk8q"]
+script = ExtResource("1_3p5kv")
+type = 19
+id = 23
+rot = 2
+
+[sub_resource type="Resource" id="Resource_8eifb"]
+script = ExtResource("1_3p5kv")
+type = 5
+id = 29
+
+[sub_resource type="Resource" id="Resource_j021f"]
+script = ExtResource("1_3p5kv")
+type = 19
+id = 42
+rot = 1
+
+[sub_resource type="Resource" id="Resource_oktxa"]
+script = ExtResource("1_3p5kv")
+type = 19
+id = 43
+rot = 3
+
+[sub_resource type="Resource" id="Resource_kaxcl"]
+script = ExtResource("1_3p5kv")
+type = 7
+id = 34
+rot = 2
+
+[sub_resource type="Resource" id="Resource_8k8cq"]
+script = ExtResource("1_3p5kv")
+type = 16
+id = 45
+
+[sub_resource type="Resource" id="Resource_qpwx5"]
+script = ExtResource("1_3p5kv")
+type = 7
+id = 44
+
+[sub_resource type="Resource" id="Resource_net52"]
+script = ExtResource("1_3p5kv")
+type = 3
+id = 32
+rot = 2
+
+[sub_resource type="Resource" id="Resource_4srg7"]
+script = ExtResource("1_3p5kv")
+type = 16
+id = 46
+
+[sub_resource type="Resource" id="Resource_now3q"]
+script = ExtResource("1_3p5kv")
+type = 17
+id = 12
+rot = 2
+
+[sub_resource type="Resource" id="Resource_3p5kv"]
+script = ExtResource("1_3p5kv")
+type = 0
+id = 17
+
+[resource]
+script = ExtResource("2_6yk8q")
+level_id = "01-09"
+title = "Hurry Up"
+intro = "Grass plates are destroyed by the meteor, so pass quickly."
+par = 5
+plates = Dictionary[Vector2i, ExtResource("1_3p5kv")]({
+Vector2i(-1, 1): SubResource("Resource_uksgl"),
+Vector2i(0, 1): SubResource("Resource_j5sow"),
+Vector2i(0, 2): SubResource("Resource_jn1sv"),
+Vector2i(1, 0): SubResource("Resource_jhw0s"),
+Vector2i(1, 1): SubResource("Resource_6yk8q"),
+Vector2i(1, 2): SubResource("Resource_8eifb"),
+Vector2i(2, 0): SubResource("Resource_j021f"),
+Vector2i(2, 1): SubResource("Resource_oktxa"),
+Vector2i(2, 2): SubResource("Resource_kaxcl"),
+Vector2i(3, 0): SubResource("Resource_8k8cq"),
+Vector2i(3, 1): SubResource("Resource_qpwx5"),
+Vector2i(3, 2): SubResource("Resource_net52"),
+Vector2i(3, 3): SubResource("Resource_4srg7"),
+Vector2i(4, 1): SubResource("Resource_now3q")
+})
+features = Dictionary[Vector2i, ExtResource("1_3p5kv")]({
+Vector2i(-1, 1): SubResource("Resource_eouxh"),
+Vector2i(3, 1): SubResource("Resource_cde3e"),
+Vector2i(4, 1): SubResource("Resource_s7as0")
+})
+spares = Array[ExtResource("1_3p5kv")]([SubResource("Resource_3p5kv")])
+max_id = 46

@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://ck3nhrmhwdbtv"]
+
+[ext_resource type="PackedScene" uid="uid://bhh0t6yoaeo4t" path="res://objects/plate.tscn" id="1_jmj3u"]
+[ext_resource type="PackedScene" uid="uid://b5xutopo5adq0" path="res://objects/meteor.tscn" id="1_rgcrb"]
+[ext_resource type="Material" uid="uid://dvioht817ima" path="res://objects/lava.material" id="1_yuxo5"]
+[ext_resource type="Theme" uid="uid://ygvn5vjy8hfv" path="res://title_theme.tres" id="2_6iuko"]
+[ext_resource type="PackedScene" uid="uid://cuqxirktouaku" path="res://objects/dino.tscn" id="2_bcuau"]
+
+[sub_resource type="GDScript" id="GDScript_6iuko"]
+script/source = "extends Node3D
+
+@onready var meteor: Meteor = $meteor
+
+@onready var plate: Plate = $plates/plate
+@onready var dino: Dino = $plates/dino
+@onready var camera_3d: Camera3D = $Camera3D
+
+func _ready() -> void:
+  _on_btn_reset_pressed()
+  SoundController.play_bgm_track(&'dreamy')
+
+
+func _on_btn_reset_pressed() -> void:
+  meteor.target_plate = plate
+  meteor.target_pawn = dino
+  meteor.camera = camera_3d
+  dino.show()
+  dino.scale = Vector3.ONE
+  dino.position = Vector3.ZERO
+  plate.visible = true
+  meteor.reset()
+
+
+func _on_btn_tick_pressed() -> void:
+  if meteor.turns_left > 0:
+    meteor.turns_left -=1
+
+func _on_btn_rock_toggled(toggled_on: bool) -> void:
+  plate.type = ItemData.TYPE.ROCK_1111 if toggled_on else ItemData.TYPE.PLATE_1111
+"
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6iuko"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_jmj3u"]
+sky_material = SubResource("ProceduralSkyMaterial_6iuko")
+
+[sub_resource type="Environment" id="Environment_yuxo5"]
+background_mode = 2
+sky = SubResource("Sky_jmj3u")
+glow_enabled = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_bcuau"]
+material = ExtResource("1_yuxo5")
+size = Vector2(62, 30)
+orientation = 1
+
+[node name="MeteorTest" type="Node3D" unique_id=1717314867]
+script = SubResource("GDScript_6iuko")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1180895269]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1463931203]
+environment = SubResource("Environment_yuxo5")
+
+[node name="ground" type="MeshInstance3D" parent="." unique_id=623835469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.611, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_bcuau")
+
+[node name="plates" type="Node3D" parent="." unique_id=1565403489]
+
+[node name="dino" parent="plates" unique_id=1300233861 instance=ExtResource("2_bcuau")]
+
+[node name="plate" parent="plates" unique_id=1263424093 instance=ExtResource("1_jmj3u")]
+type = 15
+
+[node name="plate2" parent="plates" unique_id=2134426322 instance=ExtResource("1_jmj3u")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1, 0, 0)
+type = 15
+
+[node name="plate3" parent="plates" unique_id=1552377654 instance=ExtResource("1_jmj3u")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1, 0, 1)
+type = 15
+
+[node name="plate4" parent="plates" unique_id=876403667 instance=ExtResource("1_jmj3u")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 1)
+type = 15
+
+[node name="plate5" parent="plates" unique_id=1724484310 instance=ExtResource("1_jmj3u")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 1, 0, 1)
+type = 15
+
+[node name="plate6" parent="plates" unique_id=791263616 instance=ExtResource("1_jmj3u")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 1, 0, 0)
+type = 15
+
+[node name="plate7" parent="plates" unique_id=1284910266 instance=ExtResource("1_jmj3u")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 1, 0, -1)
+type = 15
+
+[node name="plate8" parent="plates" unique_id=1512952530 instance=ExtResource("1_jmj3u")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, -1)
+type = 15
+
+[node name="plate9" parent="plates" unique_id=927180753 instance=ExtResource("1_jmj3u")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1, 0, -1)
+type = 15
+
+[node name="plate10" parent="plates" unique_id=1358142516 instance=ExtResource("1_jmj3u")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1, 0, -1)
+type = 15
+
+[node name="meteor" parent="." unique_id=1874810459 instance=ExtResource("1_rgcrb")]
+metadata/_edit_lock_ = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=89081215]
+transform = Transform3D(0.6494477, -0.38020313, 0.6585311, 0, 0.8660254, 0.5, -0.76040626, -0.32472384, 0.5624382, 2.845725, 2.2519035, 2.4748898)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1357795380]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1534681353]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=469492501]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="btn_tick" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1320861466]
+layout_mode = 2
+theme = ExtResource("2_6iuko")
+text = "Tick"
+
+[node name="btn_reset" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=2144258682]
+layout_mode = 2
+theme = ExtResource("2_6iuko")
+text = "Reset"
+
+[node name="btn_rock" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1648589275]
+layout_mode = 2
+theme = ExtResource("2_6iuko")
+toggle_mode = true
+text = "Rock"
+
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/btn_tick" to="." method="_on_btn_tick_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/btn_reset" to="." method="_on_btn_reset_pressed"]
+[connection signal="toggled" from="CanvasLayer/MarginContainer/VBoxContainer/btn_rock" to="." method="_on_btn_rock_toggled"]

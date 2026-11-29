@@ -88,17 +88,17 @@ func _on_game_state_changed(state:GameController.STATE)->void:
   #elif level.state == Level.State.DESTROYED:
     #play_title()
 
-func play_level():
-  if current_clip != 'level_0':
-    current_clip = 'level_0'
+func play_bgm_track(track:StringName)->void:
+  if current_clip != track:
+    current_clip = track
     bg_player.play()
     bg_player.get_stream_playback().switch_to_clip_by_name(current_clip)
 
+func play_level():
+  play_bgm_track(&'level_0')
+
 func play_title():
-  if current_clip != 'title':
-    current_clip = 'title'
-    bg_player.play()
-    bg_player.get_stream_playback().switch_to_clip_by_name(current_clip)
+  play_bgm_track(&'title')
 
 func bgm_quiet(enabled:bool)->void:
   var idx = AudioServer.get_bus_index(&'bgm')

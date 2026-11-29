@@ -22,7 +22,8 @@ var item_titles = {
   'trex': 'T-Rex',
   'exit': 'Exit',
   'geyser': 'Geyser',
-  'volcano': 'Volcano'
+  'volcano': 'Volcano',
+  'meteor': 'Meteor'
 }
 
 var metadata:Array[ItemData] = []

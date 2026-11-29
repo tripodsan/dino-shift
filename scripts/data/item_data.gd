@@ -58,8 +58,14 @@ func is_feature()->bool:
 func is_plate()->bool:
   return type >= TYPE.PLATE_0000 and type <= TYPE.ROCK_1111
 
+static func is_type_fixed(p_type:TYPE)->bool:
+  return p_type >= TYPE.ROCK_0000 and p_type <= TYPE.ROCK_1111
+
 func is_fixed()->bool:
-  return type >= TYPE.ROCK_0000 and type <= TYPE.ROCK_1111
+  return ItemData.is_type_fixed(type)
+
+func has_props()->bool:
+  return type == TYPE.VOLCANO or type == TYPE.METEOR or type == TYPE.GEYSER
 
 func get_prop(name:StringName, default:Variant)->Variant:
   return props.get(name, default) if props else default

@@ -7,7 +7,7 @@ var ITEM_SCENES:Dictionary[ItemData.TYPE, PackedScene] = {
   ItemData.TYPE.DINO: preload('res://objects/dino.tscn'),
   ItemData.TYPE.EXIT:  preload('res://objects/nest.tscn'),
   ItemData.TYPE.VOLCANO:  preload('res://objects/volcano.tscn'),
-  #ItemData.TYPE.METEOR
+  ItemData.TYPE.METEOR:  preload('res://objects/meteor.tscn'),
   ItemData.TYPE.TREX:  preload('res://objects/dino.tscn'),
   #ItemData.TYPE.RAPTOR
   ItemData.TYPE.GEYSER: preload('res://objects/geyser.tscn')
@@ -84,7 +84,7 @@ func create_feature_node(pos:Vector2i, d:ItemData)->Feature:
   f.id = d.id
   f.editor_mode = level_editor_mode
   # todo: should probably done via the board_state
-  if d.type == ItemData.TYPE.GEYSER or d.type == ItemData.TYPE.VOLCANO:
+  if d.type == ItemData.TYPE.GEYSER or d.type == ItemData.TYPE.VOLCANO or d.type == ItemData.TYPE.METEOR:
     f.turns_total = d.get_prop(&'tt', 3)
     f.turns_left = d.get_prop(&'tl', f.turns_total)
   return f
@@ -141,6 +141,11 @@ func reset_from_state(state:BoardState)->void:
       var c:BoardState.PathCell = state.cells.get(pos)
       if c:
         _plates_cache.get(c.id).set_cracked(true)
+    elif f.type == ItemData.TYPE.METEOR:
+      var c:BoardState.PathCell = state.cells.get(pos)
+      if c:
+        n.target_plate = _plates_cache.get(c.id)
+      n._update_visual(true)
 
 # hack to freeze the features during undo animation
 func freeze():
@@ -167,6 +172,11 @@ func load_level(data:LevelData)->void:
       var pd:ItemData = data.plates.get(pos)
       if pd:
         _plates_cache.get(pd.id).set_cracked(true)
+    elif d.type == ItemData.TYPE.METEOR:
+      f.reset()
+      var pd:ItemData = data.plates.get(pos)
+      if pd:
+        f.target_plate = _plates_cache.get(pd.id)
 
   for pd:ItemData in data.spares:
     var p:Plate = create_plate_node(Vector2i.ZERO, pd)

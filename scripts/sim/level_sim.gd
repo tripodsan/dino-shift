@@ -17,7 +17,7 @@ signal level_updated()
 func init(p_data:LevelData)->void:
   data = p_data
   best_score = GameController.save_file.get_level_best(data.level_id) # todo: not happy
-  level_updated.emit()
+  level_updated.emit.call_deferred()
   reset()
 
 func reset()->void:
