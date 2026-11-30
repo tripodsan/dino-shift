@@ -1,0 +1,3 @@
+[submodule "assets_private"]
+	path = assets_private
+	url = git@github.com:tripodsan/dino-shift-private.git
