@@ -23,6 +23,7 @@ material = SubResource("ShaderMaterial_tyae8")
 size = Vector2(0.25, 0.25)
 
 [node name="badge" type="Node3D" unique_id=718648195]
+process_mode = 3
 script = ExtResource("1_ygu5q")
 fill_normal = Color(0.1607902, 0.10332046, 0.09831663, 0.88235295)
 fill_urgent = Color(0.92, 0.26066664, 0, 0.9137255)

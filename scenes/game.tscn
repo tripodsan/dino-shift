@@ -583,6 +583,7 @@ layout_mode = 2
 text = "Exit to Title"
 
 [node name="ui_settings" parent="CanvasLayer/gui" unique_id=1334611827 instance=ExtResource("18_ssvqc")]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

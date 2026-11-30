@@ -24,6 +24,7 @@ func reset()->void:
   board_state = BoardState.new()
   board_state.init(data)
   state_updated.emit()
+  history.clear()
 
 func set_best_score(best:int)->void:
   best_score = best

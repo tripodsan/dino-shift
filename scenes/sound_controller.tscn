@@ -20,9 +20,10 @@
 [ext_resource type="AudioStream" uid="uid://cgfomf6k3xff" path="res://assets/audio/volcano_erupt.mp3" id="11_hcclf"]
 [ext_resource type="AudioStream" uid="uid://b67igavocckuw" path="res://assets/audio/rewind.mp3" id="16_dqau4"]
 [ext_resource type="AudioStream" uid="uid://dvreubw8qbrk1" path="res://assets/audio/meteor.mp3" id="16_y2uak"]
+[ext_resource type="AudioStream" uid="uid://cxe3ygnk4nynu" path="res://assets_private/audio/casual-sunset-cut-30.mp3" id="21_i3ltx"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_o0j2w"]
-clip_count = 3
+clip_count = 4
 clip_0/name = &"title"
 clip_0/stream = ExtResource("2_32gpw")
 clip_0/auto_advance = 0
@@ -32,6 +33,9 @@ clip_1/auto_advance = 0
 clip_2/name = &"level_1"
 clip_2/stream = ExtResource("4_6efs6")
 clip_2/auto_advance = 0
+clip_3/name = &"world_complete"
+clip_3/stream = ExtResource("21_i3ltx")
+clip_3/auto_advance = 0
 _transitions = {
 Vector2i(-1, -1): {
 "fade_beats": 1.0,

@@ -6,9 +6,9 @@ extends Node3D
 @onready var meteor: Meteor = $meteor
 
 func _ready() -> void:
+  CursorController.set_shape(&'wait')
   volcano.turns_left = 0
   geysir.turns_left = 0
-  meteor.turns_left = 0
   dino.set_hint_skull(true)
-  await get_tree().create_timer(0.2).timeout
-  GameController.show_title.call_deferred()
+  meteor.impact_finished.connect(GameController.show_title, CONNECT_ONE_SHOT)
+  meteor.impact()

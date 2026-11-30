@@ -4,6 +4,7 @@ extends Control
 
 func _ready() -> void:
   GameController.set_state(GameController.STATE.TITLE)
+  CursorController.set_default_shape()
   Global.grab_first_focus(self)
   if OS.get_name() == 'Web':
     btn_exit.hide()

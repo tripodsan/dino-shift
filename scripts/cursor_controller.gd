@@ -7,6 +7,7 @@ const SHAPES := {
   &'nav_1':   preload('res://assets/kenny/shift_1.svg'),
   &'nav_2':   preload('res://assets/kenny/shift_2.svg'),
   &'nav_3':   preload('res://assets/kenny/shift_3.svg'),
+  &'wait':   preload('res://assets/kenny/busy_hourglass_outline.svg'),
 }
 
 const SHAPE_IDS := {
@@ -16,6 +17,7 @@ const SHAPE_IDS := {
   &'nav_1': Input.CURSOR_HSIZE,
   &'nav_2': Input.CURSOR_BDIAGSIZE,
   &'nav_3': Input.CURSOR_FDIAGSIZE,
+  &'wait': Input.CURSOR_BUSY,
 }
 const HOTSPOTS := {
   &'default': Vector2i(5, 5),
@@ -23,13 +25,14 @@ const HOTSPOTS := {
   &'nav_0':   Vector2i(0, 0),
   &'nav_1':   Vector2i(0, 0),
   &'nav_2':   Vector2i(0, 0),
-  &'nav_3':   Vector2i(0, 0)
+  &'nav_3':   Vector2i(0, 0),
+  &'wait':   Vector2i(0, 0)
 }
 
 @onready var sprite: Sprite2D = $Sprite2D
 
 var software := false
-var shape := &'default'
+var shape := &'wait'
 
 func _ready():
   layer = 128
@@ -37,6 +40,7 @@ func _ready():
   for key in SHAPES:
     Input.set_custom_mouse_cursor(SHAPES[key], SHAPE_IDS[key], HOTSPOTS[key])
   set_software(false)
+  set_shape.call_deferred(&'wait')
 
 func set_shape(new_shape: StringName):
   if new_shape != shape:

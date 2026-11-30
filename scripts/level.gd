@@ -62,9 +62,14 @@ func perform_move(pos:Vector2i, skip_plates:bool)->void:
   var step:LevelSim.Step = _sim.simulate(pos, skip_plates)
   if not skip_plates:
     SoundController.play_sfx(&'plate_slide')
+  _tween = create_tween().set_ease(Tween.EASE_IN_OUT)
+  _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
   _apply_plate_changes(step)
   _apply_pawn_steps(step)
   _apply_environment(step)
+  if not _tween.has_tweeners():
+    _tween.kill()
+    _on_move_anim_finished()
 
 func can_undo()->bool:
   return _sim.can_undo()
@@ -83,11 +88,8 @@ func freeze()->void:
 
 func _apply_plate_changes(step:LevelSim.Step)->void:
   var changes:Array[BoardState.Change] = step.plate_moves
-  if changes.is_empty(): return
-  assert(not _tween)
-  _tween = create_tween().set_ease(Tween.EASE_IN_OUT)
-  _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
-  _move_plates(changes, step)
+  if not changes.is_empty():
+    _move_plates(changes, step)
 
 func _move_plates(changes:Array[BoardState.Change], step:LevelSim.Step):
   for c:BoardState.Change in changes:
@@ -187,33 +189,33 @@ func _create_plate_sink_tween(p:Node3D, pos:Vector2i)->Tween:
   return t
 
 
-func _create_hop_tween(p:Node3D) -> Tween:
+func _create_hop_tween(p:Dino) -> Tween:
   var y0 := position.y
   var tw := create_tween()
   var t_up := MOVE_SPEED / 2.0
   var t_down := MOVE_SPEED / 2.0
   var height := 0.6
   # anticipation
-  tw.tween_property(p, "scale", Vector3(1.15, 0.75, 1.15), 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+  tw.tween_property(p.visual, "scale", Vector3(1.15, 0.75, 1.15), 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
   # rise: decelerate, stretch
   tw.tween_property(p, "position:y", y0 + height, t_up).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-  tw.parallel().tween_property(p, "scale", Vector3(0.9, 1.15, 0.9), t_up * 0.6)
+  tw.parallel().tween_property(p.visual, "scale", Vector3(0.9, 1.15, 0.9), t_up * 0.6)
   # fall: accelerate, back to normal
   tw.tween_property(p, "position:y", y0, t_down).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-  tw.parallel().tween_property(p, "scale", Vector3.ONE, t_down)
+  tw.parallel().tween_property(p.visual, "scale", Vector3.ONE, t_down)
   # landing squash and settle
-  tw.tween_property(p, "scale", Vector3(1.1, 0.85, 1.1), 0.04)
-  tw.tween_property(p, "scale", Vector3.ONE, 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+  tw.tween_property(p.visual, "scale", Vector3(1.1, 0.85, 1.1), 0.04)
+  tw.tween_property(p.visual, "scale", Vector3.ONE, 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
   return tw
 
-func _create_bounce_tween(p:Node3D, dir:int) -> Tween:
+func _create_bounce_tween(p:Dino, dir:int) -> Tween:
   var y0 := position.y
   var tw := create_tween()
   var t_up := MOVE_SPEED / 2.0
   var t_down := MOVE_SPEED / 2.0
   var height := 0.6
   # anticipation
-  tw.tween_property(p, "scale", Vector3(1.15, 0.75, 1.15), 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+  tw.tween_property(p.visual, "scale", Vector3(1.15, 0.75, 1.15), 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
   # rise: decelerate, stretch
   tw.tween_property(p, "position:y", y0 + height, t_up).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
   tw.parallel().tween_property(p, "scale", Vector3(0.9, 1.15, 0.9), t_up * 0.6)
@@ -225,15 +227,12 @@ func _create_bounce_tween(p:Node3D, dir:int) -> Tween:
   else:
     tw.parallel().tween_property(p, "position:z", 2 - dir, t_down).as_relative().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
 
-  tw.parallel().tween_property(p, "scale", Vector3.ONE, t_down)
+  tw.parallel().tween_property(p.visual, "scale", Vector3.ONE, t_down)
   return tw
 
 func _apply_pawn_steps(step:LevelSim.Step)->void:
   var steps:Array[BoardState.Change] = step.pawn_moves
   if steps.is_empty(): return
-  if not _tween:
-    _tween = create_tween().set_ease(Tween.EASE_IN_OUT)
-    _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
 
   for ps:BoardState.Change in steps:
     var d:Dino = board.get_feature(ps.rider.id)
@@ -315,10 +314,6 @@ func _create_dino_death_tween(d:Dino)->Tween:
   return t
 
 func _apply_environment(step:LevelSim.Step)->void:
-  if not _tween:
-    _tween = create_tween().set_ease(Tween.EASE_IN_OUT)
-    _tween.finished.connect(_on_move_anim_finished, CONNECT_ONE_SHOT)
-
   var env_tween:Tween = null
   for c:BoardState.Change in step.env_moves:
     if c.type != BoardState.ChangeType.TICK and c.type != BoardState.ChangeType.ERUPT: continue

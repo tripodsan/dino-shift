@@ -11,6 +11,9 @@ size = Vector3(0.3, 0.3, 0.01)
 [sub_resource type="BoxMesh" id="BoxMesh_hqkmm"]
 size = Vector3(0.3, 0.01, 0.1)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_64o7e"]
+radius = 0.36938304
+
 [node name="dino" type="Node3D" unique_id=1300233861]
 script = ExtResource("1_w6j4e")
 type = 4096
@@ -38,3 +41,14 @@ mesh = SubResource("BoxMesh_hqkmm")
 [node name="plate2" parent="debug" unique_id=1079360649 instance=ExtResource("4_64o7e")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 1, 0, 0)
 type = 16
+
+[node name="detector" type="Area3D" parent="." unique_id=2089301595]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="detector" unique_id=1336711920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028442383, 0.29074097, 0)
+shape = SubResource("SphereShape3D_64o7e")
+
+[connection signal="input_event" from="detector" to="." method="_on_detector_input_event"]
+[connection signal="mouse_entered" from="detector" to="." method="_on_detector_mouse_entered"]
+[connection signal="mouse_exited" from="detector" to="." method="_on_detector_mouse_exited"]

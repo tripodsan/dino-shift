@@ -10,33 +10,45 @@
 script/source = "extends Node3D
 
 @onready var meteor: Meteor = $meteor
+@onready var meteor_2: Meteor = $meteor2
 
 @onready var plate: Plate = $plates/plate
 @onready var dino: Dino = $plates/dino
 @onready var camera_3d: Camera3D = $Camera3D
+@onready var plate_4: Plate = $plates/plate4
 
 func _ready() -> void:
   _on_btn_reset_pressed()
-  SoundController.play_bgm_track(&'dreamy')
+  #SoundController.play_bgm_track(&'dreamy')
 
 
 func _on_btn_reset_pressed() -> void:
   meteor.target_plate = plate
+  meteor_2.target_plate = plate_4
   meteor.target_pawn = dino
   meteor.camera = camera_3d
   dino.show()
   dino.scale = Vector3.ONE
   dino.position = Vector3.ZERO
   plate.visible = true
+  plate_4.visible = true
   meteor.reset()
+  meteor_2.reset()
 
 
 func _on_btn_tick_pressed() -> void:
   if meteor.turns_left > 0:
     meteor.turns_left -=1
+    #if meteor.turns_left == 0:
+      #meteor.impact()
+  if meteor_2.turns_left > 0:
+    meteor_2.turns_left -=1
+    #if meteor_2.turns_left == 0:
+      #meteor_2.impact()
 
 func _on_btn_rock_toggled(toggled_on: bool) -> void:
   plate.type = ItemData.TYPE.ROCK_1111 if toggled_on else ItemData.TYPE.PLATE_1111
+  plate_4.type = ItemData.TYPE.ROCK_1111 if toggled_on else ItemData.TYPE.PLATE_1111
 "
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6iuko"]
@@ -115,6 +127,11 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1, 0, -1)
 type = 15
 
 [node name="meteor" parent="." unique_id=1874810459 instance=ExtResource("1_rgcrb")]
+metadata/_edit_lock_ = true
+
+[node name="meteor2" parent="." unique_id=1685944440 node_paths=PackedStringArray("target_plate") instance=ExtResource("1_rgcrb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+target_plate = NodePath("../plates/plate4")
 metadata/_edit_lock_ = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=89081215]

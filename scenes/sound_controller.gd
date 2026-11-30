@@ -44,7 +44,6 @@ func _on_node_added(node: Node)->void:
   if not button.pressed.is_connected(_on_btn_pressed):
     button.pressed.connect(_on_btn_pressed)
     button.mouse_entered.connect(_on_btn_hover.bind(button))
-    #button.focus_entered.connect(_on_btn_hover.bind(button))  # for keyboard/gamepad navigation
 
 func _on_btn_pressed()->void:
   play_sfx(&'ui_btn_click')
@@ -85,16 +84,8 @@ func _on_game_state_changed(state:GameController.STATE)->void:
     GameController.STATE.LEVEL_FAILED, \
     GameController.STATE.PAUSED:
       bgm_quiet(true)
-  #
-    #if !bg_player.playing || current_clip == "title":
-      #bg_player.volume_db = 0
-      #bg_player.play()
-      #current_clip = "level_%d" % level.nr
-      #bg_player.get_stream_playback().switch_to_clip_by_name(current_clip)
-  #elif level.state == Level.State.FINISHED:
-    #play_title()
-  #elif level.state == Level.State.DESTROYED:
-    #play_title()
+    GameController.STATE.REGION_CLEARED:
+      play_bgm_track(&'world_complete')
 
 func play_bgm_track(track:StringName)->void:
   if current_clip != track:
@@ -110,6 +101,9 @@ func play_title():
 
 func bgm_quiet(enabled:bool)->void:
   AudioServer.set_bus_effect_enabled(bus_idx_bgm, 0, enabled)
+
+# -----------------------
+# SFX
 
 func tween_sfx(tween:Tween, clip_name:StringName)->void:
   tween.tween_callback(play_sfx.bind(clip_name))

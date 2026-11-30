@@ -45,10 +45,8 @@ func _ready() -> void:
   set_indicator_material(types[type].mat)
   add_child(visual)
 
-  if type == ItemData.TYPE.DINO:
-    visual.mouse_entered.connect(_on_mouse_entered)
-    visual.mouse_exited.connect(_on_mouse_exited)
-    visual.mouse_clicked.connect(mouse_clicked.emit)
+  if type != ItemData.TYPE.DINO:
+    $detector.queue_free()
 
 func set_indicator_material(mat:Material)->void:
   ind0.material_override = mat
@@ -78,16 +76,21 @@ func _process(_delta: float) -> void:
     _rot_modified = false
     visual.rotation_degrees.y = -rot * 90
 
-func _on_mouse_entered()->void:
+func _on_detector_mouse_entered() -> void:
   if auto_look_at_camera:
     set_indicator_material(indicator_highlighted)
     visual.look_at_camera(rot)
     CursorController.set_shape(&'walk')
   mouse_entered.emit()
 
-func _on_mouse_exited()->void:
+func _on_detector_mouse_exited() -> void:
   if auto_look_at_camera:
     set_indicator_material(types[type].mat)
     visual.look_at_camera(-1)
     CursorController.set_default_shape()
   mouse_exited.emit()
+
+@warning_ignore('unused_parameter')
+func _on_detector_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+  if event is InputEventMouseButton and event.is_released() and event.button_index == MOUSE_BUTTON_LEFT:
+    mouse_clicked.emit()

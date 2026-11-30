@@ -6,9 +6,25 @@
 [ext_resource type="PackedScene" uid="uid://dfwbq6wc2me1d" path="res://objects/geyser.tscn" id="4_c8158"]
 [ext_resource type="PackedScene" uid="uid://cuqxirktouaku" path="res://objects/dino.tscn" id="5_31efs"]
 [ext_resource type="PackedScene" uid="uid://b5xutopo5adq0" path="res://objects/meteor.tscn" id="6_c8158"]
+[ext_resource type="Theme" uid="uid://ygvn5vjy8hfv" path="res://title_theme.tres" id="7_r4d6w"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_c8158"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_r4d6w"]
+sky_material = SubResource("ProceduralSkyMaterial_c8158")
+
+[sub_resource type="Environment" id="Environment_651hb"]
+background_mode = 2
+sky = SubResource("Sky_r4d6w")
+glow_enabled = true
 
 [node name="splash" type="Node3D" unique_id=43127049]
 script = ExtResource("2_10vqf")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1777156506]
+environment = SubResource("Environment_651hb")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1682878939]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -36,13 +52,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 silent = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=751155246]
-transform = Transform3D(0.9702957, -0.07073112, 0.23135105, 0, 0.9563047, 0.29237172, -0.24192189, -0.28368703, 0.9278984, 0.73963594, 0.8977778, 4.7097855)
+transform = Transform3D(0.9702957, -0.07073112, 0.23135105, 0, 0.9563047, 0.29237172, -0.24192189, -0.28368703, 0.9278984, 3.483292, 2.0809448, 4.814208)
 
 [node name="dino" parent="." unique_id=1300233861 instance=ExtResource("5_31efs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 
-[node name="meteor" parent="." unique_id=1020576557 instance=ExtResource("6_c8158")]
+[node name="meteor" parent="." unique_id=1020576557 node_paths=PackedStringArray("target_plate") instance=ExtResource("6_c8158")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 1)
+target_plate = NodePath("../plate2")
 silent = true
+
+[node name="plate2" parent="." unique_id=1077513446 instance=ExtResource("2_5svwm")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 3, 0, 1)
+type = 15
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=501754414]
 
@@ -52,4 +74,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_default_cursor_shape = 5
 color = Color(0.52156866, 0.5019608, 0.3019608, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=731422947]
+offset_left = 38.0
+offset_top = 975.0
+offset_right = 565.0
+offset_bottom = 1064.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme = ExtResource("7_r4d6w")
+theme_override_colors/font_color = Color(0.9935295, 0.7251468, 0.3046738, 1)
+text = "loading..."

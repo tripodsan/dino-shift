@@ -146,6 +146,7 @@ func _init_board(data:LevelData)->void:
     elif d.type == ItemData.TYPE.TREX:
       pawns[pos] = Pawn.new(d.id, ItemData.TYPE.TREX, d.rot)
     elif d.type == ItemData.TYPE.EXIT:
+      features[pos] = Feat.new(d)
       goal = pos
     elif d.type == ItemData.TYPE.GEYSER:
       features[pos] = Feat.new(d)
@@ -376,7 +377,7 @@ func move_pawns(out:BoardState)->Array[Change]:
 
 func tick_environment(out:BoardState)->Array[Change]:
   var steps:Array[Change] = []
-  for pos:Vector2i in out.features:
+  for pos:Vector2i in out.features.keys():
     var f:Feat = out.features[pos]
     if f.type == ItemData.TYPE.GEYSER:
       var c:Change = Change.new(ChangeType.TICK, pos, f.id, null, null)

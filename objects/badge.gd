@@ -31,10 +31,13 @@ class_name NumberBadge
     _update_visual(true)
 @export var count:int = 1:
   set(value):
-    count = value
-    _update_visual()
+    if count != value:
+      count = value
+      _update_visual()
 
 var _mat: ShaderMaterial
+
+var _tween:Tween
 
 func _ready():
   # each badge gets its own colours
@@ -52,5 +55,8 @@ func _update_visual(quiet:bool = false):
 
   if not quiet:
     # small pop whenever the number changes
+    if _tween:
+      _tween.kill()
     scale = Vector3.ONE * 1.5
-    create_tween().tween_property(self, 'scale', Vector3.ONE, 0.75).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+    _tween = create_tween()
+    _tween.tween_property(self, 'scale', Vector3.ONE, 0.75).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

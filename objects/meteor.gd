@@ -135,7 +135,8 @@ func _update_visual(quiet:bool = false):
     _halo.visible = true
 
   elif turns_left == 0:
-    impact()
+    prints('scheduling impact', id)
+    impact.call_deferred()
     return
 
   var p := 1.0 if turns_total <= 1 else float(turns_total - turns_left) / float(turns_total - 1)
@@ -196,6 +197,7 @@ func impact() -> void:
     await _play_destroyed(surface_y)
   else:
     await _play_survived(surface_y)
+
   impact_finished.emit()
   _cleanup_later()
 
@@ -319,28 +321,28 @@ func _shake_step(k: float, cam: Camera3D, base: Vector2, strength: float) -> voi
   cam.v_offset = base.y + _rng.randf_range(-a, a)
 
 
-func _kill(victim: Node3D, sink: bool) -> void:
+func _kill(victim: Dino, sink: bool) -> void:
   if victim == null:
     return
-  var s := victim.scale
+  var s := victim.visual.scale
   var t := victim.create_tween()
-  t.tween_property(victim, 'scale', Vector3(s.x * 1.5, s.y * 0.15, s.z * 1.5), 0.06) \
+  t.tween_property(victim.visual, 'scale', Vector3(s.x * 1.5, s.y * 0.15, s.z * 1.5), 0.06) \
     .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
   if sink:
     t.tween_property(victim, 'position:y', victim.position.y - 0.7, 0.5) \
       .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
   else:
     t.tween_interval(0.15)
-    t.tween_property(victim, 'scale', Vector3.ZERO, 0.15)
+    t.tween_property(victim.visual, 'scale', Vector3.ZERO, 0.15)
   t.tween_callback(victim.hide)
 
 func _cleanup_later() -> void:
+  if not is_inside_tree(): return
   await get_tree().create_timer(1.4).timeout
   for s in _shards:
     if is_instance_valid(s):
       s.queue_free()
   _shards.clear()
-
 
 func _shatter_plate() -> void:
   var box := _world_aabb(target_plate)
