@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk5nsdvqicp5u"
-path="res://.godot/imported/rotate_ccw.svg-d47f77c9b0cc65f44b7478b4be3586ec.ctex"
+path="res://.godot/imported/rotate_ccw.svg-b9466ca53bfa916713e6c3c1a305aef7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rotate_ccw.svg"
-dest_files=["res://.godot/imported/rotate_ccw.svg-d47f77c9b0cc65f44b7478b4be3586ec.ctex"]
+source_file="res://assets/kenny/rotate_ccw.svg"
+dest_files=["res://.godot/imported/rotate_ccw.svg-b9466ca53bfa916713e6c3c1a305aef7.ctex"]
 
 [params]
 

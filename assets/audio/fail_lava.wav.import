@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dkqgax2rlr1tn"
-path="res://.godot/imported/ui_rot_left.wav-e90b61ee4192df2000ac6579f434ac45.sample"
+uid="uid://bpyarrinal5es"
+path="res://.godot/imported/fail_lava.wav-1bfc785b2235a78b98d1c490e3233c3a.sample"
 
 [deps]
 
-source_file="res://assets/sfx/ui_rot_left.wav"
-dest_files=["res://.godot/imported/ui_rot_left.wav-e90b61ee4192df2000ac6579f434ac45.sample"]
+source_file="res://assets/audio/fail_lava.wav"
+dest_files=["res://.godot/imported/fail_lava.wav-1bfc785b2235a78b98d1c490e3233c3a.sample"]
 
 [params]
 

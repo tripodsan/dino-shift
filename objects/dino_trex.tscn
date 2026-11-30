@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dnxbfv8leossu" path="res://objects/dino_visual.gd" id="1_ymjgc"]
 [ext_resource type="Material" uid="uid://bunxg0xsccq42" path="res://objects/trex_skin.material" id="2_pq1gr"]
-[ext_resource type="Texture2D" uid="uid://jd5cl6ch4pf4" path="res://assets/skull.png" id="3_12346"]
+[ext_resource type="Texture2D" uid="uid://jd5cl6ch4pf4" path="res://assets/kenny/skull.png" id="3_12346"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_hqkmm"]
 material = ExtResource("2_pq1gr")

@@ -1,29 +1,28 @@
 [gd_scene format=3 uid="uid://dvct7rp7yw0x1"]
 
 [ext_resource type="Script" uid="uid://bc4yd2teik5g2" path="res://scenes/sound_controller.gd" id="1_li6tn"]
-[ext_resource type="AudioStream" uid="uid://csk15wgbb15f7" path="res://assets/sfx/casual-tiki-party.mp3" id="2_32gpw"]
+[ext_resource type="AudioStream" uid="uid://csk15wgbb15f7" path="res://assets_private/audio/casual-tiki-party.mp3" id="2_32gpw"]
 [ext_resource type="Script" uid="uid://bb4kmcu8scpna" path="res://scenes/sound_clip.gd" id="2_e4s2f"]
-[ext_resource type="AudioStream" uid="uid://dcxgolw0a7jj4" path="res://assets/sfx/casual-field-day.mp3" id="3_im1f3"]
-[ext_resource type="AudioStream" uid="uid://ddpg1811unj54" path="res://assets/sfx/casual-lizards.mp3" id="4_6efs6"]
-[ext_resource type="AudioStream" uid="uid://cfhn1g8lng028" path="res://assets/sfx/dino_step_1.wav" id="5_3oiy2"]
-[ext_resource type="AudioStream" uid="uid://dkqgax2rlr1tn" path="res://assets/sfx/ui_rot_left.wav" id="5_msnv0"]
-[ext_resource type="AudioStream" uid="uid://cjp3lcpvlo00e" path="res://assets/sfx/ui_btn_focus.wav" id="6_0j34q"]
-[ext_resource type="AudioStream" uid="uid://c2er4f87ntdlv" path="res://assets/sfx/ui_rot_right.wav" id="6_dc2yd"]
-[ext_resource type="AudioStream" uid="uid://d1ym0lfmbo3c5" path="res://assets/sfx/trex_bite.mp3" id="7_0j34q"]
-[ext_resource type="AudioStream" uid="uid://ctmk8e4olb7bo" path="res://assets/sfx/fail_lava_plate.mp3" id="7_20e81"]
-[ext_resource type="AudioStream" uid="uid://c2ujsl0reb0dd" path="res://assets/sfx/ui_move_plate.wav" id="7_dc2yd"]
-[ext_resource type="AudioStream" uid="uid://c67gk5g20owo" path="res://assets/sfx/ui_btn_click.wav" id="7_vbr7p"]
-[ext_resource type="AudioStream" uid="uid://bw44lhmsoxtb5" path="res://assets/sfx/plate_slide.mp3" id="8_0j34q"]
-[ext_resource type="AudioStream" uid="uid://cmjvub78kkly6" path="res://assets/sfx/level_win.mp3" id="8_pc7bv"]
-[ext_resource type="AudioStream" uid="uid://bpyarrinal5es" path="res://assets/sfx/fail_lava.wav" id="9_3oiy2"]
-[ext_resource type="AudioStream" uid="uid://cka8kmjx41txc" path="res://assets/sfx/geyser_erupt.mp3" id="11_axpwm"]
-[ext_resource type="AudioStream" uid="uid://cgfomf6k3xff" path="res://assets/sfx/volcano_erupt.mp3" id="11_hcclf"]
-[ext_resource type="AudioStream" uid="uid://b67igavocckuw" path="res://assets/sfx/rewind.mp3" id="16_dqau4"]
-[ext_resource type="AudioStream" uid="uid://dvreubw8qbrk1" path="res://assets/sfx/meteor.mp3" id="16_y2uak"]
-[ext_resource type="AudioStream" uid="uid://d1pvve11qij7m" path="res://assets/sfx/dreamy.mp3" id="21_i3ltx"]
+[ext_resource type="AudioStream" uid="uid://dcxgolw0a7jj4" path="res://assets_private/audio/casual-field-day.mp3" id="3_im1f3"]
+[ext_resource type="AudioStream" uid="uid://ddpg1811unj54" path="res://assets_private/audio/casual-lizards.mp3" id="4_6efs6"]
+[ext_resource type="AudioStream" uid="uid://cfhn1g8lng028" path="res://assets/audio/dino_step.wav" id="5_3oiy2"]
+[ext_resource type="AudioStream" uid="uid://dkqgax2rlr1tn" path="res://assets_private/audio/ui_rot_left.wav" id="5_msnv0"]
+[ext_resource type="AudioStream" uid="uid://cjp3lcpvlo00e" path="res://assets_private/audio/ui_btn_focus.wav" id="6_0j34q"]
+[ext_resource type="AudioStream" uid="uid://c2er4f87ntdlv" path="res://assets_private/audio/ui_rot_right.wav" id="6_dc2yd"]
+[ext_resource type="AudioStream" uid="uid://d1ym0lfmbo3c5" path="res://assets/audio/trex_bite.mp3" id="7_0j34q"]
+[ext_resource type="AudioStream" uid="uid://ctmk8e4olb7bo" path="res://assets/audio/fail_lava_plate.mp3" id="7_20e81"]
+[ext_resource type="AudioStream" uid="uid://c2ujsl0reb0dd" path="res://assets_private/audio/ui_move_plate.wav" id="7_dc2yd"]
+[ext_resource type="AudioStream" uid="uid://c67gk5g20owo" path="res://assets_private/audio/ui_btn_click.wav" id="7_vbr7p"]
+[ext_resource type="AudioStream" uid="uid://bw44lhmsoxtb5" path="res://assets/audio/plate_slide.mp3" id="8_0j34q"]
+[ext_resource type="AudioStream" uid="uid://cmjvub78kkly6" path="res://assets_private/audio/level_win.mp3" id="8_pc7bv"]
+[ext_resource type="AudioStream" uid="uid://bpyarrinal5es" path="res://assets/audio/fail_lava.wav" id="9_3oiy2"]
+[ext_resource type="AudioStream" uid="uid://cka8kmjx41txc" path="res://assets/audio/geyser_erupt.mp3" id="11_axpwm"]
+[ext_resource type="AudioStream" uid="uid://cgfomf6k3xff" path="res://assets/audio/volcano_erupt.mp3" id="11_hcclf"]
+[ext_resource type="AudioStream" uid="uid://b67igavocckuw" path="res://assets/audio/rewind.mp3" id="16_dqau4"]
+[ext_resource type="AudioStream" uid="uid://dvreubw8qbrk1" path="res://assets/audio/meteor.mp3" id="16_y2uak"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_o0j2w"]
-clip_count = 4
+clip_count = 3
 clip_0/name = &"title"
 clip_0/stream = ExtResource("2_32gpw")
 clip_0/auto_advance = 0
@@ -33,9 +32,6 @@ clip_1/auto_advance = 0
 clip_2/name = &"level_1"
 clip_2/stream = ExtResource("4_6efs6")
 clip_2/auto_advance = 0
-clip_3/name = &"dreamy"
-clip_3/stream = ExtResource("21_i3ltx")
-clip_3/auto_advance = 0
 _transitions = {
 Vector2i(-1, -1): {
 "fade_beats": 1.0,

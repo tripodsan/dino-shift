@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://cnhidl3o6kp64"
-path="res://.godot/imported/dino_step.wav-8148518e50cd1f2c45b41ebe8320e17c.sample"
+uid="uid://u0xhw45fcw0o"
+path="res://.godot/imported/trex_growl.wav-2e13b7e9928d0f2bc674c38a1cebd773.sample"
 
 [deps]
 
-source_file="res://assets/sfx/dino_step.wav"
-dest_files=["res://.godot/imported/dino_step.wav-8148518e50cd1f2c45b41ebe8320e17c.sample"]
+source_file="res://assets/audio/trex_growl.wav"
+dest_files=["res://.godot/imported/trex_growl.wav-2e13b7e9928d0f2bc674c38a1cebd773.sample"]
 
 [params]
 

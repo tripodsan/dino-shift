@@ -2,20 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsj2gto3tgcbw"
-path="res://.godot/imported/rotate_cw.svg-a5c6e82b558fbeb56e7fbc73bb512cea.ctex"
+uid="uid://jd5cl6ch4pf4"
+path.s3tc="res://.godot/imported/skull.png-83aeae00dcfa9f5d6d3d378688388419.s3tc.ctex"
+path.etc2="res://.godot/imported/skull.png-83aeae00dcfa9f5d6d3d378688388419.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/rotate_cw.svg"
-dest_files=["res://.godot/imported/rotate_cw.svg-a5c6e82b558fbeb56e7fbc73bb512cea.ctex"]
+source_file="res://assets/kenny/skull.png"
+dest_files=["res://.godot/imported/skull.png-83aeae00dcfa9f5d6d3d378688388419.s3tc.ctex", "res://.godot/imported/skull.png-83aeae00dcfa9f5d6d3d378688388419.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,7 +39,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
-svg/scale=2.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
+detect_3d/compress_to=0
