@@ -40,6 +40,7 @@ const META_TOP := &'_meteor_top'
 
 @export var target_plate:Plate = null
 @export var target_pawn:Dino = null
+@export var silent:bool = false
 
 var _rng := RandomNumberGenerator.new()
 var _state := State.IDLE
@@ -172,7 +173,8 @@ func impact() -> void:
     _show_rock_at(_hover_pos)
   _state = State.FALLING
   _spin_speed = 9.0
-  SoundController.play_sfx(&"meteor")
+  if not silent:
+    SoundController.play_sfx(&"meteor")
 
   var surface_y := _surface_height()
   var contact := Vector3(0.0, surface_y + rock_radius * 0.4, 0.0)

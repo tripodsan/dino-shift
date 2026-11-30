@@ -12,6 +12,8 @@ var _reset_position:Vector3
 signal hover_enter()
 signal hover_exit()
 
+var dir:int
+
 func _ready() -> void:
   _reset_position = shape.position
 

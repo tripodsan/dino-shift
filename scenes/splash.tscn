@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d0ubo77h81h3p" path="res://objects/volcano.tscn" id="3_31efs"]
 [ext_resource type="PackedScene" uid="uid://dfwbq6wc2me1d" path="res://objects/geyser.tscn" id="4_c8158"]
 [ext_resource type="PackedScene" uid="uid://cuqxirktouaku" path="res://objects/dino.tscn" id="5_31efs"]
+[ext_resource type="PackedScene" uid="uid://b5xutopo5adq0" path="res://objects/meteor.tscn" id="6_c8158"]
 
 [node name="splash" type="Node3D" unique_id=43127049]
 script = ExtResource("2_10vqf")
@@ -20,10 +21,12 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -2, 0, 0)
 type = 32
 
 [node name="volcano" parent="." unique_id=1874810459 instance=ExtResource("3_31efs")]
+process_mode = 3
 turns_left = 1
 silent = true
 
 [node name="volcano2" parent="." unique_id=600203514 instance=ExtResource("3_31efs")]
+process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
 turns_left = 1
 silent = true
@@ -37,6 +40,9 @@ transform = Transform3D(0.9702957, -0.07073112, 0.23135105, 0, 0.9563047, 0.2923
 
 [node name="dino" parent="." unique_id=1300233861 instance=ExtResource("5_31efs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="meteor" parent="." unique_id=1020576557 instance=ExtResource("6_c8158")]
+silent = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=501754414]
 

@@ -17,6 +17,7 @@ https://godotengine.org/license
 | Pack | Author | License | In this repo? |
 |---|---|---|---|
 | Board Game Icons | Kenney, https://kenney.nl/assets/game-icons | CC0 1.0 | Yes |
+| Cursor Pack | Kenney, https://kenney.nl/assets/cursor-pack | CC0 1.0 | Yes |
 
 ## Fonts
 

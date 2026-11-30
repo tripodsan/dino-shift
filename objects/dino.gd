@@ -9,7 +9,7 @@ class_name Dino
 var types:Dictionary[ItemData.TYPE, Dictionary] = {
   ItemData.TYPE.DINO: {
     'scn': preload('res://objects/dino_baby.tscn'),
-    'mat': preload('res://objects/indicator_dino.material')
+    'mat': preload('res://objects/indicator_dino.material'),
   },
   ItemData.TYPE.TREX: {
     'scn': preload('res://objects/dino_trex.tscn'),
@@ -18,6 +18,14 @@ var types:Dictionary[ItemData.TYPE, Dictionary] = {
 }
 
 @onready var visual: DinoVisual = $visual
+
+signal mouse_entered()
+signal mouse_exited()
+signal mouse_clicked()
+
+var auto_look_at_camera:bool = true
+var indicator_highlighted:Material = preload('res://objects/indicator_dino_hi.material')
+
 
 func set_hint_skull(enable:bool)->void:
   if visual:
@@ -34,9 +42,17 @@ func _ready() -> void:
 
   visual = types[type].scn.instantiate()
   visual.rotation_degrees.y = -rot * 90
-  ind0.material_override = types[type].mat
-  ind1.material_override = types[type].mat
+  set_indicator_material(types[type].mat)
   add_child(visual)
+
+  if type == ItemData.TYPE.DINO:
+    visual.mouse_entered.connect(_on_mouse_entered)
+    visual.mouse_exited.connect(_on_mouse_exited)
+    visual.mouse_clicked.connect(mouse_clicked.emit)
+
+func set_indicator_material(mat:Material)->void:
+  ind0.material_override = mat
+  ind1.material_override = mat
 
 func set_indicator(pos:Vector2i, dir:int)->void:
   pos -= Global.DIRS[dir]
@@ -61,3 +77,17 @@ func _process(_delta: float) -> void:
   if _rot_modified and visual:
     _rot_modified = false
     visual.rotation_degrees.y = -rot * 90
+
+func _on_mouse_entered()->void:
+  if auto_look_at_camera:
+    set_indicator_material(indicator_highlighted)
+    visual.look_at_camera(rot)
+    CursorController.set_shape(&'walk')
+  mouse_entered.emit()
+
+func _on_mouse_exited()->void:
+  if auto_look_at_camera:
+    set_indicator_material(types[type].mat)
+    visual.look_at_camera(-1)
+    CursorController.set_default_shape()
+  mouse_exited.emit()

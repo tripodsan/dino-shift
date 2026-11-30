@@ -26,6 +26,7 @@ buses/default_bus_layout="uid://b3jttf4sotgkb"
 Global="*uid://b8jxdsuf28d83"
 GameController="*uid://bqua8cvhjo221"
 SoundController="*uid://dvct7rp7yw0x1"
+CursorController="*uid://mv64wm574pqw"
 
 [display]
 
@@ -149,6 +150,11 @@ editor_edit_item={
 screenshot={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194333,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+toggle_recording_cursor={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194334,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 

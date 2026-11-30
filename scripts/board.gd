@@ -15,6 +15,8 @@ var ITEM_SCENES:Dictionary[ItemData.TYPE, PackedScene] = {
 
 @export var level_editor_mode:bool = false
 
+signal dino_clicked(id:int)
+
 var _bb_min:Vector2i
 var _bb_max:Vector2i
 
@@ -87,6 +89,8 @@ func create_feature_node(pos:Vector2i, d:ItemData)->Feature:
   if d.type == ItemData.TYPE.GEYSER or d.type == ItemData.TYPE.VOLCANO or d.type == ItemData.TYPE.METEOR:
     f.turns_total = d.get_prop(&'tt', 3)
     f.turns_left = d.get_prop(&'tl', f.turns_total)
+  elif d.type == ItemData.TYPE.DINO:
+    f.mouse_clicked.connect(dino_clicked.emit.bind(f.id))
   return f
 
 func reset_from_state(state:BoardState)->void:

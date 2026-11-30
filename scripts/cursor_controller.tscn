@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://mv64wm574pqw"]
+
+[ext_resource type="Script" uid="uid://i1rm2a2gbh3f" path="res://scripts/cursor_controller.gd" id="1_gjwf5"]
+[ext_resource type="Texture2D" uid="uid://c4ptcdrc5eivg" path="res://assets/kenny/hand_point.svg" id="2_86ely"]
+
+[node name="CursorController" type="CanvasLayer" unique_id=1557625230]
+process_mode = 3
+process_priority = -1
+script = ExtResource("1_gjwf5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1051264138]
+position = Vector2(405, 249)
+texture = ExtResource("2_86ely")

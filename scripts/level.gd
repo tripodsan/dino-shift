@@ -21,6 +21,9 @@ signal arrow_hover_exit(arrow:Arrow)
 var current_spare_pos:Vector2i = Vector2i.MIN
 var pending_spare_pos:Vector2i = Vector2i.MIN
 
+func _ready() -> void:
+  board.dino_clicked.connect(_on_dino_clicked)
+
 func init(sim:LevelSim) -> void:
   _sim = sim
   board.load_level(_sim.data)
@@ -48,6 +51,9 @@ func reset()->void:
 const MOVE_SPEED := 0.25
 
 var _tween:Tween = null
+
+func _on_dino_clicked(_id:int)->void:
+  perform_move(Vector2i.ZERO, true)
 
 func perform_move(pos:Vector2i, skip_plates:bool)->void:
   # wait until tween finished
@@ -362,6 +368,7 @@ func add_arrows()->void:
     var f:BoardState.Feat = _sim.board_state.features.get(pos + Global.DIRS[d])
     if f and f.type == ItemData.TYPE.VOLCANO: continue
     var arrow:Arrow = scn_arrow.instantiate()
+    arrow.dir = _sim.board_state.inputs[pos]
     arrow.position = Vector3(pos.x, 0, pos.y)
     arrow.rotation_degrees.y = -90 * _sim.board_state.inputs[pos]
     arrow.hover_enter.connect(arrow_hover_enter.emit.bind(arrow))

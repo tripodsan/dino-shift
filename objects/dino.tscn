@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bib7rnxxh7y6c" path="res://objects/dino.gd" id="1_w6j4e"]
 [ext_resource type="PackedScene" uid="uid://do602ayqfjwme" path="res://objects/dino_baby.tscn" id="2_81dsa"]
-[ext_resource type="Material" uid="uid://lq4kgdv0iiba" path="res://objects/indicator_dino.material" id="3_64o7e"]
+[ext_resource type="Material" uid="uid://bngu3rguq2c10" path="res://objects/indicator_dino_hi.material" id="3_64o7e"]
 [ext_resource type="PackedScene" uid="uid://bhh0t6yoaeo4t" path="res://objects/plate.tscn" id="4_64o7e"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_tyae8"]

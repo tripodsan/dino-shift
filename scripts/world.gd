@@ -84,7 +84,9 @@ func _on_btn_rot_cw_pressed() -> void:
   level.rotate_spare(1)
 
 func _on_arrow_hover_enter(arrow:Arrow)->void:
+  CursorController.set_direction(arrow.dir)
   level.select_arrow(arrow)
 
 func _on_arrow_hover_exit(arrow:Arrow)->void:
+  CursorController.set_default_shape()
   level.deselect_arrow(arrow)

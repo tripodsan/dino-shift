@@ -26,9 +26,8 @@ func close(apply:bool)->void:
   hide()
   settings_applied.emit(apply)
 
-
-
 func _unhandled_key_input(event: InputEvent) -> void:
+  if not visible: return
   if event.is_action_pressed('menu'):
     _on_btn_back_pressed()
   elif event.is_action_pressed('ui_accept'):
