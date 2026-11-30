@@ -76,6 +76,10 @@ func open_level_edit():
 func save_game():
   save_file.save()
 
+func _unhandled_key_input(event: InputEvent) -> void:
+  if event.is_action_pressed(&'screenshot'):
+    take_screenshot()
+
 # --------------------------------
 # settings
 const PATH_SETTINGS = 'user://settings.tres'
@@ -88,3 +92,13 @@ func load_settings()->void:
 
 func save_settings():
   ResourceSaver.save(settings, PATH_SETTINGS)
+
+func take_screenshot()->void:
+  if OS.get_name() == 'Web': return
+  var filename:String = 'ds-screenshot-%d.png' % Time.get_unix_time_from_system();
+  var path:String = OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS).path_join(filename)
+  var err = get_viewport().get_texture().get_image().save_png(path)
+  if err != Error.OK:
+    printerr(error_string(err))
+  else:
+    prints('saved screenshot as %s' % ProjectSettings.globalize_path(path))
