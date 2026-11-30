@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://bn3le7txfs5s1" path="res://scenes/credits.gd" id="2_0ctdu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ckv8"]
-content_margin_left = 17.0
+content_margin_left = 29.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
 bg_color = Color(0.21992058, 0.21992058, 0.21992058, 0.16470589)
 border_width_left = 6
 border_color = Color(0.9935295, 0.7251468, 0.3046738, 1)
@@ -44,7 +47,7 @@ theme_override_constants/margin_bottom = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=709614735]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = -1
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=536255514]
 layout_mode = 2
@@ -58,24 +61,35 @@ horizontal_alignment = 1
 
 [node name="story" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=807968818]
 layout_mode = 2
+size_flags_horizontal = 4
 focus_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_2ckv8")
 bbcode_enabled = true
 text = "Dino-Shift (c) 2026 by Tripod Games [url]https://tripod.itch.io/[/url]
-
 Game development and graphics by Tripod.
 
+[font_size=28]Engine:
+[ul]Godot Engine, MIT License. Copyright (c) 2014-present Godot Engine contributors.[br]Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur. [url]https://godotengine.org/license[/url][/ul]
+
+Icons and graphics:
+[ul]Kenney, [url]https://kenney.nl/assets/game-icons[/url][/ul]
+
 Fonts:
-- Copyright 2016 The Fredoka Project Authors ([url]https://github.com/hafontia/Fredoka-One[/url])
-- Copyright 2020 The Gluten Project Authors ([url]https://github.com/Etcetera-Type-Co/Gluten[/url])
+[ul]Copyright 2016 The Fredoka Project Authors, [url]https://github.com/hafontia/Fredoka-One[/url][/ul]
+[ul]Copyright 2020 The Gluten Project Authors, [url]https://github.com/Etcetera-Type-Co/Gluten[/url][/ul]
 
 Sound Effects and Music:
-- OVANI  ([url]https://ovanisound.com/policies/terms-of-service[/url])
-- Summers Creative Media ([url]https://summerssound.itch.io/[/url])
-- Various from Pixabay ([url]https://pixabay.com/service/terms/[/url])
-"
+[ul]OVANI, [url]https://ovanisound.com/policies/terms-of-service[/url][/ul]
+[ul]Summers Creative Media, [url]https://summerssound.itch.io/[/url][/ul]
+[ul]Various from Pixabay, [url]https://pixabay.com/service/terms/[/url][/ul]
+
+see [url]https://github.com/tripodsan/dino-shift/blob/main/CREDITS.md[/url] for more details.
+[/font_size]"
 fit_content = true
 scroll_active = false
+autowrap_mode = 0
+tab_size = 2
+shortcut_keys_enabled = false
 selection_enabled = true
 drag_and_drop_selection_enabled = false
 

@@ -53,8 +53,9 @@ func exit_to_editor():
 func _on_level_completed()->void:
   GameController.set_state(GameController.STATE.LEVEL_SUCCESS)
   get_tree().paused = true
-  var best:int = GameController.save_file.set_level_best(world.sim.data.level_id, world.sim.get_step_count())
-  world.sim.set_best_score(best)
+  if not GameController.editor_level:
+    var best:int = GameController.save_file.set_level_best(world.sim.data.level_id, world.sim.get_step_count())
+    world.sim.set_best_score(best)
   gui.show_success()
 
 func _on_level_failed(event:BoardState.Event)->void:

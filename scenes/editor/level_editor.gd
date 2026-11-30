@@ -65,17 +65,19 @@ func _reset_cursor():
   cursor_meta = null
   _enter_plate_mode()
 
-
 func _unhandled_input(event: InputEvent) -> void:
   if event is InputEventMouseMotion:
     var from := camera.project_ray_origin(event.position)
     var dir := camera.project_ray_normal(event.position)
     var hit = ground.intersects_ray(from, dir)
+    var pos:Vector3i = hit.snappedf(1.0)
+    var new_pos:Vector2i = Vector2i(pos.x, pos.z)
+    if new_pos == cursor_pos: return
     if cursor_node: cursor_node.hide()
     cursor.hide()
-    var pos:Vector3i = hit.snappedf(1.0)
-    cursor_pos = Vector2i(pos.x, pos.z)
-    if level_lut.has(cursor_pos):
+    cursor_pos = new_pos
+    if level_lut.has(cursor_pos) or _spares.has(cursor_pos):
+      SoundController.play_sfx(&'ui_move_plate')
       cursor.show()
       cursor.position = pos
     elif cursor_node:
@@ -93,8 +95,8 @@ func _unhandled_input(event: InputEvent) -> void:
     if SPARE_RECT.has_point(cursor_pos):
       if not d.is_plate() or d.is_fixed():
         return
+      board.add_plate(d.id, cursor_node)
       level_data.spares.append(d)
-      cursor_node.reparent(board) # todo: move to board?
       _spares[cursor_pos] = d
     elif d.is_plate():
       board.add_plate(d.id, cursor_node)
@@ -106,6 +108,7 @@ func _unhandled_input(event: InputEvent) -> void:
     cursor_node.position = Vector3(cursor_pos.x, 0, cursor_pos.y)
     cursor.show()
     cursor.position = Vector3(cursor_pos.x, 0, cursor_pos.y)
+    SoundController.play_sfx(&'ui_btn_click')
 
     _mark_modified()
     level_data.max_id = next_level_data_id
@@ -123,6 +126,7 @@ func _unhandled_input(event: InputEvent) -> void:
         board.delete_plate(d.id)
       else:
         board.delete_feature(d.id)
+      SoundController.play_sfx(&'ui_btn_click')
       return
 
     if SPARE_RECT.has_point(cursor_pos):
@@ -132,12 +136,14 @@ func _unhandled_input(event: InputEvent) -> void:
         _mark_modified()
         _spares.erase(cursor_pos)
         board.delete_plate(d.id)
+        SoundController.play_sfx(&'ui_btn_click')
 
   elif event.is_action_pressed('rotate_left') and not event is InputEventMouseButton:
     _on_rotate(-1)
   elif event.is_action_pressed('rotate_right') and not event is InputEventMouseButton:
     _on_rotate(1)
   elif event.is_action_pressed('editor_edit_item'):
+    SoundController.play_sfx(&'ui_btn_click')
     _on_item_edit()
 
 func _load_spares()->void:
@@ -159,6 +165,7 @@ func _on_rotate(dir:int)->void:
   elif cursor_node:
     cursor_meta.rot = posmod(cursor_meta.rot + dir, 4)
     cursor_node.set_rot_animated(cursor_meta.rot)
+  SoundController.play_sfx(&'ui_rot_left' if dir < 0 else &'ui_rot_right')
   return
 
 func _on_item_list_item_selected(index: int) -> void:
