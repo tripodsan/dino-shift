@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://dvct7rp7yw0x1"]
 
 [ext_resource type="Script" uid="uid://bc4yd2teik5g2" path="res://scenes/sound_controller.gd" id="1_li6tn"]
-[ext_resource type="AudioStream" uid="uid://csk15wgbb15f7" path="res://assets_private/audio/casual-tiki-party.mp3" id="2_32gpw"]
 [ext_resource type="Script" uid="uid://bb4kmcu8scpna" path="res://scenes/sound_clip.gd" id="2_e4s2f"]
-[ext_resource type="AudioStream" uid="uid://dcxgolw0a7jj4" path="res://assets_private/audio/casual-field-day.mp3" id="3_im1f3"]
-[ext_resource type="AudioStream" uid="uid://ddpg1811unj54" path="res://assets_private/audio/casual-lizards.mp3" id="4_6efs6"]
 [ext_resource type="AudioStream" uid="uid://cfhn1g8lng028" path="res://assets/audio/dino_step.wav" id="5_3oiy2"]
 [ext_resource type="AudioStream" uid="uid://dkqgax2rlr1tn" path="res://assets_private/audio/ui_rot_left.wav" id="5_msnv0"]
 [ext_resource type="AudioStream" uid="uid://cjp3lcpvlo00e" path="res://assets_private/audio/ui_btn_focus.wav" id="6_0j34q"]
@@ -23,35 +20,24 @@
 [ext_resource type="AudioStream" uid="uid://cxe3ygnk4nynu" path="res://assets_private/audio/casual-sunset-cut-30.mp3" id="21_i3ltx"]
 [ext_resource type="AudioStream" uid="uid://dvdijlwng2wdy" path="res://assets/audio/chaotic-title.mp3" id="22_q87kg"]
 [ext_resource type="AudioStream" uid="uid://0jbe86vf5dg3" path="res://assets/audio/chaotic-world-0.mp3" id="23_83tj6"]
+[ext_resource type="AudioStream" uid="uid://bn6qftcjo61vn" path="res://assets/audio/workshop.mp3" id="24_83tj6"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_o0j2w"]
-clip_count = 6
-clip_0/name = &"title"
-clip_0/stream = ExtResource("2_32gpw")
+clip_count = 4
+clip_0/name = &"title_alt"
+clip_0/stream = ExtResource("22_q87kg")
 clip_0/auto_advance = 0
-clip_1/name = &"level_0"
-clip_1/stream = ExtResource("3_im1f3")
+clip_1/name = &"world_complete"
+clip_1/stream = ExtResource("21_i3ltx")
 clip_1/auto_advance = 0
-clip_2/name = &"level_1"
-clip_2/stream = ExtResource("4_6efs6")
+clip_2/name = &"level_alt"
+clip_2/stream = ExtResource("23_83tj6")
 clip_2/auto_advance = 0
-clip_3/name = &"world_complete"
-clip_3/stream = ExtResource("21_i3ltx")
+clip_3/name = &"workshop"
+clip_3/stream = ExtResource("24_83tj6")
 clip_3/auto_advance = 0
-clip_4/name = &"title_alt"
-clip_4/stream = ExtResource("22_q87kg")
-clip_4/auto_advance = 0
-clip_5/name = &"level_alt"
-clip_5/stream = ExtResource("23_83tj6")
-clip_5/auto_advance = 0
 _transitions = {
-Vector2i(-1, 4): {
-"fade_beats": 1.0,
-"fade_mode": 1,
-"from_time": 0,
-"to_time": 0
-},
-Vector2i(-1, 5): {
+Vector2i(-1, -1): {
 "fade_beats": 1.0,
 "fade_mode": 1,
 "from_time": 0,

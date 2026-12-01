@@ -73,6 +73,7 @@ script = ExtResource("2_hfdyq")
 level_id = "01-raptor-intro"
 title = "Raptor Meance"
 intro = "Raptors pounce when they have the chance."
+par = 4
 plates = Dictionary[Vector2i, ExtResource("1_dc6rf")]({
 Vector2i(0, 0): SubResource("Resource_ycnrm"),
 Vector2i(1, -1): SubResource("Resource_2bymw"),

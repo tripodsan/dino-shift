@@ -18,6 +18,7 @@ https://godotengine.org/license
 |---|---|---|---|
 | Board Game Icons | Kenney, https://kenney.nl/assets/game-icons | CC0 1.0 | Yes |
 | Cursor Pack | Kenney, https://kenney.nl/assets/cursor-pack | CC0 1.0 | Yes |
+| Background Image | TextStudio, https://www.textstudio.com/terms | Proprietary | Yes |
 
 ## Fonts
 

@@ -28,6 +28,9 @@ class PathCell:
     fixed = p_data.is_fixed()
   func _to_string() -> String:
     return '[%d](m:%s, f:%s)' % [data.id, Global.format_mask(mask), fixed]
+  func duplicate():
+    return PathCell.new(data.duplicate())
+
 
 class Feat:
   var type:ItemData.TYPE
@@ -197,9 +200,11 @@ func _init_inputs()->void:
 func duplicate()->BoardState:
   var out:BoardState = BoardState.new()
   out.cells = cells.duplicate()
+  for key:Vector2i in out.cells: out.cells[key] = out.cells[key].duplicate()
   out.pawns = pawns.duplicate()
   for key:Vector2i in out.pawns: out.pawns[key] = out.pawns[key].duplicate()
   out.spares = spares.duplicate()
+  for c:PathCell in out.spares: c.data = c.data.duplicate()
   out.inputs = inputs # todo, in case we allow modifying inputs
   out.stops = stops
   out.goal = goal

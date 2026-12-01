@@ -71,8 +71,7 @@ func _on_btn_hover(button: BaseButton) -> void:
 func _on_game_state_changed(state:GameController.STATE)->void:
   match state:
     GameController.STATE.TITLE, \
-    GameController.STATE.LEVEL_SELECT, \
-    GameController.STATE.LEVEL_EDITOR:
+    GameController.STATE.LEVEL_SELECT:
       bgm_quiet(false)
       play_bgm_track(&'title_alt')
     GameController.STATE.PLAY:
@@ -85,7 +84,11 @@ func _on_game_state_changed(state:GameController.STATE)->void:
     GameController.STATE.PAUSED:
       bgm_quiet(true)
     GameController.STATE.REGION_CLEARED:
+      bgm_quiet(false)
       play_bgm_track(&'world_complete')
+    GameController.STATE.LEVEL_EDITOR:
+      bgm_quiet(false)
+      play_bgm_track(&'workshop')
 
 func play_bgm_track(track:StringName)->void:
   if current_clip != track:

@@ -97,48 +97,48 @@ func freeze()->void:
 func _apply_plate_changes(step:LevelSim.Step)->void:
   var changes:Array[BoardState.Change] = step.plate_moves
   if not changes.is_empty():
-    _move_plates(changes, step)
+    _move_plates(_tween, changes, step)
 
-func _move_plates(changes:Array[BoardState.Change], step:LevelSim.Step):
+func _move_plates(tween:Tween, changes:Array[BoardState.Change], step:LevelSim.Step):
   for c:BoardState.Change in changes:
     if c.type == BoardState.ChangeType.MOVE:
       var p:Plate = board.get_plate(c.cell.id)
       p.set_cracked(false)
-      _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+      tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
       if _sim.get_geyser(c.pos):
-        _tween.parallel().tween_callback(func (): p.set_cracked(true)).set_delay(MOVE_SPEED)
+        tween.parallel().tween_callback(func (): p.set_cracked(true)).set_delay(MOVE_SPEED)
       if c.rider:
         #if c.rider.dead:
           #var d:Dino = board.get_feature(c.rider.id)
           #_tween.tween_subtween(_create_dino_death_tween(d))
         if c.rider_hop:
-          _tween_add_rider_hop(c.rider)
+          _tween_add_rider_hop(tween, c.rider)
         else:
           var d:Dino = board.get_feature(c.rider.id)
-          _tween.parallel().tween_property(d, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+          tween.parallel().tween_property(d, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
     elif c.type == BoardState.ChangeType.DELETE:
       var p:Plate = board.get_plate(c.cell.id)
       p.set_cracked(false)
-      _tween.parallel().tween_subtween(_create_plate_sink_tween(p, c.pos))
+      tween.parallel().tween_subtween(_create_plate_sink_tween(p, c.pos))
       if c.rider:
         if c.rider_hop > 0:
-          _tween_add_rider_hop(c.rider)
+          _tween_add_rider_hop(tween, c.rider)
         elif c.rider_hop < 0:
-          _tween_add_rider_bounce(c.rider, c.dir)
+          _tween_add_rider_bounce(tween, c.rider, c.dir)
         else:
-          _tween_add_rider_sink(c.rider, c.pos)
+          _tween_add_rider_sink(tween, c.rider, c.pos)
 
     elif c.type == BoardState.ChangeType.SUBDUCT:
       var p:Plate = board.get_plate(c.cell.id)
       p.set_cracked(false)
-      _tween.parallel().tween_subtween(_create_plate_sink_tween(p, c.pos))
+      tween.parallel().tween_subtween(_create_plate_sink_tween(p, c.pos))
       # make subduction plate move a little
       var sp:Plate = _get_plate_at_pos(c.pos, step.state)
       if sp:
         var sd:Dino = _get_dino_at_pos(c.pos, step.prev_state)
-        _tween.parallel().tween_method(_animate_subduction_plate.bind(sp, sd), 0.0, 1.0, MOVE_SPEED).set_trans(Tween.TRANS_LINEAR)
+        tween.parallel().tween_method(_animate_subduction_plate.bind(sp, sd), 0.0, 1.0, MOVE_SPEED).set_trans(Tween.TRANS_LINEAR)
       if c.rider:
-        _tween_add_rider_hop(c.rider)
+        _tween_add_rider_hop(tween, c.rider)
 
     elif c.type == BoardState.ChangeType.ADD:
       # ensure spare plate is visible and at the correct location
@@ -147,9 +147,9 @@ func _move_plates(changes:Array[BoardState.Change], step:LevelSim.Step):
       p.position = Vector3i(sp.x, 0, sp.y)
       p.visible = true
       p.plate_preview = false
-      _tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
+      tween.parallel().tween_property(p, 'position', Vector3(c.pos.x, 0, c.pos.y), MOVE_SPEED)
       if _sim.get_geyser(c.pos):
-        _tween.parallel().tween_callback(func (): p.set_cracked(true)).set_delay(MOVE_SPEED)
+        tween.parallel().tween_callback(func (): p.set_cracked(true)).set_delay(MOVE_SPEED)
 
 
     elif c.type == BoardState.ChangeType.CREATE:
@@ -158,29 +158,29 @@ func _move_plates(changes:Array[BoardState.Change], step:LevelSim.Step):
       board.add_plate(p.id, p)
       var s := p.scale
       p.scale *= 0.9
-      _tween.parallel().tween_property(p, 'scale', s, MOVE_SPEED)
+      tween.parallel().tween_property(p, 'scale', s, MOVE_SPEED)
 
     elif c.type == BoardState.ChangeType.ERASE:
-      _tween.tween_callback(board.delete_plate.bind(c.cell.id))
+      tween.tween_callback(board.delete_plate.bind(c.cell.id))
 
-func _tween_add_rider_hop(p:BoardState.Pawn)->void:
-  _tween.parallel().tween_subtween(_create_hop_tween(board.get_feature(p.id)))
+func _tween_add_rider_hop(tween:Tween, p:BoardState.Pawn)->void:
+  tween.parallel().tween_subtween(_create_hop_tween(board.get_feature(p.id)))
 
-func _tween_add_rider_bounce(p:BoardState.Pawn, dir:int)->void:
+func _tween_add_rider_bounce(tween:Tween, p:BoardState.Pawn, dir:int)->void:
   var d:Dino = board.get_feature(p.id)
   var b:Tween = _create_bounce_tween(d, dir)
   b.tween_property(d, 'position', Vector3(0, -2, 0), MOVE_SPEED * 3).as_relative()
   b.parallel().tween_property(d, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative()
-  _tween.parallel().tween_subtween(b)
+  tween.parallel().tween_subtween(b)
 
-func _tween_add_rider_sink(p:BoardState.Pawn, pos:Vector2i)->void:
+func _tween_add_rider_sink(tween:Tween, p:BoardState.Pawn, pos:Vector2i)->void:
   var d:Dino = board.get_feature(p.id)
   var t:Tween = create_tween()
   SoundController.tween_sfx(t, &'fail_lava')
   t.tween_property(d, 'position', Vector3(pos.x, 0, pos.y), MOVE_SPEED)
   t.tween_property(d, 'position', Vector3(pos.x, -2, pos.y), MOVE_SPEED * 3)
   t.parallel().tween_property(d, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative()
-  _tween.parallel().tween_subtween(t)
+  tween.parallel().tween_subtween(t)
 
 func _animate_subduction_plate(value:float, p:Plate, d:Dino)->void:
   p.position.y = sin(PI * value) * 0.05
@@ -316,9 +316,9 @@ func _create_dino_death_tween(d:Dino)->Tween:
   elif _sim.board_state.final_event == BoardState.Event.FAIL_LAVA_PLATE:
     SoundController.tween_sfx(t, &'fail_lava_plate')
 
-  t.parallel().tween_property(d, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative().set_delay(0.2)
-  t.parallel().tween_property(d, 'scale', Vector3(0.4, 0.4, 0.4), MOVE_SPEED * 3).set_delay(0.2)
-  t.parallel().tween_callback(func (): d.hide()).set_delay(MOVE_SPEED * 3 + 0.2)
+  t.parallel().tween_property(d, 'rotation_degrees:y', 3*360, MOVE_SPEED * 3).as_relative()
+  t.parallel().tween_property(d, 'scale', Vector3(0.4, 0.4, 0.4), MOVE_SPEED * 3)
+  t.parallel().tween_callback(func (): d.hide()).set_delay(MOVE_SPEED * 3)
   return t
 
 func _apply_environment(step:LevelSim.Step)->void:
@@ -333,11 +333,13 @@ func _apply_environment(step:LevelSim.Step)->void:
         var g:Feature = board.get_feature(f.id)
         if c.type == BoardState.ChangeType.ERUPT:
           env_tween.parallel().tween_callback(func (): g.turns_left = 0)
+          if f.type == ItemData.TYPE.VOLCANO:
+            var move_tween:Tween = create_tween()
+            _move_plates(move_tween, step.env_moves, step)
+            env_tween.parallel().tween_subtween(move_tween).set_delay(0.5)
           if c.rider:
             var d:Dino = board.get_feature(c.rider.id)
-            if f.type == ItemData.TYPE.VOLCANO:
-              env_tween.tween_interval(0.5)
-            env_tween.tween_subtween(_create_dino_death_tween(d))
+            env_tween.parallel().tween_subtween(_create_dino_death_tween(d)).set_delay(0.2)
             if step.state.final_event:
               env_tween.tween_interval(0.2)
           if not step.state.final_event:
@@ -358,7 +360,6 @@ func _apply_environment(step:LevelSim.Step)->void:
   if env_tween:
     _tween.tween_subtween(env_tween)
 
-  _move_plates(step.env_moves, step)
 
 # --------------------------------
 # arrows / spares

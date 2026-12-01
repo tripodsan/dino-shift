@@ -46,6 +46,10 @@ import/blender/enabled=false
 
 sfx_default="Uses defaul SFX for this control"
 
+[gui]
+
+timers/tooltip_delay_sec=0.1
+
 [input]
 
 ui_accept={
