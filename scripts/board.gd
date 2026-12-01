@@ -177,6 +177,7 @@ func load_level(data:LevelData)->void:
       if pd:
         _plates_cache.get(pd.id).set_cracked(true)
     elif d.type == ItemData.TYPE.METEOR:
+      f.reset()
       var pd:ItemData = data.plates.get(pos)
       if pd:
         f.target_plate = _plates_cache.get(pd.id)
