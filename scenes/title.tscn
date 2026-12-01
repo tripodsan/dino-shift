@@ -64,6 +64,11 @@ size_flags_vertical = 4
 texture = ExtResource("3_4rr2b")
 stretch_mode = 4
 
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=27632302]
+layout_mode = 2
+theme_override_constants/separation = 19
+theme_override_styles/separator = SubResource("StyleBoxEmpty_hqkmm")
+
 [node name="btn_start" type="Button" parent="VBoxContainer" unique_id=482287122 groups=["sfx_default"]]
 layout_mode = 2
 size_flags_horizontal = 4
