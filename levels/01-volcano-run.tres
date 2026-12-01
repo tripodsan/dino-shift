@@ -1,0 +1,112 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://crxol18o7hb4p"]
+
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_f4226"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_7mr82"]
+
+[sub_resource type="Resource" id="Resource_awo57"]
+script = ExtResource("1_f4226")
+type = 4096
+id = 34
+
+[sub_resource type="Resource" id="Resource_3ef0c"]
+script = ExtResource("1_f4226")
+type = 4098
+id = 3
+rot = 1
+props = {
+&"tl": 4.0,
+&"tt": 4.0
+}
+
+[sub_resource type="Resource" id="Resource_y6w5m"]
+script = ExtResource("1_f4226")
+type = 4101
+id = 35
+rot = 3
+
+[sub_resource type="Resource" id="Resource_5c43o"]
+script = ExtResource("1_f4226")
+type = 4097
+id = 44
+
+[sub_resource type="Resource" id="Resource_0m1ag"]
+script = ExtResource("1_f4226")
+type = 17
+id = 1
+
+[sub_resource type="Resource" id="Resource_t1cpr"]
+script = ExtResource("1_f4226")
+type = 21
+id = 43
+
+[sub_resource type="Resource" id="Resource_opxwu"]
+script = ExtResource("1_f4226")
+type = 16
+id = 2
+
+[sub_resource type="Resource" id="Resource_4dedj"]
+script = ExtResource("1_f4226")
+type = 5
+id = 36
+rot = 1
+
+[sub_resource type="Resource" id="Resource_htm7p"]
+script = ExtResource("1_f4226")
+type = 5
+id = 37
+rot = 1
+
+[sub_resource type="Resource" id="Resource_glra7"]
+script = ExtResource("1_f4226")
+type = 5
+id = 38
+rot = 1
+
+[sub_resource type="Resource" id="Resource_ccipp"]
+script = ExtResource("1_f4226")
+type = 5
+id = 40
+rot = 1
+
+[sub_resource type="Resource" id="Resource_hi8xo"]
+script = ExtResource("1_f4226")
+type = 17
+id = 41
+rot = 3
+
+[sub_resource type="Resource" id="Resource_2wjj1"]
+script = ExtResource("1_f4226")
+type = 17
+id = 42
+rot = 2
+
+[sub_resource type="Resource" id="Resource_regwr"]
+script = ExtResource("1_f4226")
+type = 15
+id = 26
+
+[resource]
+script = ExtResource("2_7mr82")
+level_id = "01-volcano-run"
+title = "Run, raptor, run"
+intro = "Raptors aren't so smart after all."
+par = 10
+plates = Dictionary[Vector2i, ExtResource("1_f4226")]({
+Vector2i(0, 0): SubResource("Resource_0m1ag"),
+Vector2i(1, 0): SubResource("Resource_t1cpr"),
+Vector2i(2, -3): SubResource("Resource_opxwu"),
+Vector2i(2, -2): SubResource("Resource_4dedj"),
+Vector2i(2, -1): SubResource("Resource_htm7p"),
+Vector2i(2, 0): SubResource("Resource_glra7"),
+Vector2i(2, 1): SubResource("Resource_ccipp"),
+Vector2i(2, 2): SubResource("Resource_hi8xo"),
+Vector2i(3, -1): SubResource("Resource_2wjj1")
+})
+features = Dictionary[Vector2i, ExtResource("1_f4226")]({
+Vector2i(0, 0): SubResource("Resource_awo57"),
+Vector2i(2, -3): SubResource("Resource_3ef0c"),
+Vector2i(2, 1): SubResource("Resource_y6w5m"),
+Vector2i(3, -1): SubResource("Resource_5c43o")
+})
+spares = Array[ExtResource("1_f4226")]([SubResource("Resource_regwr")])
+max_id = 44

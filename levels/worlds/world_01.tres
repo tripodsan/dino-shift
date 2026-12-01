@@ -14,9 +14,11 @@
 [ext_resource type="Resource" uid="uid://csxwp6tk615eb" path="res://levels/01-meteor-intro.tres" id="11_s5btl"]
 [ext_resource type="Resource" uid="uid://cg1hkva8qv5gr" path="res://levels/01-changing-lanes.tres" id="12_gcjpi"]
 [ext_resource type="Resource" uid="uid://c5fwe45pb7lah" path="res://levels/01-meteor-timer.tres" id="12_ivtdh"]
-[ext_resource type="Resource" path="res://levels/01-gauntlet.tres" id="13_crc3u"]
+[ext_resource type="Resource" path="res://levels/01-mary-go-round.tres" id="12_kmd5w"]
+[ext_resource type="Resource" uid="uid://b3pf5qvrvp2te" path="res://levels/01-gauntlet.tres" id="13_crc3u"]
+[ext_resource type="Resource" uid="uid://crxol18o7hb4p" path="res://levels/01-volcano-run.tres" id="14_rntgf"]
 
 [resource]
 script = ExtResource("2_hwi6c")
-levels = Array[ExtResource("1_b2nw5")]([ExtResource("2_vjxd2"), ExtResource("3_gcjpi"), ExtResource("4_crc3u"), ExtResource("6_kmd5w"), ExtResource("7_g8mbk"), ExtResource("8_vsclq"), ExtResource("8_vjxd2"), ExtResource("9_ia87m"), ExtResource("11_s5btl"), ExtResource("12_ivtdh"), ExtResource("12_gcjpi"), ExtResource("13_crc3u"), ExtResource("10_1no38")])
+levels = Array[ExtResource("1_b2nw5")]([ExtResource("2_vjxd2"), ExtResource("3_gcjpi"), ExtResource("4_crc3u"), ExtResource("6_kmd5w"), ExtResource("7_g8mbk"), ExtResource("8_vsclq"), ExtResource("8_vjxd2"), ExtResource("9_ia87m"), ExtResource("11_s5btl"), ExtResource("12_ivtdh"), ExtResource("12_kmd5w"), ExtResource("12_gcjpi"), ExtResource("13_crc3u"), ExtResource("14_rntgf"), ExtResource("10_1no38")])
 metadata/_custom_type_script = "uid://cmg8jb745a8d5"
