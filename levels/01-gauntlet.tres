@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://b3pf5qvrvp2te"]
+
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_7gird"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_506ga"]
+
+[sub_resource type="Resource" id="Resource_b8nvi"]
+script = ExtResource("1_7gird")
+type = 4096
+id = 13
+
+[sub_resource type="Resource" id="Resource_qd18i"]
+script = ExtResource("1_7gird")
+type = 4099
+id = 14
+props = {
+"tl": 5.0,
+"tt": 5.0
+}
+
+[sub_resource type="Resource" id="Resource_16eqr"]
+script = ExtResource("1_7gird")
+type = 4099
+id = 15
+props = {
+"tl": 6.0,
+"tt": 6.0
+}
+
+[sub_resource type="Resource" id="Resource_n3gy3"]
+script = ExtResource("1_7gird")
+type = 4097
+id = 16
+
+[sub_resource type="Resource" id="Resource_ns8n5"]
+script = ExtResource("1_7gird")
+type = 17
+
+[sub_resource type="Resource" id="Resource_dld0f"]
+script = ExtResource("1_7gird")
+type = 1
+id = 1
+rot = 1
+
+[sub_resource type="Resource" id="Resource_kla8h"]
+script = ExtResource("1_7gird")
+type = 7
+id = 2
+rot = 1
+
+[sub_resource type="Resource" id="Resource_8bsnh"]
+script = ExtResource("1_7gird")
+type = 3
+id = 3
+rot = 2
+
+[sub_resource type="Resource" id="Resource_7bwfq"]
+script = ExtResource("1_7gird")
+type = 3
+id = 4
+
+[sub_resource type="Resource" id="Resource_xu850"]
+script = ExtResource("1_7gird")
+type = 21
+id = 5
+rot = 3
+
+[sub_resource type="Resource" id="Resource_yowsc"]
+script = ExtResource("1_7gird")
+type = 7
+id = 6
+rot = 3
+
+[sub_resource type="Resource" id="Resource_poh82"]
+script = ExtResource("1_7gird")
+type = 3
+id = 7
+rot = 2
+
+[sub_resource type="Resource" id="Resource_nvre4"]
+script = ExtResource("1_7gird")
+type = 1
+id = 8
+rot = 1
+
+[sub_resource type="Resource" id="Resource_qx0wk"]
+script = ExtResource("1_7gird")
+type = 15
+id = 9
+
+[sub_resource type="Resource" id="Resource_0h65k"]
+script = ExtResource("1_7gird")
+type = 1
+id = 10
+rot = 1
+
+[sub_resource type="Resource" id="Resource_k1v5r"]
+script = ExtResource("1_7gird")
+type = 19
+id = 11
+rot = 3
+
+[sub_resource type="Resource" id="Resource_4wa8r"]
+script = ExtResource("1_7gird")
+type = 17
+id = 12
+rot = 2
+
+[sub_resource type="Resource" id="Resource_nyvd8"]
+script = ExtResource("1_7gird")
+type = 0
+id = 17
+
+[resource]
+script = ExtResource("2_506ga")
+level_id = "01-gauntlet"
+title = "Gauntlet"
+intro = "Is this possible?"
+par = 7
+plates = Dictionary[Vector2i, ExtResource("1_7gird")]({
+Vector2i(0, 2): SubResource("Resource_ns8n5"),
+Vector2i(1, 1): SubResource("Resource_dld0f"),
+Vector2i(1, 2): SubResource("Resource_kla8h"),
+Vector2i(1, 3): SubResource("Resource_8bsnh"),
+Vector2i(2, 0): SubResource("Resource_7bwfq"),
+Vector2i(2, 1): SubResource("Resource_xu850"),
+Vector2i(2, 2): SubResource("Resource_yowsc"),
+Vector2i(2, 3): SubResource("Resource_poh82"),
+Vector2i(3, -1): SubResource("Resource_nvre4"),
+Vector2i(3, 0): SubResource("Resource_qx0wk"),
+Vector2i(4, -1): SubResource("Resource_0h65k"),
+Vector2i(4, 0): SubResource("Resource_k1v5r"),
+Vector2i(5, 0): SubResource("Resource_4wa8r")
+})
+features = Dictionary[Vector2i, ExtResource("1_7gird")]({
+Vector2i(0, 2): SubResource("Resource_b8nvi"),
+Vector2i(2, 0): SubResource("Resource_qd18i"),
+Vector2i(4, -1): SubResource("Resource_16eqr"),
+Vector2i(5, 0): SubResource("Resource_n3gy3")
+})
+spares = Array[ExtResource("1_7gird")]([SubResource("Resource_nyvd8")])
+max_id = 18

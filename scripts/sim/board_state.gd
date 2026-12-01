@@ -414,8 +414,8 @@ func tick_environment(out:BoardState)->Array[Change]:
       if f.turns_left == 0:
         out.features.erase(pos)
         c.type = ChangeType.ERUPT
-        var cell:PathCell = out.cells.get(pos)
-        if not cell.data.is_fixed():
+        c.cell = out.cells.get(pos)
+        if not c.cell.data.is_fixed():
           out.cells.erase(pos)
         c.rider = out.pawns.get(pos)
         if c.rider:

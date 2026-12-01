@@ -347,8 +347,9 @@ func _apply_environment(step:LevelSim.Step)->void:
         else:
           env_tween.parallel().tween_callback(func (): g.turns_left = f.turns_left)
       ItemData.TYPE.METEOR:
-        var g:Feature = board.get_feature(f.id)
+        var g:Meteor = board.get_feature(f.id)
         if c.type == BoardState.ChangeType.ERUPT:
+          g.target_plate = board._plates_cache.get(c.cell.id)
           env_tween.parallel().tween_callback(func (): g.turns_left = 0)
           env_tween.tween_await(g.impact_finished)
           if c.rider:
