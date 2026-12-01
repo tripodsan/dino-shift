@@ -36,6 +36,9 @@ func _find_next_level()->LevelData:
       return lvl
   return WORLD_01.levels[0]
 
+func is_new_game()->bool:
+  return save_file.is_empty()
+
 func advance_level()->LevelData:
   current_level = WORLD_01.next_after(current_level)
   return current_level

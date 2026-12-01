@@ -49,6 +49,8 @@ func compute_next_step(pos:Vector2i, skip_plates:bool)->Step:
 
 func simulate(pos:Vector2i, skip_plates:bool)->Step:
   var step:Step = compute_next_step(pos, skip_plates)
+  if step.env_moves.is_empty() and step.pawn_moves.is_empty() and step.plate_moves.is_empty():
+    return null
   history.append(board_state)
   board_state = step.state
   state_updated.emit()

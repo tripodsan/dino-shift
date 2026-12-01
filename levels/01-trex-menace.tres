@@ -1,96 +1,96 @@
 [gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://b4yxvdbtnhssp"]
 
-[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_8nus2"]
-[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_fqekp"]
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_65jtb"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_m8rl4"]
 
 [sub_resource type="Resource" id="Resource_fci77"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 4096
 id = 12
 
 [sub_resource type="Resource" id="Resource_cuf4r"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 4100
 id = 15
 rot = 1
 
 [sub_resource type="Resource" id="Resource_n6cgm"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 4097
 id = 14
 
 [sub_resource type="Resource" id="Resource_gggmt"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 17
 id = 1
 
 [sub_resource type="Resource" id="Resource_d4fy4"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 3
 id = 17
 
 [sub_resource type="Resource" id="Resource_hhwf7"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 15
 id = 2
 
 [sub_resource type="Resource" id="Resource_o54x5"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 3
 id = 9
 rot = 3
 
 [sub_resource type="Resource" id="Resource_ojkvs"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 7
 id = 18
 
 [sub_resource type="Resource" id="Resource_7cqxt"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 15
 id = 21
 
 [sub_resource type="Resource" id="Resource_is3xc"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 7
 id = 19
 rot = 2
 
 [sub_resource type="Resource" id="Resource_3wb0n"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 3
 id = 7
 rot = 1
 
 [sub_resource type="Resource" id="Resource_u6m35"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 15
 id = 3
 
 [sub_resource type="Resource" id="Resource_6yp1l"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 3
 id = 8
 rot = 2
 
 [sub_resource type="Resource" id="Resource_p5wg6"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 17
 id = 4
 rot = 2
 
 [sub_resource type="Resource" id="Resource_qg8vl"]
-script = ExtResource("1_8nus2")
+script = ExtResource("1_65jtb")
 type = 7
 id = 16
 
 [resource]
-script = ExtResource("2_fqekp")
-level_id = "01-03"
+script = ExtResource("2_m8rl4")
+level_id = "01-trex-menace"
 title = "T-Rex Menace"
 intro = "T-Rex step after you: straight if they can, else right, else left. Shift their row to put them somewhere harmless."
 par = 5
-plates = Dictionary[Vector2i, ExtResource("1_8nus2")]({
+plates = Dictionary[Vector2i, ExtResource("1_65jtb")]({
 Vector2i(0, 0): SubResource("Resource_gggmt"),
 Vector2i(1, -1): SubResource("Resource_d4fy4"),
 Vector2i(1, 0): SubResource("Resource_hhwf7"),
@@ -103,10 +103,10 @@ Vector2i(3, 0): SubResource("Resource_u6m35"),
 Vector2i(3, 1): SubResource("Resource_6yp1l"),
 Vector2i(4, 0): SubResource("Resource_p5wg6")
 })
-features = Dictionary[Vector2i, ExtResource("1_8nus2")]({
+features = Dictionary[Vector2i, ExtResource("1_65jtb")]({
 Vector2i(0, 0): SubResource("Resource_fci77"),
 Vector2i(1, -1): SubResource("Resource_cuf4r"),
 Vector2i(4, 0): SubResource("Resource_n6cgm")
 })
-spares = Array[ExtResource("1_8nus2")]([SubResource("Resource_qg8vl")])
+spares = Array[ExtResource("1_65jtb")]([SubResource("Resource_qg8vl")])
 max_id = 21

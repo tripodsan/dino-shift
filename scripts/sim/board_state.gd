@@ -145,6 +145,8 @@ func _init_board(data:LevelData)->void:
       pawns[pos] = Pawn.new(d.id, ItemData.TYPE.DINO, d.rot)
     elif d.type == ItemData.TYPE.TREX:
       pawns[pos] = Pawn.new(d.id, ItemData.TYPE.TREX, d.rot)
+    elif d.type == ItemData.TYPE.RAPTOR:
+      pawns[pos] = Pawn.new(d.id, ItemData.TYPE.RAPTOR, d.rot)
     elif d.type == ItemData.TYPE.EXIT:
       features[pos] = Feat.new(d)
       goal = pos
@@ -229,9 +231,10 @@ func rotate_spare(d:int)->PathCell:
 func shift_plates(out:BoardState, pos:Vector2i, new_plate:PathCell = null)->Array[Change]:
   # assume all inputs are already correctly calculated so every input is valid
   var changes:Array[Change] = []
+  # safeguard edge cases
+  if not inputs.has(pos): return changes
   var d:int = inputs[pos]
   var dir:Vector2i = Global.DIRS[d]
-
   var p:Vector2i = stops[pos]
   var saved_by_hop:Change = null
   while p != pos:
@@ -298,42 +301,44 @@ func shift_plates(out:BoardState, pos:Vector2i, new_plate:PathCell = null)->Arra
 
 func _get_pawn_step(pos:Vector2i, p:Pawn)->Change:
   # check forward, right, left, back
+  var change:Change = null
   for d:int in [0, 1, 3, 2]:
     var dir:int = posmod(p.dir + d, 4)
+    # check if this cell has an exit in this direction
+    var c:PathCell = cells[pos]
+    if c.mask & Global.PATH_MASK[dir] == 0:
+      continue
+
     var new_pos:Vector2i = pos + Global.DIRS[dir]
     # check if there is a tile in this direction
     var nc:PathCell = cells.get(new_pos, null)
     if not nc:
       continue
-    # check if the next cell has a rider.
-    var np:Pawn = pawns.get(new_pos)
-    if np:
-      # only allow id pawn is TREX and other is DINO
-      if not (np.type == ItemData.TYPE.DINO and p.type == ItemData.TYPE.TREX):
-        continue
-    # check id the next cell is deadly
-    var f:Feat = features.get(new_pos)
-    if f and f.deadly and p.type == ItemData.TYPE.TREX:
-      continue
-
-    # check if this cell has an exit in this direction
-    var c:PathCell = cells[pos]
-    if c.mask & Global.PATH_MASK[dir] == 0:
-      continue
     # check if next cell has an entrance from this cell
     if nc.mask & Global.PATH_MASK[(dir + 2)%4] == 0:
       continue
-    return Change.new(ChangeType.MOVE, new_pos, dir, null, p)
-  return null
 
-func get_pawn_move_directions()->Array[Change]:
-  var steps:Array[Change] = []
-  for pos:Vector2i in pawns:
-    var p:Pawn = pawns[pos]
-    var ps:Change = _get_pawn_step(pos, p)
-    if ps:
-      steps.append(ps)
-  return steps
+    # check if the next cell has a rider.
+    var np:Pawn = pawns.get(new_pos)
+    if np:
+      # if pawn is predator and other is DINO: catch!
+      if np.type == ItemData.TYPE.DINO and ItemData.is_type_predator(p.type):
+        return Change.new(ChangeType.MOVE, new_pos, dir, null, p)
+      else:
+        # avoid
+        continue
+    # for predators, avoid deadly
+    if ItemData.is_type_predator(p.type):
+      var f:Feat = features.get(new_pos)
+      if f and f.deadly:
+        continue
+
+    if not change:
+      change = Change.new(ChangeType.MOVE, new_pos, dir, null, p)
+    # for raptors, continue searching for pray
+    if p.type != ItemData.TYPE.RAPTOR:
+      break;
+  return change
 
 func move_pawns(out:BoardState)->Array[Change]:
   var steps:Array[Change] = []
@@ -343,10 +348,11 @@ func move_pawns(out:BoardState)->Array[Change]:
       var ps:Change = out._get_pawn_step(pos, p)
       if ps:
         steps.append(ps)
-        if out.pawns.has(ps.pos):
+        var np:Pawn = out.pawns.get(ps.pos)
+        if np:
           out._mark_pawn_dead(p)
-          out.final_event = Event.FAIL_TREX
-          steps.append(Change.create_fail(Event.FAIL_TREX, p))
+          out.final_event = Event.FAIL_TREX if np.type == ItemData.TYPE.TREX else Event.FAIL_RAPTOR
+          steps.append(Change.create_fail(out.final_event, p))
           return steps
         var f:Feat = out.features.get(ps.pos)
         if f and f.deadly: # deadly is only true when stepping on the lav field
@@ -361,15 +367,15 @@ func move_pawns(out:BoardState)->Array[Change]:
 
   for pos:Vector2i in out.pawns.keys():
     var p:Pawn = out.pawns[pos]
-    if p.type == ItemData.TYPE.TREX:
+    if p.type != ItemData.TYPE.DINO:
       var ps:Change = out._get_pawn_step(pos, p)
       if ps:
         steps.append(ps)
         var op:Pawn = out.pawns.get(ps.pos)
         if op:
           out._mark_pawn_dead(op)
-          out.final_event = Event.FAIL_TREX
-          steps.append(Change.create_fail(Event.FAIL_TREX, op))
+          out.final_event = Event.FAIL_TREX if p.type == ItemData.TYPE.TREX else Event.FAIL_RAPTOR
+          steps.append(Change.create_fail(out.final_event, op))
           return steps
         out.pawns.erase(pos)
         out.pawns[ps.pos] = Pawn.new(p.id, p.type, ps.dir)

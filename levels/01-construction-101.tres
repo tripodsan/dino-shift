@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://du7o3tuegbkfg"]
+
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_0i7p0"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_pu3dp"]
+
+[sub_resource type="Resource" id="Resource_bt61c"]
+script = ExtResource("1_0i7p0")
+type = 4096
+id = 9
+
+[sub_resource type="Resource" id="Resource_sio5r"]
+script = ExtResource("1_0i7p0")
+type = 4097
+id = 10
+
+[sub_resource type="Resource" id="Resource_yybw2"]
+script = ExtResource("1_0i7p0")
+type = 17
+id = 1
+
+[sub_resource type="Resource" id="Resource_heose"]
+script = ExtResource("1_0i7p0")
+type = 5
+id = 6
+rot = 1
+
+[sub_resource type="Resource" id="Resource_yiyim"]
+script = ExtResource("1_0i7p0")
+type = 17
+id = 5
+rot = 2
+
+[sub_resource type="Resource" id="Resource_1u850"]
+script = ExtResource("1_0i7p0")
+type = 1
+id = 8
+rot = 2
+
+[resource]
+script = ExtResource("2_pu3dp")
+level_id = "01-construction-101"
+title = "Construction 101"
+intro = "A sunk plate becomes your next drifting plate. <Rotate> the plate to complete the path."
+par = 3
+plates = Dictionary[Vector2i, ExtResource("1_0i7p0")]({
+Vector2i(0, 0): SubResource("Resource_yybw2"),
+Vector2i(1, 0): SubResource("Resource_heose"),
+Vector2i(2, 0): SubResource("Resource_yiyim")
+})
+features = Dictionary[Vector2i, ExtResource("1_0i7p0")]({
+Vector2i(0, 0): SubResource("Resource_bt61c"),
+Vector2i(2, 0): SubResource("Resource_sio5r")
+})
+spares = Array[ExtResource("1_0i7p0")]([SubResource("Resource_1u850")])
+max_id = 10

@@ -74,10 +74,10 @@ func _on_game_state_changed(state:GameController.STATE)->void:
     GameController.STATE.LEVEL_SELECT, \
     GameController.STATE.LEVEL_EDITOR:
       bgm_quiet(false)
-      play_title()
+      play_bgm_track(&'title_alt')
     GameController.STATE.PLAY:
       bgm_quiet(false)
-      play_level()
+      play_bgm_track(&'level_alt')
     GameController.STATE.LEVEL_SUCCESS:
       bgm_quiet(true)
       play_sfx(&'level_win')
@@ -92,12 +92,6 @@ func play_bgm_track(track:StringName)->void:
     current_clip = track
     bg_player.play()
     bg_player.get_stream_playback().switch_to_clip_by_name(current_clip)
-
-func play_level():
-  play_bgm_track(&'level_0')
-
-func play_title():
-  play_bgm_track(&'title')
 
 func bgm_quiet(enabled:bool)->void:
   AudioServer.set_bus_effect_enabled(bus_idx_bgm, 0, enabled)

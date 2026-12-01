@@ -1,6 +1,7 @@
 extends Control
 
 @onready var btn_exit: Button = $VBoxContainer/btn_exit
+@onready var btn_lvl: Button = $btn_lvl
 
 func _ready() -> void:
   GameController.set_state(GameController.STATE.TITLE)
@@ -8,12 +9,14 @@ func _ready() -> void:
   Global.grab_first_focus(self)
   if OS.get_name() == 'Web':
     btn_exit.hide()
+  if GameController.is_new_game():
+    btn_lvl.hide()
 
 func _on_btn_start_pressed() -> void:
-  #if GameController.current_level == null:
-    #GameController.start_game()
-  #else:
-  GameController.show_level_select()
+  if GameController.is_new_game():
+    GameController.start_game()
+  else:
+    GameController.show_level_select()
 
 func _on_btn_exit_pressed() -> void:
   GameController.exit_game()

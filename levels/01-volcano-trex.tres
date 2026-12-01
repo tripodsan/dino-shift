@@ -1,103 +1,103 @@
 [gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://dudpfy75b6ib6"]
 
-[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_p4i45"]
-[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_yoq30"]
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_s1sie"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_blyb6"]
 
 [sub_resource type="Resource" id="Resource_jsg78"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 4096
 id = 11
 
 [sub_resource type="Resource" id="Resource_ceuik"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 4102
 id = 12
 
 [sub_resource type="Resource" id="Resource_xxl18"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 4100
 id = 13
 rot = 1
 
 [sub_resource type="Resource" id="Resource_213hf"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 4098
 id = 14
 rot = 3
 
 [sub_resource type="Resource" id="Resource_2qcx2"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 4097
 id = 15
 
 [sub_resource type="Resource" id="Resource_08ea1"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 17
 
 [sub_resource type="Resource" id="Resource_2rsfc"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 21
 id = 1
 
 [sub_resource type="Resource" id="Resource_mfmih"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 21
 id = 2
 rot = 2
 
 [sub_resource type="Resource" id="Resource_pasdi"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 15
 id = 3
 
 [sub_resource type="Resource" id="Resource_lemed"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 15
 id = 4
 
 [sub_resource type="Resource" id="Resource_78fix"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 21
 id = 5
 
 [sub_resource type="Resource" id="Resource_mg4bj"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 3
 id = 6
 
 [sub_resource type="Resource" id="Resource_lvwmq"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 15
 id = 7
 
 [sub_resource type="Resource" id="Resource_fj57n"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 15
 id = 8
 
 [sub_resource type="Resource" id="Resource_hyb55"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 16
 id = 9
 
 [sub_resource type="Resource" id="Resource_85k0p"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 17
 id = 10
 rot = 2
 
 [sub_resource type="Resource" id="Resource_e33r0"]
-script = ExtResource("1_p4i45")
+script = ExtResource("1_s1sie")
 type = 0
 id = 16
 
 [resource]
-script = ExtResource("2_yoq30")
-level_id = "01-07"
+script = ExtResource("2_blyb6")
+level_id = "01-volcano-trex"
 title = "Green Wave"
 intro = "Timing is everything."
 par = 13
-plates = Dictionary[Vector2i, ExtResource("1_p4i45")]({
+plates = Dictionary[Vector2i, ExtResource("1_s1sie")]({
 Vector2i(0, -1): SubResource("Resource_08ea1"),
 Vector2i(1, -1): SubResource("Resource_2rsfc"),
 Vector2i(2, -1): SubResource("Resource_mfmih"),
@@ -110,12 +110,12 @@ Vector2i(5, 0): SubResource("Resource_fj57n"),
 Vector2i(5, 1): SubResource("Resource_hyb55"),
 Vector2i(6, -2): SubResource("Resource_85k0p")
 })
-features = Dictionary[Vector2i, ExtResource("1_p4i45")]({
+features = Dictionary[Vector2i, ExtResource("1_s1sie")]({
 Vector2i(0, -1): SubResource("Resource_jsg78"),
 Vector2i(3, -1): SubResource("Resource_ceuik"),
 Vector2i(5, -2): SubResource("Resource_xxl18"),
 Vector2i(5, 1): SubResource("Resource_213hf"),
 Vector2i(6, -2): SubResource("Resource_2qcx2")
 })
-spares = Array[ExtResource("1_p4i45")]([SubResource("Resource_e33r0")])
+spares = Array[ExtResource("1_s1sie")]([SubResource("Resource_e33r0")])
 max_id = 18

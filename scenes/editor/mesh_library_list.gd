@@ -20,6 +20,7 @@ var item_titles = {
 
   'dino': 'Start',
   'trex': 'T-Rex',
+  'raptor': 'Raptor',
   'exit': 'Exit',
   'geyser': 'Geyser',
   'volcano': 'Volcano',

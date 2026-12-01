@@ -5,6 +5,8 @@ class_name UIDialogSettings
 @onready var edit_vol_master: HSlider = %edit_vol_master
 @onready var edit_vol_bgm: HSlider = %edit_vol_bgm
 @onready var edit_vol_sfx: HSlider = %edit_vol_sfx
+@onready var lab_clear_ok: Label = %lab_clear_ok
+@onready var edit_clear_ok: HBoxContainer = %edit_clear_ok
 
 signal settings_applied(applied:bool)
 
@@ -16,6 +18,8 @@ func open():
   edit_vol_master.value = GameController.settings.vol_master
   edit_vol_bgm.value = GameController.settings.vol_music
   edit_vol_sfx.value = GameController.settings.vol_sfx
+  lab_clear_ok.hide()
+  edit_clear_ok.hide()
   show()
 
 func close(apply:bool)->void:
@@ -56,3 +60,16 @@ func _on_edit_vol_bgm_value_changed(value: float) -> void:
 func _on_edit_vol_sfx_value_changed(value: float) -> void:
   GameController.settings.vol_sfx = value
   SoundController.play_sfx(&'ui_btn_focus')
+
+func _on_btn_clear_pressed() -> void:
+  lab_clear_ok.show()
+  edit_clear_ok.show()
+
+func _on_btn_clear_ok_pressed() -> void:
+  lab_clear_ok.hide()
+  edit_clear_ok.hide()
+  GameController.save_file.clear()
+
+func _on_btn_clear_cancel_pressed() -> void:
+  lab_clear_ok.hide()
+  edit_clear_ok.hide()

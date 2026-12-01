@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://do602ayqfjwme" path="res://objects/dino_baby.tscn" id="2_81dsa"]
 [ext_resource type="Material" uid="uid://bngu3rguq2c10" path="res://objects/indicator_dino_hi.material" id="3_64o7e"]
 [ext_resource type="PackedScene" uid="uid://bhh0t6yoaeo4t" path="res://objects/plate.tscn" id="4_64o7e"]
+[ext_resource type="Texture2D" uid="uid://b61ktebmfh7jp" path="res://assets/bubble.png" id="5_4wh56"]
+[ext_resource type="FontFile" uid="uid://bb82umv6wi4vn" path="res://fonts/Gluten-ExtraBold.ttf" id="6_ntjtv"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_tyae8"]
 size = Vector3(0.3, 0.3, 0.01)
@@ -13,6 +15,18 @@ size = Vector3(0.3, 0.01, 0.1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_64o7e"]
 radius = 0.36938304
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyae8"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("5_4wh56")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_hqkmm"]
+size = Vector2(1.505, 0.735)
+center_offset = Vector3(0.42, -0.05, 0)
 
 [node name="dino" type="Node3D" unique_id=1300233861]
 script = ExtResource("1_w6j4e")
@@ -48,6 +62,33 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="detector" unique_id=1336711920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028442383, 0.29074097, 0)
 shape = SubResource("SphereShape3D_64o7e")
+
+[node name="bubble" type="MeshInstance3D" parent="." unique_id=83296566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.6, 0)
+top_level = true
+material_override = SubResource("StandardMaterial3D_tyae8")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hqkmm")
+
+[node name="label_0" type="Label3D" parent="bubble" unique_id=1008375228]
+billboard = 1
+modulate = Color(0.046567693, 0.011815237, 0.00034357235, 1)
+text = "Hmm... The 
+path is broken."
+font = ExtResource("6_ntjtv")
+font_size = 23
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="label_1" type="Label3D" parent="bubble" unique_id=325329665]
+visible = false
+billboard = 1
+modulate = Color(0.046567693, 0.011815237, 0.00034357235, 1)
+text = "One more step.."
+font = ExtResource("6_ntjtv")
+font_size = 23
+outline_size = 0
+horizontal_alignment = 0
 
 [connection signal="input_event" from="detector" to="." method="_on_detector_input_event"]
 [connection signal="mouse_entered" from="detector" to="." method="_on_detector_mouse_entered"]

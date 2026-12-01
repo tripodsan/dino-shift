@@ -14,10 +14,15 @@ var types:Dictionary[ItemData.TYPE, Dictionary] = {
   ItemData.TYPE.TREX: {
     'scn': preload('res://objects/dino_trex.tscn'),
     'mat': preload('res://objects/indicator_trex.material')
+  },
+  ItemData.TYPE.RAPTOR: {
+    'scn': preload('res://objects/dino_raptor.tscn'),
+    'mat': preload('res://objects/indicator_raptor.material')
   }
 }
 
 @onready var visual: DinoVisual = $visual
+@onready var bubble: MeshInstance3D = $bubble
 
 signal mouse_entered()
 signal mouse_exited()
@@ -39,11 +44,13 @@ func _ready() -> void:
   if visual:
     remove_child(visual)
     visual.queue_free()
+  bubble.hide()
 
   visual = types[type].scn.instantiate()
   visual.rotation_degrees.y = -rot * 90
   set_indicator_material(types[type].mat)
   add_child(visual)
+  #welcome_animation()
 
   if type != ItemData.TYPE.DINO:
     $detector.queue_free()
@@ -94,3 +101,13 @@ func _on_detector_mouse_exited() -> void:
 func _on_detector_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
   if event is InputEventMouseButton and event.is_released() and event.button_index == MOUSE_BUTTON_LEFT:
     mouse_clicked.emit()
+
+
+func welcome_animation()->void:
+  auto_look_at_camera = false
+  bubble.show()
+  visual.look_at_camera(rot)
+  await get_tree().create_timer(2).timeout
+  visual.look_at_camera(-1)
+  auto_look_at_camera = true
+  bubble.hide()

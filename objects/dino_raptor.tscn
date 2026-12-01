@@ -1,0 +1,244 @@
+[gd_scene format=3 uid="uid://73jmjhvh1m41"]
+
+[ext_resource type="Script" uid="uid://dnxbfv8leossu" path="res://objects/dino_visual.gd" id="1_qtd1l"]
+[ext_resource type="Material" uid="uid://cskomh25vrqmx" path="res://objects/raptor_skin.material" id="2_68esc"]
+[ext_resource type="Texture2D" uid="uid://jd5cl6ch4pf4" path="res://assets/kenny/skull.png" id="3_vh34b"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_rlgie"]
+material = ExtResource("2_68esc")
+height = 0.837
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ivag"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_gewox"]
+material = SubResource("StandardMaterial3D_3ivag")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_81dsa"]
+albedo_color = Color(0.078814976, 0.07881499, 0.078814976, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1tiut"]
+material = SubResource("StandardMaterial3D_81dsa")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_jw5l8"]
+material = SubResource("StandardMaterial3D_3ivag")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_orpdr"]
+material = SubResource("StandardMaterial3D_81dsa")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyae8"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_31uki"]
+material = SubResource("StandardMaterial3D_tyae8")
+top_radius = 0.0
+bottom_radius = 0.03
+height = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_djs34"]
+material = SubResource("StandardMaterial3D_tyae8")
+top_radius = 0.0
+bottom_radius = 0.03
+height = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t72ja"]
+material = ExtResource("2_68esc")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_voi8t"]
+material = ExtResource("2_68esc")
+top_radius = 0.2
+bottom_radius = 0.15
+height = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oit3g"]
+material = ExtResource("2_68esc")
+top_radius = 0.2
+bottom_radius = 0.15
+height = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ii1rd"]
+material = ExtResource("2_68esc")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_8npqy"]
+material = ExtResource("2_68esc")
+radius = 0.62
+height = 1.112
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l6agl"]
+material = ExtResource("2_68esc")
+top_radius = 0.05
+bottom_radius = 0.1
+height = 0.7
+
+[sub_resource type="PrismMesh" id="PrismMesh_b4how"]
+material = ExtResource("2_68esc")
+size = Vector3(0.2, 0.3, 0.3)
+
+[sub_resource type="PrismMesh" id="PrismMesh_b0bka"]
+material = ExtResource("2_68esc")
+size = Vector3(0.2, 0.3, 0.3)
+
+[sub_resource type="PrismMesh" id="PrismMesh_6lxim"]
+material = ExtResource("2_68esc")
+size = Vector3(0.2, 0.3, 0.3)
+
+[sub_resource type="Animation" id="Animation_qytnp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("visual/body/tail:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w6j4e"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("visual/body/tail:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.34906584, 0), Vector3(0, 0, 0), Vector3(0, -0.34906584, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_81dsa"]
+_data = {
+&"RESET": SubResource("Animation_qytnp"),
+&"idle": SubResource("Animation_w6j4e")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq1gr"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.8980392)
+albedo_texture = ExtResource("3_vh34b")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_ynbmw"]
+material = SubResource("StandardMaterial3D_pq1gr")
+size = Vector2(0.35, 0.35)
+
+[node name="visual" type="Node3D" unique_id=845073980]
+script = ExtResource("1_qtd1l")
+
+[node name="head" type="Node3D" parent="." unique_id=1302675036]
+transform = Transform3D(0.43686616, -0.052421063, 0, 0.052421063, 0.43686616, 0, 0, 0, 0.44, 0.18623844, 0.3397353, -0.0043571442)
+
+[node name="head" type="MeshInstance3D" parent="head" unique_id=1950349655]
+transform = Transform3D(0.88578224, 0.16743442, 0, -0.33607054, 0.44130737, 0, 0, 0, 0.44199997, 0.42175615, 0.39093745, 0)
+mesh = SubResource("SphereMesh_rlgie")
+
+[node name="eye" type="MeshInstance3D" parent="head" unique_id=52146200]
+transform = Transform3D(1, 0, 0, 0, 0.8714288, 0, 0, 0, 1, 0.28703588, 0.55289674, 0.16539693)
+mesh = SubResource("SphereMesh_gewox")
+
+[node name="pupil" type="MeshInstance3D" parent="head/eye" unique_id=843673004]
+transform = Transform3D(1, 0, 0, 0, 0.69349885, 0.2552729, 0, -0.18309766, 0.96686906, 0.07077599, 0.023105275, 0)
+mesh = SubResource("SphereMesh_1tiut")
+
+[node name="eye2" type="MeshInstance3D" parent="head" unique_id=1185556769]
+transform = Transform3D(1, 0, 0, 0, 0.8714288, 0, 0, 0, 1, 0.28693944, 0.55022895, -0.17782275)
+mesh = SubResource("SphereMesh_jw5l8")
+
+[node name="pupil" type="MeshInstance3D" parent="head/eye2" unique_id=1314551307]
+transform = Transform3D(1, 0, 0, 0, 0.67239994, -0.3481114, 0, 0.24968722, 0.93745315, 0.07077599, 0.023105275, 0)
+mesh = SubResource("SphereMesh_orpdr")
+
+[node name="teeth1" type="MeshInstance3D" parent="head" unique_id=54564887]
+transform = Transform3D(0.9935852, -0.11308584, 9.88628e-09, -0.11308584, -0.9935852, 8.6861974e-08, 1.9607036e-15, -8.742279e-08, -1, 0.71605843, 0.15740347, 0.08079623)
+mesh = SubResource("CylinderMesh_31uki")
+
+[node name="teeth2" type="MeshInstance3D" parent="head" unique_id=270638051]
+transform = Transform3D(0.9935852, -0.11308584, 9.88628e-09, -0.11308584, -0.9935852, 8.6861974e-08, 1.9607036e-15, -8.742279e-08, -1, 0.71605843, 0.15740347, -0.060823645)
+mesh = SubResource("CylinderMesh_djs34")
+
+[node name="teeth3" type="MeshInstance3D" parent="head" unique_id=987419019]
+transform = Transform3D(0.9935852, -0.11308584, 9.88628e-09, -0.11308584, -0.9935852, 8.6861974e-08, 1.9607036e-15, -8.742279e-08, -1, 0.6236735, 0.17557526, 0.08079623)
+mesh = SubResource("CylinderMesh_31uki")
+
+[node name="teeth4" type="MeshInstance3D" parent="head" unique_id=145238709]
+transform = Transform3D(0.9935852, -0.11308584, 9.88628e-09, -0.11308584, -0.9935852, 8.6861974e-08, 1.9607036e-15, -8.742279e-08, -1, 0.6236735, 0.17557526, -0.060823645)
+mesh = SubResource("CylinderMesh_djs34")
+
+[node name="teeth5" type="MeshInstance3D" parent="head" unique_id=1702022288]
+transform = Transform3D(0.9935852, -0.11308584, 9.88628e-09, -0.11308584, -0.9935852, 8.6861974e-08, 1.9607036e-15, -8.742279e-08, -1, 0.54710203, 0.17994475, 0.08079623)
+mesh = SubResource("CylinderMesh_31uki")
+
+[node name="teeth6" type="MeshInstance3D" parent="head" unique_id=1060601673]
+transform = Transform3D(0.9935852, -0.11308584, 9.88628e-09, -0.11308584, -0.9935852, 8.6861974e-08, 1.9607036e-15, -8.742279e-08, -1, 0.54710203, 0.17994475, -0.060823645)
+mesh = SubResource("CylinderMesh_djs34")
+
+[node name="body" type="Node3D" parent="." unique_id=1145657418]
+transform = Transform3D(0.43128377, -0.08714564, 0, 0.08714564, 0.43128377, 0, 0, 0, 0.44, -0.029687945, 0.11145051, -0.0043571442)
+
+[node name="leg_0" type="MeshInstance3D" parent="body" unique_id=92938880]
+transform = Transform3D(0.6650344, -0.7468128, 0, 0.7468128, 0.6650344, 0, 0, 0, 0.9999999, 0.6792747, 0.45013213, 0.22679873)
+mesh = SubResource("CylinderMesh_t72ja")
+
+[node name="leg_1" type="MeshInstance3D" parent="body" unique_id=323172748]
+transform = Transform3D(0.985369, 0.17043602, 0, -0.17043602, 0.985369, 0, 0, 0, 0.99999976, 0.10088995, 0.14080861, 0.16415282)
+mesh = SubResource("CylinderMesh_voi8t")
+
+[node name="leg_2" type="MeshInstance3D" parent="body" unique_id=1578828538]
+transform = Transform3D(0.985369, 0.17043602, 0, -0.17043602, 0.985369, 0, 0, 0, 0.99999976, 0.09783599, 0.1275515, -0.18852632)
+mesh = SubResource("CylinderMesh_oit3g")
+
+[node name="leg_3" type="MeshInstance3D" parent="body" unique_id=343441320]
+transform = Transform3D(0.6650344, -0.7468128, 0, 0.7468128, 0.6650344, 0, 0, 0, 0.9999999, 0.6933805, 0.45148158, -0.2135113)
+mesh = SubResource("CylinderMesh_ii1rd")
+
+[node name="body" type="MeshInstance3D" parent="body" unique_id=1957544618]
+transform = Transform3D(0.97777, -0.1661683, 0, 0.26966447, 0.6025057, 0, 0, 0, 0.695, 0.23803666, 0.5232593, 0)
+mesh = SubResource("SphereMesh_8npqy")
+
+[node name="tail" type="Node3D" parent="body" unique_id=1706976977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.31148955, 0.73417336, 6.146729e-08)
+
+[node name="tail" type="MeshInstance3D" parent="body/tail" unique_id=2044593678]
+transform = Transform3D(-0.22863792, -0.97351146, 4.679618e-08, 0.9735117, -0.22863762, -1.8967716e-08, 2.916468e-08, 4.121986e-08, 0.9999999, -0.3307954, -0.3702708, -6.016344e-07)
+mesh = SubResource("CylinderMesh_l6agl")
+
+[node name="spore" type="MeshInstance3D" parent="body" unique_id=564674228]
+transform = Transform3D(-4.3062112e-08, -0.077515006, 0.99699134, -7.5060225e-09, 0.99699134, 0.077515006, -1, -4.1454764e-09, -4.3514362e-08, 0.39116853, 0.84568954, -1.5274485e-07)
+mesh = SubResource("PrismMesh_b4how")
+
+[node name="spore2" type="MeshInstance3D" parent="body" unique_id=974061285]
+transform = Transform3D(-4.3497494e-08, -0.38869888, 0.92136496, -4.3189345e-09, 0.92136496, 0.38869888, -0.9999997, 1.2928115e-08, -4.1755822e-08, 0.083161876, 0.7905794, 4.1909516e-08)
+mesh = SubResource("PrismMesh_b0bka")
+
+[node name="spore3" type="MeshInstance3D" parent="body" unique_id=1604897645]
+transform = Transform3D(-4.3711378e-08, -0.666789, 0.7452465, 5.3290705e-15, 0.7452465, 0.666789, -0.99999994, 2.9146271e-08, -3.257576e-08, -0.17036812, 0.64569724, 5.401671e-08)
+mesh = SubResource("PrismMesh_6lxim")
+
+[node name="anim" type="AnimationPlayer" parent="." unique_id=1751548089]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_81dsa")
+
+[node name="skull" type="MeshInstance3D" parent="." unique_id=281222077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3557129, 1.0532227, 0)
+mesh = SubResource("QuadMesh_ynbmw")

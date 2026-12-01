@@ -64,6 +64,12 @@ static func is_type_fixed(p_type:TYPE)->bool:
 func is_fixed()->bool:
   return ItemData.is_type_fixed(type)
 
+static func is_type_predator(p_type:TYPE)->bool:
+  return p_type == TYPE.TREX or p_type == TYPE.RAPTOR
+
+func is_predator()->bool:
+  return ItemData.is_type_predator(type)
+
 func has_props()->bool:
   return type == TYPE.VOLCANO or type == TYPE.METEOR or type == TYPE.GEYSER
 

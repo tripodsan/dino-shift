@@ -48,13 +48,19 @@ func close():
 func _collection_root()->String:
   return GAME_LEVEL_DIR if col_select.current_tab == 1 else USER_LEVEL_DIR
 
+func _is_visited_level(_p:String)->bool:
+  return true
+
 func init_level_list():
   level_list.clear()
   _files.clear()
   var selected_idx:int = -1
-  for file_name:String in ResourceLoader.list_directory(_collection_root()):
+  var root:String = _collection_root()
+  for file_name:String in ResourceLoader.list_directory(root):
     if file_name.ends_with('.tres'):
       var path:String = _collection_root() + file_name
+      if root == GAME_LEVEL_DIR and not _is_visited_level(path):
+        continue
       var idx:int = level_list.add_item(file_name.left(-5))
       _files[idx] = path
       if path == _file_hint:

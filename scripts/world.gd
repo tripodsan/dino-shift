@@ -48,6 +48,8 @@ func _unhandled_input(event):
     level.move_spare(1)
   elif event.is_action_pressed('undo_move'):
     undo()
+  elif event.is_action_pressed('restart_level'):
+    restart_level()
 
 func game_skip():
   level.perform_move(Vector2i.ZERO, true)

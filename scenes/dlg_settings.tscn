@@ -125,7 +125,8 @@ ticks_position = 2
 
 [node name="lab_clear" type="Label" parent="panel/VBoxContainer/GridContainer" unique_id=768991180]
 layout_mode = 2
-text = "Clear user data:"
+size_flags_vertical = 0
+text = "Clear progress:"
 horizontal_alignment = 2
 
 [node name="btn_clear" type="Button" parent="panel/VBoxContainer/GridContainer" unique_id=381183992 groups=["sfx_default"]]
@@ -133,6 +134,28 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 text = "Clear"
+
+[node name="lab_clear_ok" type="Label" parent="panel/VBoxContainer/GridContainer" unique_id=1189486525]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Are you sure?"
+horizontal_alignment = 2
+
+[node name="edit_clear_ok" type="HBoxContainer" parent="panel/VBoxContainer/GridContainer" unique_id=672510469]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="btn_clear_ok" type="Button" parent="panel/VBoxContainer/GridContainer/edit_clear_ok" unique_id=1822595230 groups=["sfx_default"]]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "Yes"
+
+[node name="btn_clear_cancel" type="Button" parent="panel/VBoxContainer/GridContainer/edit_clear_ok" unique_id=1409119437 groups=["sfx_default"]]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "No"
 
 [node name="HSeparator" type="HSeparator" parent="panel/VBoxContainer" unique_id=1923800730]
 layout_mode = 2
@@ -163,5 +186,8 @@ text = "Close"
 [connection signal="value_changed" from="panel/VBoxContainer/GridContainer/edit_vol_master" to="." method="_on_edit_vol_master_value_changed"]
 [connection signal="value_changed" from="panel/VBoxContainer/GridContainer/edit_vol_bgm" to="." method="_on_edit_vol_bgm_value_changed"]
 [connection signal="value_changed" from="panel/VBoxContainer/GridContainer/edit_vol_sfx" to="." method="_on_edit_vol_sfx_value_changed"]
+[connection signal="pressed" from="panel/VBoxContainer/GridContainer/btn_clear" to="." method="_on_btn_clear_pressed"]
+[connection signal="pressed" from="panel/VBoxContainer/GridContainer/edit_clear_ok/btn_clear_ok" to="." method="_on_btn_clear_ok_pressed"]
+[connection signal="pressed" from="panel/VBoxContainer/GridContainer/edit_clear_ok/btn_clear_cancel" to="." method="_on_btn_clear_cancel_pressed"]
 [connection signal="pressed" from="panel/VBoxContainer/HBoxContainer/btn_ok" to="." method="_on_btn_ok_pressed"]
 [connection signal="pressed" from="panel/VBoxContainer/HBoxContainer/btn_back" to="." method="_on_btn_back_pressed"]

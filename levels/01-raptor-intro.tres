@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://b07cq2t765dfu"]
+
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_dc6rf"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_hfdyq"]
+
+[sub_resource type="Resource" id="Resource_eu4wr"]
+script = ExtResource("1_dc6rf")
+type = 4096
+id = 13
+
+[sub_resource type="Resource" id="Resource_dc6rf"]
+script = ExtResource("1_dc6rf")
+type = 4101
+id = 17
+rot = 2
+
+[sub_resource type="Resource" id="Resource_hfdyq"]
+script = ExtResource("1_dc6rf")
+type = 4097
+id = 16
+
+[sub_resource type="Resource" id="Resource_ycnrm"]
+script = ExtResource("1_dc6rf")
+type = 17
+id = 1
+
+[sub_resource type="Resource" id="Resource_2bymw"]
+script = ExtResource("1_dc6rf")
+type = 17
+id = 3
+
+[sub_resource type="Resource" id="Resource_puq0l"]
+script = ExtResource("1_dc6rf")
+type = 5
+id = 6
+
+[sub_resource type="Resource" id="Resource_3s5jp"]
+script = ExtResource("1_dc6rf")
+type = 23
+id = 12
+
+[sub_resource type="Resource" id="Resource_huk4v"]
+script = ExtResource("1_dc6rf")
+type = 7
+id = 11
+rot = 2
+
+[sub_resource type="Resource" id="Resource_eyy3x"]
+script = ExtResource("1_dc6rf")
+type = 17
+id = 5
+rot = 2
+
+[sub_resource type="Resource" id="Resource_5lrd1"]
+script = ExtResource("1_dc6rf")
+type = 5
+id = 18
+
+[sub_resource type="Resource" id="Resource_muhp1"]
+script = ExtResource("1_dc6rf")
+type = 17
+id = 9
+rot = 2
+
+[sub_resource type="Resource" id="Resource_vrim2"]
+script = ExtResource("1_dc6rf")
+type = 7
+id = 14
+rot = 2
+
+[resource]
+script = ExtResource("2_hfdyq")
+level_id = "01-raptor-intro"
+title = "Raptor Meance"
+intro = "Raptors pounce when they have the chance."
+plates = Dictionary[Vector2i, ExtResource("1_dc6rf")]({
+Vector2i(0, 0): SubResource("Resource_ycnrm"),
+Vector2i(1, -1): SubResource("Resource_2bymw"),
+Vector2i(1, 0): SubResource("Resource_puq0l"),
+Vector2i(2, -1): SubResource("Resource_3s5jp"),
+Vector2i(2, 0): SubResource("Resource_huk4v"),
+Vector2i(3, -1): SubResource("Resource_eyy3x"),
+Vector2i(3, 0): SubResource("Resource_5lrd1"),
+Vector2i(4, 0): SubResource("Resource_muhp1")
+})
+features = Dictionary[Vector2i, ExtResource("1_dc6rf")]({
+Vector2i(0, 0): SubResource("Resource_eu4wr"),
+Vector2i(3, -1): SubResource("Resource_dc6rf"),
+Vector2i(4, 0): SubResource("Resource_hfdyq")
+})
+spares = Array[ExtResource("1_dc6rf")]([SubResource("Resource_vrim2")])
+max_id = 18

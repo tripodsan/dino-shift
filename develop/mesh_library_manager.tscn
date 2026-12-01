@@ -6,6 +6,7 @@
 [ext_resource type="ArrayMesh" uid="uid://b5v8em6i3phri" path="res://models/meteor_rock_mesh.res" id="3_ytxhg"]
 [ext_resource type="Material" uid="uid://bunxg0xsccq42" path="res://objects/trex_skin.material" id="4_51lka"]
 [ext_resource type="PackedScene" uid="uid://by8xpw07bpf6" path="res://models/geyser.glb" id="5_51lka"]
+[ext_resource type="Material" uid="uid://cskomh25vrqmx" path="res://objects/raptor_skin.material" id="6_aeq6j"]
 [ext_resource type="PackedScene" uid="uid://d0a60vhqiuans" path="res://models/vulcano.glb" id="6_xr7pa"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hqkmm"]
@@ -16,6 +17,12 @@ height = 1.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_xr7pa"]
 material = ExtResource("4_51lka")
+top_radius = 0.0
+bottom_radius = 0.4
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tmwat"]
+material = ExtResource("6_aeq6j")
 top_radius = 0.0
 bottom_radius = 0.4
 height = 1.0
@@ -47,6 +54,10 @@ mesh = SubResource("CylinderMesh_hqkmm")
 [node name="trex" type="MeshInstance3D" parent="scene_items" unique_id=352558467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08817744, 0, 1.1347147)
 mesh = SubResource("CylinderMesh_xr7pa")
+
+[node name="raptor" type="MeshInstance3D" parent="scene_items" unique_id=1592968012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08817744, 0, 4.7702494)
+mesh = SubResource("CylinderMesh_tmwat")
 
 [node name="exit" type="MeshInstance3D" parent="scene_items" unique_id=294975906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08817744, 0, 1.1347147)

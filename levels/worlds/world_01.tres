@@ -2,17 +2,19 @@
 
 [ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="1_b2nw5"]
 [ext_resource type="Script" uid="uid://cmg8jb745a8d5" path="res://scripts/data/level_list.gd" id="2_hwi6c"]
-[ext_resource type="Resource" uid="uid://dm3xy6dv6l7mn" path="res://levels/level-01-01.tres" id="2_hxyu8"]
-[ext_resource type="Resource" uid="uid://clmfjjnfr70id" path="res://levels/level-01-02.tres" id="3_srcui"]
-[ext_resource type="Resource" uid="uid://b4yxvdbtnhssp" path="res://levels/level-01-03.tres" id="4_fpk0a"]
-[ext_resource type="Resource" uid="uid://c8mhu1gcns7qk" path="res://levels/level-01-04.tres" id="5_srcui"]
-[ext_resource type="Resource" uid="uid://cxl03caqxo6ev" path="res://levels/level-01-05.tres" id="6_fpk0a"]
-[ext_resource type="Resource" uid="uid://d245ew8l0yvp8" path="res://levels/level-01-06.tres" id="7_ig8hp"]
-[ext_resource type="Resource" uid="uid://dudpfy75b6ib6" path="res://levels/level-01-07.tres" id="8_6kdga"]
-[ext_resource type="Resource" uid="uid://csxwp6tk615eb" path="res://levels/level-01-08.tres" id="9_0dgar"]
-[ext_resource type="Resource" path="res://levels/level-01-09.tres" id="10_n2wna"]
+[ext_resource type="Resource" uid="uid://o43mp8t6b5ra" path="res://levels/01-path-finding-101.tres" id="2_vjxd2"]
+[ext_resource type="Resource" uid="uid://du7o3tuegbkfg" path="res://levels/01-construction-101.tres" id="3_gcjpi"]
+[ext_resource type="Resource" uid="uid://clmfjjnfr70id" path="res://levels/01-ride.tres" id="4_crc3u"]
+[ext_resource type="Resource" uid="uid://b4yxvdbtnhssp" path="res://levels/01-trex-menace.tres" id="6_kmd5w"]
+[ext_resource type="Resource" uid="uid://c8mhu1gcns7qk" path="res://levels/01-geyser-intro.tres" id="7_g8mbk"]
+[ext_resource type="Resource" path="res://levels/01-raptor-intro.tres" id="8_vjxd2"]
+[ext_resource type="Resource" uid="uid://cxl03caqxo6ev" path="res://levels/01-geyser-fiasco.tres" id="8_vsclq"]
+[ext_resource type="Resource" uid="uid://d245ew8l0yvp8" path="res://levels/01-volcano-intro.tres" id="9_ia87m"]
+[ext_resource type="Resource" uid="uid://dudpfy75b6ib6" path="res://levels/01-volcano-trex.tres" id="10_1no38"]
+[ext_resource type="Resource" uid="uid://csxwp6tk615eb" path="res://levels/01-meteor-intro.tres" id="11_s5btl"]
+[ext_resource type="Resource" uid="uid://c5fwe45pb7lah" path="res://levels/01-meteor-timer.tres" id="12_ivtdh"]
 
 [resource]
 script = ExtResource("2_hwi6c")
-levels = Array[ExtResource("1_b2nw5")]([ExtResource("2_hxyu8"), ExtResource("3_srcui"), ExtResource("4_fpk0a"), ExtResource("5_srcui"), ExtResource("6_fpk0a"), ExtResource("7_ig8hp"), ExtResource("8_6kdga"), ExtResource("9_0dgar"), ExtResource("10_n2wna")])
+levels = Array[ExtResource("1_b2nw5")]([ExtResource("2_vjxd2"), ExtResource("3_gcjpi"), ExtResource("4_crc3u"), ExtResource("6_kmd5w"), ExtResource("7_g8mbk"), ExtResource("8_vsclq"), ExtResource("8_vjxd2"), ExtResource("9_ia87m"), ExtResource("10_1no38"), ExtResource("11_s5btl"), ExtResource("12_ivtdh")])
 metadata/_custom_type_script = "uid://cmg8jb745a8d5"

@@ -21,9 +21,11 @@
 [ext_resource type="AudioStream" uid="uid://b67igavocckuw" path="res://assets/audio/rewind.mp3" id="16_dqau4"]
 [ext_resource type="AudioStream" uid="uid://dvreubw8qbrk1" path="res://assets/audio/meteor.mp3" id="16_y2uak"]
 [ext_resource type="AudioStream" uid="uid://cxe3ygnk4nynu" path="res://assets_private/audio/casual-sunset-cut-30.mp3" id="21_i3ltx"]
+[ext_resource type="AudioStream" uid="uid://dvdijlwng2wdy" path="res://assets/audio/chaotic-title.mp3" id="22_q87kg"]
+[ext_resource type="AudioStream" uid="uid://0jbe86vf5dg3" path="res://assets/audio/chaotic-world-0.mp3" id="23_83tj6"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_o0j2w"]
-clip_count = 4
+clip_count = 6
 clip_0/name = &"title"
 clip_0/stream = ExtResource("2_32gpw")
 clip_0/auto_advance = 0
@@ -36,10 +38,22 @@ clip_2/auto_advance = 0
 clip_3/name = &"world_complete"
 clip_3/stream = ExtResource("21_i3ltx")
 clip_3/auto_advance = 0
+clip_4/name = &"title_alt"
+clip_4/stream = ExtResource("22_q87kg")
+clip_4/auto_advance = 0
+clip_5/name = &"level_alt"
+clip_5/stream = ExtResource("23_83tj6")
+clip_5/auto_advance = 0
 _transitions = {
-Vector2i(-1, -1): {
+Vector2i(-1, 4): {
 "fade_beats": 1.0,
-"fade_mode": 4,
+"fade_mode": 1,
+"from_time": 0,
+"to_time": 0
+},
+Vector2i(-1, 5): {
+"fade_beats": 1.0,
+"fade_mode": 1,
 "from_time": 0,
 "to_time": 0
 }

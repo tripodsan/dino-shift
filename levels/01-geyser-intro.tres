@@ -1,86 +1,86 @@
 [gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://c8mhu1gcns7qk"]
 
-[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_oi588"]
-[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_acucv"]
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_ig014"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_mghjx"]
 
 [sub_resource type="Resource" id="Resource_acucv"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 4096
 id = 33
 rot = 1
 
 [sub_resource type="Resource" id="Resource_oi588"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 4102
 id = 25
 
 [sub_resource type="Resource" id="Resource_yw2wy"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 4102
 id = 8
 
 [sub_resource type="Resource" id="Resource_ybq28"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 4097
 id = 7
 
 [sub_resource type="Resource" id="Resource_papwa"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 17
 id = 31
 rot = 1
 
 [sub_resource type="Resource" id="Resource_q4st7"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 21
 id = 32
 rot = 1
 
 [sub_resource type="Resource" id="Resource_nae2r"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 21
 id = 22
 rot = 1
 
 [sub_resource type="Resource" id="Resource_rgcd2"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 19
 id = 23
 rot = 3
 
 [sub_resource type="Resource" id="Resource_t1rjn"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 5
 id = 1
 
 [sub_resource type="Resource" id="Resource_hd5ea"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 5
 id = 27
 
 [sub_resource type="Resource" id="Resource_2i6e1"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 5
 id = 26
 
 [sub_resource type="Resource" id="Resource_soee7"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 17
 id = 3
 rot = 2
 
 [sub_resource type="Resource" id="Resource_gyyuk"]
-script = ExtResource("1_oi588")
+script = ExtResource("1_ig014")
 type = 5
 id = 28
 
 [resource]
-script = ExtResource("2_acucv")
-level_id = "01-04"
+script = ExtResource("2_mghjx")
+level_id = "01-geyser-intro"
 title = "Steam bath"
 intro = "Avoid the hot geyser by timing your steps."
 par = 8
-plates = Dictionary[Vector2i, ExtResource("1_oi588")]({
+plates = Dictionary[Vector2i, ExtResource("1_ig014")]({
 Vector2i(0, -3): SubResource("Resource_papwa"),
 Vector2i(0, -2): SubResource("Resource_q4st7"),
 Vector2i(0, -1): SubResource("Resource_nae2r"),
@@ -90,11 +90,11 @@ Vector2i(2, 0): SubResource("Resource_hd5ea"),
 Vector2i(3, 0): SubResource("Resource_2i6e1"),
 Vector2i(4, 0): SubResource("Resource_soee7")
 })
-features = Dictionary[Vector2i, ExtResource("1_oi588")]({
+features = Dictionary[Vector2i, ExtResource("1_ig014")]({
 Vector2i(0, -3): SubResource("Resource_acucv"),
 Vector2i(0, -1): SubResource("Resource_oi588"),
 Vector2i(3, 0): SubResource("Resource_yw2wy"),
 Vector2i(4, 0): SubResource("Resource_ybq28")
 })
-spares = Array[ExtResource("1_oi588")]([SubResource("Resource_gyyuk")])
+spares = Array[ExtResource("1_ig014")]([SubResource("Resource_gyyuk")])
 max_id = 33

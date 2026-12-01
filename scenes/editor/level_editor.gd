@@ -15,6 +15,7 @@ class_name LevelEditor
 @onready var dlg_alert: EditorAlertDialog = %dlg_alert
 @onready var dlg_item_settings: LevelItemSettingsDialog = %dlg_item_settings
 @onready var info_item_settings: Label = %info_item_settings
+@onready var info_bug_warning: Label = %info_bug_warning
 
 var SPARE_RECT = Rect2i(-6, 2, 5, 5)
 
@@ -42,6 +43,7 @@ func _ready() -> void:
   _mark_modified(level_data.modified)
   GameController.set_state(GameController.STATE.LEVEL_EDITOR)
   info_item_settings.hide()
+  info_bug_warning.show()
 
 func _init_board():
   board.reset()

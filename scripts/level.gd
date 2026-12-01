@@ -31,7 +31,14 @@ func init(sim:LevelSim) -> void:
   add_arrows()
   build_terrain()
   _update_move_indicators()
-  _notify_spare_change()
+  _notify_spare_change.call_deferred()
+  #tutorial_check.call_deferred()
+
+#func tutorial_check():
+  #if _sim.data.level_id == '01-path-finding-101':
+    #for f:Feature in board.get_features():
+      #if f is Dino:
+        #f.welcome_animation()
 
 func clear()->void:
   Global.clear_children(terrain)
@@ -58,8 +65,9 @@ func _on_dino_clicked(_id:int)->void:
 func perform_move(pos:Vector2i, skip_plates:bool)->void:
   # wait until tween finished
   if _tween: return
-  _hide_move_indicators()
   var step:LevelSim.Step = _sim.simulate(pos, skip_plates)
+  if not step: return
+  _hide_move_indicators()
   if not skip_plates:
     SoundController.play_sfx(&'plate_slide')
   _tween = create_tween().set_ease(Tween.EASE_IN_OUT)
@@ -303,7 +311,7 @@ func _update_move_indicators()->void:
 
 func _create_dino_death_tween(d:Dino)->Tween:
   var t:Tween = create_tween()
-  if _sim.board_state.final_event == BoardState.Event.FAIL_TREX:
+  if _sim.board_state.final_event == BoardState.Event.FAIL_TREX or _sim.board_state.final_event == BoardState.Event.FAIL_RAPTOR:
     SoundController.tween_sfx(t, &'fail_trex')
   elif _sim.board_state.final_event == BoardState.Event.FAIL_LAVA_PLATE:
     SoundController.tween_sfx(t, &'fail_lava_plate')

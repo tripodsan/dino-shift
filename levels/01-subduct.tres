@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bm63m7b6iic8u"]
+
+[ext_resource type="Script" uid="uid://dqjbmqf3hpi77" path="res://scripts/data/item_data.gd" id="1_l7o55"]
+[ext_resource type="Script" uid="uid://o673de4y7t5l" path="res://scripts/data/level_data.gd" id="2_kuqhb"]
+
+[sub_resource type="Resource" id="Resource_k5vpr"]
+script = ExtResource("1_l7o55")
+type = 4096
+id = 9
+
+[sub_resource type="Resource" id="Resource_tfu57"]
+script = ExtResource("1_l7o55")
+type = 4100
+id = 5
+rot = 1
+
+[sub_resource type="Resource" id="Resource_hrghb"]
+script = ExtResource("1_l7o55")
+type = 4097
+id = 25
+
+[sub_resource type="Resource" id="Resource_o474n"]
+script = ExtResource("1_l7o55")
+type = 16
+id = 24
+
+[sub_resource type="Resource" id="Resource_iaqma"]
+script = ExtResource("1_l7o55")
+type = 16
+id = 17
+
+[sub_resource type="Resource" id="Resource_04jqe"]
+script = ExtResource("1_l7o55")
+type = 17
+id = 6
+
+[sub_resource type="Resource" id="Resource_h31in"]
+script = ExtResource("1_l7o55")
+type = 17
+id = 1
+rot = 1
+
+[sub_resource type="Resource" id="Resource_wcdi4"]
+script = ExtResource("1_l7o55")
+type = 5
+id = 2
+rot = 1
+
+[sub_resource type="Resource" id="Resource_ff5f6"]
+script = ExtResource("1_l7o55")
+type = 5
+id = 3
+rot = 1
+
+[sub_resource type="Resource" id="Resource_aisd6"]
+script = ExtResource("1_l7o55")
+type = 3
+id = 7
+rot = 2
+
+[sub_resource type="Resource" id="Resource_edlb0"]
+script = ExtResource("1_l7o55")
+type = 17
+id = 22
+rot = 1
+
+[sub_resource type="Resource" id="Resource_wy4mu"]
+script = ExtResource("1_l7o55")
+type = 19
+id = 23
+rot = 2
+
+[sub_resource type="Resource" id="Resource_16wla"]
+script = ExtResource("1_l7o55")
+type = 16
+id = 13
+rot = 1
+
+[sub_resource type="Resource" id="Resource_fg7l2"]
+script = ExtResource("1_l7o55")
+type = 3
+id = 12
+
+[resource]
+script = ExtResource("2_kuqhb")
+level_id = "01-subduct"
+title = "T-Rex Hop"
+intro = "Dinos are never pushed unto fixed plates."
+par = 5
+plates = Dictionary[Vector2i, ExtResource("1_l7o55")]({
+Vector2i(0, -2): SubResource("Resource_o474n"),
+Vector2i(0, -1): SubResource("Resource_iaqma"),
+Vector2i(0, 0): SubResource("Resource_04jqe"),
+Vector2i(1, -3): SubResource("Resource_h31in"),
+Vector2i(1, -2): SubResource("Resource_wcdi4"),
+Vector2i(1, -1): SubResource("Resource_ff5f6"),
+Vector2i(1, 0): SubResource("Resource_aisd6"),
+Vector2i(2, -2): SubResource("Resource_edlb0"),
+Vector2i(2, -1): SubResource("Resource_wy4mu"),
+Vector2i(2, 0): SubResource("Resource_16wla")
+})
+features = Dictionary[Vector2i, ExtResource("1_l7o55")]({
+Vector2i(0, 0): SubResource("Resource_k5vpr"),
+Vector2i(1, -3): SubResource("Resource_tfu57"),
+Vector2i(2, -2): SubResource("Resource_hrghb")
+})
+spares = Array[ExtResource("1_l7o55")]([SubResource("Resource_fg7l2")])
+max_id = 25

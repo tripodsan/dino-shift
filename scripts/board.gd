@@ -9,7 +9,7 @@ var ITEM_SCENES:Dictionary[ItemData.TYPE, PackedScene] = {
   ItemData.TYPE.VOLCANO:  preload('res://objects/volcano.tscn'),
   ItemData.TYPE.METEOR:  preload('res://objects/meteor.tscn'),
   ItemData.TYPE.TREX:  preload('res://objects/dino.tscn'),
-  #ItemData.TYPE.RAPTOR
+  ItemData.TYPE.RAPTOR:  preload('res://objects/dino.tscn'),
   ItemData.TYPE.GEYSER: preload('res://objects/geyser.tscn')
 }
 

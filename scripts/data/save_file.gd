@@ -17,6 +17,13 @@ func save()->void:
   var file = FileAccess.open(PATH, FileAccess.WRITE)
   file.store_string(JSON.stringify({ 'levels': levels }))
 
+func clear()->void:
+  levels.clear()
+  save()
+
+func is_empty()->bool:
+  return levels.is_empty()
+
 func set_level_best(level_id:String, best:int)->int:
   var lb:int = levels.get(level_id, 0)
   if lb == 0 or best < lb:

@@ -98,7 +98,7 @@ id = 19
 
 [resource]
 script = ExtResource("2_wnmlr")
-level_id = "01-08"
+level_id = "01-meteor-intro"
 title = "Extinction Event"
 intro = "Look up!"
 par = 7

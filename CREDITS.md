@@ -32,20 +32,12 @@ Included in this repository, each with its `OFL.txt` next to the font files.
 
 | Pack | Author / store | License | In this repo? |
 |---|---|---|---|
+| Dino-Shift OST | Lars Krapf | Royalty-free, commercial use | yes |
 | Casual Music Pack Vol. 1 | Ovani Sound, https://ovanisound.com | Royalty-free, commercial use | **No**, not redistributable as raw files |
 | Cozy Casual Sound FX Pack Vol. 1 | Ovani Sound, https://ovanisound.com | Royalty-free, commercial use | **No**, not redistributable as raw files |
 | Earth Sound FX Pack | Ovani Sound, https://ovanisound.com | Royalty-free, commercial use | **No**, not redistributable as raw files |
 | Lava Sound Effects Pack| Summers Creative Media, https://summerssound.itch.io/ | Royalty-free, commercial use | Yes |
 | Various| Pixabay, https://pixabay.com/service/terms/ | Royalty-free, commercial use | Yes |
-
-### Building with the sounds that aren't included
-
-Sound files from packs marked **No** are excluded from this repository (see
-`.gitignore`) because their licenses don't allow redistributing the raw files.
-The released game includes them. To build the game with sound yourself, buy or
-download the packs listed above from their original sources and place the files
-in `audio/third_party/` using the file names listed in `audio/third_party/README.md`.
-Without them the game runs silently where those sounds would play.
 
 ## Thanks
 

@@ -181,7 +181,7 @@ theme_override_constants/separation = 7
 
 [node name="l0" type="Label" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer" unique_id=689686109]
 layout_mode = 2
-text = "Step"
+text = "Turn"
 
 [node name="lab_step" type="Label" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer/HBoxContainer" unique_id=1421755879]
 unique_name_in_owner = true
@@ -225,12 +225,15 @@ layout_mode = 2
 theme_override_constants/separation = 14
 theme_override_styles/separator = SubResource("StyleBoxEmpty_tyae8")
 
-[node name="lab_level_intro" type="Label" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer" unique_id=498905996]
+[node name="lab_level_intro" type="RichTextLabel" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer" unique_id=18181567]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "Each turn you can shift the plates or pass. The Dinos will always take a step if they can."
-autowrap_mode = 3
+bbcode_enabled = true
+text = "Each turn you can [hint=\"hover\"]shift[/hint] the plates or pass. The Dinos will always take a step if they can."
+fit_content = true
+scroll_active = false
+shortcut_keys_enabled = false
 
 [node name="HSeparator2" type="HSeparator" parent="CanvasLayer/hud/margin/gui_level_info/VBoxContainer" unique_id=1583282249]
 layout_mode = 2
@@ -273,7 +276,7 @@ theme_override_constants/separation = 13
 [node name="title" type="Label" parent="CanvasLayer/hud/margin/bot_left/VBoxContainer" unique_id=452783223]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-text = "Spare"
+text = "Next Plate"
 horizontal_alignment = 1
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/hud/margin/bot_left/VBoxContainer" unique_id=243604422]
@@ -379,6 +382,7 @@ text = "Back to Editor"
 script = ExtResource("12_dinhu")
 
 [node name="ui_failed" type="CenterContainer" parent="CanvasLayer/gui" unique_id=846668703]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
